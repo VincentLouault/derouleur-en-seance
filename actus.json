@@ -1,7 +1,31 @@
 {
-"maj": 1795893674473,
+"maj": 1795897229704,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Budget : le Sénat diminue l’effort budgétaire des collectivités territoriales à 2,4 milliards d’euros au lieu de 5,5 milliards d’euros",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-le-senat-diminue-leffort-budgetaire-des-collectivites-territoriales-a-24-milliards-deuros-au-lieu-de-55-milliards-deuros",
+"date": 1795892980000,
+"source": "Public Sénat"
+},
+{
+"titre": "Montée des eaux : la « stratégie illusoire » du renforcement des protections, reconnaît un élu",
+"lien": "https://www.publicsenat.fr/actualites/politique/montee-des-eaux-la-strategie-illusoire-du-renforcement-des-protections-reconnait-un-elu",
+"date": 1795888800000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget : un amendement de Bruno Retailleau double le prix des demandes de titres de séjour et de naturalisation",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-un-amendement-de-bruno-retailleau-double-le-prix-des-demandes-de-titres-de-sejour-et-de-naturalisation",
+"date": 1795877791000,
+"source": "Public Sénat"
+},
+{
+"titre": "Le Sénat vote pour une contribution de cinq euros par jour par prisonnier",
+"lien": "https://www.publicsenat.fr/actualites/politique/le-senat-vote-pour-une-contribution-de-cinq-euros-par-jour-par-prisonnier",
+"date": 1795876756000,
+"source": "Public Sénat"
+},
 {
 "titre": "De 15 à 20 sénateurs derrière David Lisnard : qui sont les soutiens du candidat Nouvelle Energie au Sénat ?",
 "lien": "https://www.publicsenat.fr/actualites/politique/de-15-a-20-senateurs-derriere-david-lisnard-qui-sont-les-soutiens-du-candidat-nouvelle-energie-au-senat",
@@ -48,30 +72,6 @@
 "titre": "Seniors : le gouvernement modifie le mode de calcul de l’Allocation personnalisée d’autonomie",
 "lien": "https://www.publicsenat.fr/actualites/economie/seniors-le-gouvernement-modifie-le-mode-de-calcul-de-lallocation-personnalisee-dautonomie",
 "date": 1795777991000,
-"source": "Public Sénat"
-},
-{
-"titre": "Incendies : le Sénat allège la fiscalité des PME frappées cet été, et augmente de 200 millions le budget des SDIS",
-"lien": "https://www.publicsenat.fr/actualites/economie/incendies-le-senat-allege-la-fiscalite-des-pme-frappees-cet-ete-et-augmente-de-200-millions-le-budget-des-sdis",
-"date": 1795732106000,
-"source": "Public Sénat"
-},
-{
-"titre": "HEC Débats – Public Sénat : revivez la rencontre avec Jean-Noël Barrot",
-"lien": "https://www.publicsenat.fr/actualites/international/hec-debats-public-senat-suivez-en-direct-la-rencontre-avec-jean-noel-barrot",
-"date": 1795718700000,
-"source": "Public Sénat"
-},
-{
-"titre": "« Ah ! Dans les niches fiscales, il y a des chiens dangereux ! » : Quand Sébastien Lecornu imite Jacques Chirac à propos de la simplification des normes",
-"lien": "https://www.publicsenat.fr/actualites/politique/ah-dans-les-niches-fiscales-il-y-a-des-chiens-dangereux-quand-sebastien-lecornu-imite-jacques-chirac-a-propos-de-la-simplification-des-normes",
-"date": 1795713661000,
-"source": "Public Sénat"
-},
-{
-"titre": "Présidentielle : « J’ai mon plan qui est prévu depuis le départ, de façon minutieuse », défend David Lisnard",
-"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-jai-mon-plan-qui-est-prevu-depuis-le-depart-de-facon-minutieuse-defend-david-lisnard",
-"date": 1795712964000,
 "source": "Public Sénat"
 }
 ],
