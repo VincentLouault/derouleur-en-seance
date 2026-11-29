@@ -1,7 +1,13 @@
 {
-"maj": 1795938898639,
+"maj": 1795942148318,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Chèques vacances : le Sénat valide le prélèvement de 125 millions d’euros sur la trésorerie de l’ANCV",
+"lien": "https://www.publicsenat.fr/actualites/politique/cheques-vacances-le-senat-valide-le-prelevement-de-125-millions-deuros-sur-la-tresorerie-de-lancv",
+"date": 1795912912000,
+"source": "Public Sénat"
+},
 {
 "titre": "Budget : le Sénat diminue l’effort budgétaire des collectivités territoriales à 2,4 milliards d’euros au lieu de 5,5 milliards d’euros",
 "lien": "https://www.publicsenat.fr/actualites/politique/budget-le-senat-diminue-leffort-budgetaire-des-collectivites-territoriales-a-24-milliards-deuros-au-lieu-de-55-milliards-deuros",
@@ -66,12 +72,6 @@
 "titre": "« Réconcilier des normes budgétaires et des aspirations populaires » : Ouverture d’une convention citoyenne sur les finances publiques",
 "lien": "https://www.publicsenat.fr/actualites/politique/reconcilier-des-normes-budgetaires-et-des-aspirations-populaires-ouverture-dune-convention-citoyenne-sur-les-finances-publiques",
 "date": 1795778258000,
-"source": "Public Sénat"
-},
-{
-"titre": "Seniors : le gouvernement modifie le mode de calcul de l’Allocation personnalisée d’autonomie",
-"lien": "https://www.publicsenat.fr/actualites/economie/seniors-le-gouvernement-modifie-le-mode-de-calcul-de-lallocation-personnalisee-dautonomie",
-"date": 1795777991000,
 "source": "Public Sénat"
 }
 ],
