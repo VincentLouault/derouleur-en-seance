@@ -1,5 +1,5 @@
 {
-"maj": 1795933952205,
+"maj": 1795938898639,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Salles pleines et inflation: les insoumis face aux conséquences financières de la \"dynamique\" de Jean-Luc Mélenchon",
+"lien": "https://lcp.fr/actualites/salles-pleines-et-inflation-les-insoumis-face-aux-consequences-financieres-de-la",
+"date": 1795935900000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: que sont les ordonnances et dans quels cas le gouvernement peut-il les utiliser?",
 "lien": "https://lcp.fr/actualites/budget-2027-que-sont-les-ordonnances-et-dans-quels-cas-le-gouvernement-peut-il-les",
 "date": 1795847760000,
@@ -140,12 +146,6 @@
 "titre": "INFO LCP - Budget de la Sécu: échec de la réunion de conciliation entre députés et sénateurs, le texte bientôt de retour à l'Assemblée",
 "lien": "https://lcp.fr/actualites/info-lcp-budget-de-la-secu-echec-de-la-reunion-de-conciliation-entre-deputes-et",
 "date": 1795681980000,
-"source": "LCP"
-},
-{
-"titre": "\"On ne devrait pas avoir besoin de frapper deux fois pour aller en prison\": les députés LR veulent rétablir et renforcer les peines planchers",
-"lien": "https://lcp.fr/actualites/on-ne-devrait-pas-avoir-besoin-de-frapper-deux-fois-pour-aller-en-prison-les-deputes-lr",
-"date": 1795673100000,
 "source": "LCP"
 }
 ]
