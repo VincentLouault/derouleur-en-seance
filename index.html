@@ -761,6 +761,16 @@ body{padding-bottom:0}
   .barre-outils .bo-audio::before{content:"🔊"!important;font-size:11px!important}
   .barre-outils .bo-audio.on::before{content:"⏹"!important}
 }
+@media (min-width:721px){
+.der-scroll tr.id-lie>td:nth-child(3){position:relative;padding-left:22px}
+.der-scroll tr.id-lie>td:nth-child(3)::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:4px;background:#2f9a3a}
+.der-scroll tr.id-debut>td:nth-child(3)::before{top:50%;border-radius:4px 4px 0 0}
+.der-scroll tr.id-fin>td:nth-child(3)::before{bottom:50%;border-radius:0 0 4px 4px}
+.der-scroll tr.id-debut>td:nth-child(3)::after,.der-scroll tr.id-fin>td:nth-child(3)::after{content:"";position:absolute;left:6px;top:50%;width:11px;height:4px;margin-top:-2px;background:#2f9a3a;border-radius:2px}
+}
+@media (max-width:720px){
+  .der-scroll tr.id-lie>td:nth-child(3){box-shadow:inset 4px 0 0 #2f9a3a;padding-left:10px}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1153,7 +1163,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130174754";</script>
+<script>window.DEROULEUR_BUILD = "20261130174912";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3699,6 +3709,18 @@ body{padding-bottom:0}
         prec = dc || null;
       }
       fermer();
+      // Trait vert reliant les amendements identiques, au niveau des noms des sénateurs.
+      var precId = null, runId = [];
+      function fermerId() {
+        if (runId.length > 1) runId.forEach(function (r, k) { r.classList.add("id-lie", k === 0 ? "id-debut" : k === runId.length - 1 ? "id-fin" : "id-milieu"); });
+        runId = [];
+      }
+      for (var j = 0; j < rows.length; j++) {
+        var b = parAncre[rows[j].getAttribute("data-ancre")], idt = b && b.id;
+        if (idt && idt === precId) runId.push(rows[j]); else { fermerId(); if (idt) runId.push(rows[j]); }
+        precId = idt || null;
+      }
+      fermerId();
     }
     crochets();
     sc._plus = function () { if (nDer < av.length && sc.scrollTop + sc.clientHeight > sc.scrollHeight - 600) { S.maxDer = nDer + 200; ajouter(S.maxDer); crochets(); } };
