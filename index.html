@@ -1307,7 +1307,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130182115";</script>
+<script>window.DEROULEUR_BUILD = "20261130182345";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3437,7 +3437,7 @@ body{padding-bottom:0}
   }
   function etiqueter() {
     document.querySelectorAll("table").forEach(function (t) {
-      var ths = Array.prototype.map.call(t.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+      var ths = Array.prototype.map.call(t.querySelectorAll("thead th"), function (th) { var c = th.querySelector(".th-court"); return (c || th).textContent.trim(); });
       t.querySelectorAll("tbody tr").forEach(function (tr) {
         Array.prototype.forEach.call(tr.children, function (td, i) { if (ths[i] && !td.hasAttribute("colspan")) td.setAttribute("data-label", ths[i]); });
       });
