@@ -1097,7 +1097,7 @@ body{padding-bottom:84px}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130141723";</script>
+<script>window.DEROULEUR_BUILD = "20261130142206";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2875,6 +2875,11 @@ body{padding-bottom:84px}
               });
               return;
             }
+            // Questions : seulement l'intitulé (sans la liste des questions, de leurs auteurs ni des ministres interrogés).
+            if (/ordre d'appel des questions|n°\s*\d+\s+de\s+(m\.|mme)/i.test(t)) return;
+            if (/questions? orales?/i.test(t) && !pt.numero) { odjL.push({ t: it.debut, txt: "Questions orales", quand: it.debut, creneau: it.heure }); return; }
+            if (/questions? d'actualit[ée]/i.test(t) && !pt.numero) { odjL.push({ t: it.debut, txt: "Questions d'actualité au Gouvernement (QAG)", quand: it.debut, creneau: it.heure }); return; }
+            if (/questions? (crible|[ée]crites|au gouvernement)/i.test(t) && !pt.numero) { odjL.push({ t: it.debut, txt: t.replace(/\s*[:•(].*$/, "").trim(), quand: it.debut, creneau: it.heure }); return; }
             if (pt.numero) texteCour = pt.numero + "|" + pt.session;
             if (texteCour === cfg.numero + "|" + cfg.session) return; // le texte affiché : déjà dans les articles
             if (/^=\s*>/.test(t) && !pt.numero) { if (texteCour && texteCour !== cfg.numero + "|" + cfg.session) odjL.push({ t: it.debut, txt: t.replace(/^=\s*>\s*/, ""), quand: it.debut, sous: true }); return; }
