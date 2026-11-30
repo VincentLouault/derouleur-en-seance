@@ -649,6 +649,16 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
 .orat-tribune .ot-tag{background:var(--red-btn);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
 .orat-tribune .ot-role{color:var(--muted);font-size:13px}
 .orat-tribune .batt{margin-left:4px}
+.tv-onglets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+.tv-ong{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.tv-ong.on{background:#e3c58c;border-color:#e3c58c;color:var(--navy)}
+.tv-retour{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--red-btn);color:#fff;margin-left:auto}
+.tv-scroll{max-height:260px;overflow-y:auto;overscroll-behavior:contain}
+.tv-passes li.affiche{background:rgba(255,255,255,.08)}
+.tv-affiche{margin-left:8px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:#e3c58c;color:var(--navy);padding:1px 7px;border-radius:99px;vertical-align:2px}
+.encart-encours{display:inline-block;margin-left:10px;vertical-align:2px;background:var(--red-btn);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:99px;box-shadow:0 0 0 2px rgba(255,255,255,.7);animation:clignoteEncart 1.6s ease-in-out infinite}
+.encart-encours.hidden{display:none}
+@keyframes clignoteEncart{50%{opacity:.55}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -744,7 +754,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
 
   <section id="s-orateurs" class="hidden">
     <div class="panel navy" id="p-orateurs" data-pli>
-      <div class="ph"><h3>Prises de parole : <span class="ph-sous">Orateurs inscrits</span></h3><span class="cnt" id="orat-cnt"></span></div>
+      <div class="ph"><h3>Prises de parole : <span class="ph-sous">Orateurs inscrits</span> <span class="encart-encours hidden" id="orat-encours">● En cours</span></h3><span class="cnt" id="orat-cnt"></span></div>
       <div class="orat-tribune hors-pli hidden" id="orat-tribune"></div>
       <p class="expl in">Orateurs inscrits au dérouleur du Sénat pour l'étape en cours et les étapes à venir du texte affiché, dans l'ordre de passage, avec leur temps de parole. Pendant la séance, le sommaire du direct vidéo du Sénat retire ceux qui sont déjà intervenus et signale l'orateur à la tribune.</p>
       <div id="orateurs"></div>
@@ -1027,7 +1037,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261127133144";</script>
+<script>window.DEROULEUR_BUILD = "20261130085814";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -1130,6 +1140,28 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
       }); });
       PROCHAIN = { lu: Date.now(), cle: cle, libelle: parJour.length ? parJour[0].libelle : "", jours: parJour, textes: plats };
     }, function () {});
+  }
+  // Textes passés : jours de séance des trois dernières semaines (avant aujourd'hui), lus à la demande.
+  var PASSES = { lu: 0, cle: "", textes: [], promesse: null };
+  function majPasses() {
+    var p = partiesParis(Date.now() - 6 * 3600000), cle = cleJour(p.y, p.m, p.d);
+    if (PASSES.cle === cle && Date.now() - PASSES.lu < 3600000) return Promise.resolve(PASSES.textes);
+    if (PASSES.promesse) return PASSES.promesse;
+    var jours = [];
+    for (var i = 1; i <= 21; i++) { var q = new Date(Date.UTC(p.y, p.m, p.d - i)); jours.push({ y: q.getUTCFullYear(), m: q.getUTCMonth(), d: q.getUTCDate() }); }
+    PASSES.promesse = Promise.all(jours.map(function (j) {
+      return lireAccueil(j.y, j.m, j.d).then(function (textes) { return { cle: cleJour(j.y, j.m, j.d), libelle: libelleJour(j.y, j.m, j.d), textes: textes }; }, function () { return { textes: [] }; });
+    })).then(function (rs) {
+      var vus = {}, plats = [];
+      rs.forEach(function (r) { (r.textes || []).forEach(function (t) {
+        // Un même texte examiné plusieurs jours : un seul élément, daté de son dernier jour de séance.
+        if (vus[t.url]) { vus[t.url].jours.push(r.libelle); return; }
+        vus[t.url] = t; t.jours = [r.libelle]; t.jourLib = r.libelle; t.jourCle = r.cle; t.passe = true; plats.push(t);
+      }); });
+      PASSES.textes = plats; PASSES.lu = Date.now(); PASSES.cle = cle; PASSES.promesse = null;
+      return plats;
+    }, function () { PASSES.promesse = null; return PASSES.textes; });
+    return PASSES.promesse;
   }
   function majJour() {
     // Journée de séance : jusqu'à 6 h du matin, on reste sur la veille (séances de nuit).
@@ -1486,7 +1518,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
       var cb = cleAmdt(courant);
       res.amendements.forEach(function (a) { if (!a.s && cleAmdt(a.n) === cb && a.d >= 0) idx = a.d; });
     }
-    var statut = res.statutTexte && res.statutTexte.trim() ? res.statutTexte.trim() : null;
+    var statut = res.statutTexte && res.statutTexte.trim() ? res.statutTexte.trim().replace(/^[a-z]\s+(?=[A-ZÉ])/, "") : null; // (une lettre parasite précède parfois « Le Sénat a adopté »)
     return { idx: statut ? -1 : idx, libelle: !statut && idx >= 0 ? D[idx].libelle : null, type: !statut && idx >= 0 ? D[idx].type : null,
       termine: !!statut || idx === -1, statut: statut, aVenir: statut ? [] : aVenir, restants: res.amendements.filter(function (a) { return !a.s; }).length };
   }
@@ -1528,7 +1560,11 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
   }
   function texteActif() {
     var ts = JOUR.textes; if (!ts.length) return null;
-    if (CHOIX) { var c = ts.filter(function (t) { return t.url === CHOIX; })[0]; if (c) return c; }
+    if (CHOIX) {
+      var c = ts.filter(function (t) { return t.url === CHOIX; })[0]; if (c) return c;
+      // Texte choisi parmi les textes passés ou à venir (hors du jour de séance en cours)
+      c = (PASSES.textes || []).concat(PROCHAIN.textes || []).filter(function (t) { return t.url === CHOIX; })[0]; if (c) return c;
+    }
     function dispo(t) { return t.termine !== true && !t.pauseJour; }
     var choisi = null, i, ordre = JOUR.aujourdHui ? ordreOdjDuJour() : [];
     if (ordre.length) {
@@ -1738,7 +1774,11 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
     for (var z = seq.length - 1; z >= 0; z--) if (seq[z].type === "IN") { dernierIN = z; break; }
     // Rubriques du sommaire (entre deux titres) avec les intervenants de chacune.
     var sections = [], cour = null;
+    // Titres de procédure glissés au milieu d'une liste d'orateurs (« Communications diverses », rappel au règlement,
+    // mise au point…) : ils ne coupent pas la rubrique en cours.
+    var procedure = /^(communications? diverses|rappels? au r[eè]glement|mises? au point|suspension|reprise|d[ée]p[oô]t|nomination|candidature|ordre du jour|souhaits? de bienvenue|hommage)/i;
     seq.forEach(function (x, k) {
+      if (x.type !== "IN" && cour && procedure.test(sansAccent(String(x.label || "")).trim())) return;
       if (x.type !== "IN") { cour = { debut: k, fin: seq.length, label: x.label, noms: {} }; if (sections.length) sections[sections.length - 1].fin = k; sections.push(cour); }
       else if (cour && x.nom) cour.noms[x.nom] = 1;
     });
@@ -1781,7 +1821,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
   function charger() {
     if (enCours && dernier) return Promise.resolve(dernier);
     enCours = true;
-    var actif, res;
+    var actif, res, choixDebut = CHOIX;
     return majJour().then(function () { return majOdj(); }).then(function () {
       // Une première passe rapide sur les textes dont l'avancement est inconnu, pour choisir le bon.
       return Promise.all(JOUR.textes.filter(function (t) { return t.termine === undefined || t.termine === null; }).map(function (t) {
@@ -1871,6 +1911,8 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
           priorites: (function () { try { return prioritesOdj(ODJ.page, actif.numero, actif.session, res.divisions); } catch (e) { return []; } })() }
       };
       enCours = false;
+      // Le lecteur a choisi un autre texte pendant la lecture : ce résultat ne vaut plus, on relit le bon texte.
+      if (CHOIX !== choixDebut) { dernier = null; return charger(); }
       return dernier;
     }, function (e) { enCours = false; if (dernier) return dernier; throw e; });
   }
@@ -1883,6 +1925,9 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
     video: function () { return VIDEO.data; },
     actif: function () { var a = texteActif(); return a ? a.url : null; },
     choisir: function (url) { CHOIX = url; dernier = null; },
+    choix: function () { return CHOIX; },
+    passes: majPasses,
+    textesPasses: function () { return PASSES.textes; },
     actus: function () { return ACTUS.items; },
     scrutins: function () { return SCR.parAmdt; },
     detailScrutin: detailScrutin,
@@ -2860,6 +2905,8 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
     box.classList.remove("hidden");
     var J = L.jour(), P = L.prochain ? L.prochain() : { textes: [] }, actif = M.cfg.url_derouleur;
     var courant = J.textes.filter(function (t) { return t.url === actif; })[0];
+    // Texte choisi parmi les textes passés ou à venir
+    if (!courant) courant = ((L.textesPasses ? L.textesPasses() : []).concat(P.textes || [])).filter(function (t) { return t.url === actif; })[0];
     function basculer(t) {
       return function () {
         L.choisir(t.url); $("banner-txt").textContent = "Chargement du dérouleur…";
@@ -2921,6 +2968,26 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
     } else c.appendChild(h("p", { class: "vide" }, "Aucun texte en séance."));
     // Textes à venir : autres textes du jour encore à examiner, puis ceux du prochain jour de séance publié
     var v = vide($("rub-venir")), items = [];
+    // Onglets « À venir » / « Textes passés »
+    var horsJour = L.choix && L.choix() && !J.textes.some(function (t) { return t.url === L.choix(); });
+    var ongl = h("div", { class: "tv-onglets" },
+      h("button", { type: "button", class: "tv-ong" + (S.ongletTextes !== "passes" ? " on" : ""), onclick: function () { S.ongletTextes = "venir"; rendre(); } }, "À venir"),
+      h("button", { type: "button", class: "tv-ong" + (S.ongletTextes === "passes" ? " on" : ""), onclick: function () { S.ongletTextes = "passes"; rendre(); } }, "Textes passés"),
+      horsJour ? h("button", { type: "button", class: "tv-retour", title: "Revenir au texte en séance", onclick: function () { L.choisir(null); $("banner-txt").textContent = "Chargement du dérouleur…"; chargerBase().then(function (d) { S.base = d; rendre(); }, function () { rendre(); }); } }, "↩ Revenir au direct") : null);
+    v.appendChild(ongl);
+    if (S.ongletTextes === "passes") {
+      var tp = L.textesPasses ? L.textesPasses() : [];
+      if (L.passes && !S.passesDemandes) { S.passesDemandes = 1; L.passes().then(function () { S.passesDemandes = 2; rendre(); }, function () { S.passesDemandes = 2; rendre(); }); }
+      if (!tp.length) { v.appendChild(h("p", { class: "vide" }, S.passesDemandes === 2 ? "Aucun texte examiné ces trois dernières semaines." : "Lecture des jours de séance passés sur senat.fr…")); return; }
+      var ulp = h("ul", { class: "tv-passes" });
+      tp.slice().sort(function (a, b) { return a.jourCle < b.jourCle ? 1 : a.jourCle > b.jourCle ? -1 : 0; }).forEach(function (t) {
+        var jours = t.jours.slice(), lib = jours[0].charAt(0).toUpperCase() + jours[0].slice(1) + (jours.length > 1 ? " (et " + (jours.length - 1) + " autre" + (jours.length > 2 ? "s" : "") + " jour" + (jours.length > 2 ? "s" : "") + ")" : "");
+        ulp.appendChild(h("li", { class: t.url === actif ? "affiche" : null }, h("button", { type: "button", onclick: basculer(t), title: "Afficher le dérouleur de ce texte" },
+          h("span", { class: "l-titre" }, t.court, t.url === actif ? h("span", { class: "tv-affiche" }, "affiché") : null), h("span", { class: "l-sous" }, "Examiné " + lib.replace(/^([A-Z])/, function (m) { return m.toLowerCase(); }).replace(/^/, "le ")))));
+      });
+      v.appendChild(h("div", { class: "tv-scroll" }, ulp));
+      return;
+    }
     J.textes.forEach(function (t) {
       if (t.url === actif || t.termine === true || t.depasse) return;
       var hOdj = J.aujourdHui ? heureOdj(t.numero) : null;
@@ -2969,6 +3036,8 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
     blocs.forEach(function (b) { b.enCours = !!lib && b.titre === lib; });
     blocs.sort(function (x, y) { return (y.enCours ? 1 : 0) - (x.enCours ? 1 : 0); });
     sec.classList.toggle("hidden", !blocs.length);
+    // Encart rouge « En cours » : les prises de parole inscrites au dérouleur concernent l'étape en discussion.
+    $("orat-encours").classList.toggle("hidden", !(blocs.length && blocs[0].enCours));
     var nOrat = 0; blocs.forEach(function (b) { nOrat += b.lignes.length; });
     // Encart visible quand la rubrique est repliée : l'orateur à la tribune, avec sa batterie.
     var trib = null; blocs.some(function (b) { return b.lignes.some(function (l) { if (l.tribune) { trib = l; return true; } return false; }); });
@@ -3292,7 +3361,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
   /* ---------- Tutoriel : visite guidée des fonctions du dérouleur ---------- */
   var TUTO = [
     { cible: "#titre-outil", titre: "Bienvenue sur le dérouleur", html: "<p>Cet outil lit en direct le site du Sénat (dérouleur « En séance », ordre du jour, vidéo de la séance) et l'actualise toutes les 30 secondes. Il suit seul le texte en discussion, jour après jour.</p><p>Survolez ou touchez le titre pour revoir sa présentation.</p>" },
-    { cible: ".rubriques .col-g", titre: "Texte en cours et textes à venir", html: "<p>Le texte examiné en séance, avec la pastille <b>En séance</b>, puis le prochain texte de l'ordre du jour (« Voir le suivant » pour les autres jours). Un clic sur un texte à venir affiche son dérouleur.</p><p>La phrase dessous donne l'estimation de fin des débats.</p>" },
+    { cible: ".rubriques .col-g", titre: "Texte en cours et textes à venir", html: "<p>Le texte examiné en séance, avec la pastille <b>En séance</b>, puis le prochain texte de l'ordre du jour (« Voir le suivant » pour les autres jours). Un clic sur un texte à venir affiche son dérouleur.</p><p>L'onglet <b>Textes passés</b> liste les textes examinés ces trois dernières semaines : un clic ouvre leur dérouleur ; « Revenir au direct » ramène au texte en séance.</p><p>La phrase dessous donne l'estimation de fin des débats.</p>" },
     { cible: "#kpis", titre: "Les chiffres clés", html: "<ul><li>amendements déposés et examinés (adoptés, rejetés) ;</li><li>👍 / 👎 et « Donner un avis » : dites-nous ce que vous pensez du dérouleur ;</li><li>la jauge d'avancement du texte.</li></ul><p>Les horaires sont estimés à 20-25 amendements par heure, en tenant compte des temps de parole et de l'ordre du jour.</p>" },
     { cible: "#btn-direct-ancre", titre: "Aller au direct", html: "<p>Le bouton rouge vous amène directement sur l'amendement en discussion, signalé par une <b>flèche rouge</b>, avec les amendements qui l'entourent.</p>" },
     { cible: "#btn-total", titre: "Dérouleur total", html: "<p>Ouvre le dérouleur complet : les amendements déjà examinés, en cours et à venir dans une seule liste. Elle se recentre sur l'amendement en cours à chaque actualisation (sauf si vous êtes en train de la parcourir) ; le bouton rouge « Amendement en cours » y ramène à tout moment.</p>" },
