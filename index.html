@@ -1097,7 +1097,7 @@ body{padding-bottom:84px}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130142206";</script>
+<script>window.DEROULEUR_BUILD = "20261130142419";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3781,22 +3781,25 @@ body{padding-bottom:84px}
     // connu qu'après la première lecture.
     setTimeout(actualiser, 6000);
     function verifierVersion() {
-      if (!window.DEROULEUR_BUILD || !window.fetch || Date.now() - versionVue < 60000) return;
+      if (!window.DEROULEUR_BUILD || !window.fetch || Date.now() - versionVue < 45000) return;
       versionVue = Date.now();
       fetch(location.href.split("#")[0].split("?")[0] + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
         var m = t.match(/DEROULEUR_BUILD = "(\d+)"/);
-        if (m && m[1] > window.DEROULEUR_BUILD && document.visibilityState === "visible") location.reload();
+        // Rechargement sur une adresse neuve (?v=…) : le téléphone ne peut pas resservir l'ancienne page depuis son cache.
+        if (m && m[1] > window.DEROULEUR_BUILD && document.visibilityState === "visible") nouvelleVersion(m[1]);
       }, function () {});
     }
+    function nouvelleVersion(v) { location.replace(location.href.split("#")[0].split("?")[0] + "?v=" + (v || Date.now()) + location.hash); }
     function auRetour() {
       if (document.visibilityState !== "visible") return;
-      if (cacheeDepuis && Date.now() - cacheeDepuis > 15 * 60000) { location.reload(); return; }
+      if (cacheeDepuis && Date.now() - cacheeDepuis > 15 * 60000) { nouvelleVersion(); return; }
       cacheeDepuis = 0;
       actualiser(); verifierVersion();
     }
     setInterval(actualiser, PERIODE);
     setInterval(function () { if (document.visibilityState === "visible" && Date.now() - dernierOk > 2 * PERIODE) actualiser(); }, 10000);
-    setInterval(function () { if (document.visibilityState === "visible") verifierVersion(); }, 5 * 60000);
+    setInterval(function () { if (document.visibilityState === "visible") verifierVersion(); }, 2 * 60000);
+    setTimeout(verifierVersion, 8000); // aussi peu après l'ouverture (page éventuellement resservie par le cache du téléphone)
     document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") cacheeDepuis = Date.now(); else auRetour(); });
     window.addEventListener("pageshow", function (e) { if (e.persisted) { cacheeDepuis = cacheeDepuis || 1; auRetour(); } });
     window.addEventListener("focus", auRetour);
