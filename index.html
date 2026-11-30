@@ -771,6 +771,22 @@ body{padding-bottom:0}
 @media (max-width:720px){
   .der-scroll tr.id-lie>td:nth-child(3){box-shadow:inset 4px 0 0 #2f9a3a;padding-left:10px}
 }
+/* Dérouleur : colonnes d'avis et de sort resserrées, gauche élargie ; article, numéro et sénateur plus lisibles */
+@media (min-width:1100px){
+  .der-scroll .t-amdt{table-layout:fixed;width:100%}
+  .der-scroll .t-amdt th:nth-child(1),.der-scroll .t-amdt td:nth-child(1){width:24%}
+  .der-scroll .t-amdt th:nth-child(2),.der-scroll .t-amdt td:nth-child(2){width:16%}
+  .der-scroll .t-amdt th:nth-child(3),.der-scroll .t-amdt td:nth-child(3){width:21%}
+  .der-scroll .t-amdt th:nth-child(4),.der-scroll .t-amdt td:nth-child(4){width:9%}
+  .der-scroll .t-amdt th:nth-child(5),.der-scroll .t-amdt td:nth-child(5),.der-scroll .t-amdt th:nth-child(6),.der-scroll .t-amdt td:nth-child(6){width:9%}
+  .der-scroll .t-amdt th:nth-child(7),.der-scroll .t-amdt td:nth-child(7){width:12%}
+  .der-scroll .t-amdt th{font-size:10.5px;letter-spacing:.03em;white-space:normal;line-height:1.25}
+  .der-scroll .t-amdt td:nth-child(5) .pill,.der-scroll .t-amdt td:nth-child(6) .pill{font-size:11.5px;padding:2px 8px;white-space:normal;line-height:1.2}
+  .der-scroll .t-amdt td:nth-child(7) .tampon{transform-origin:left center;scale:.85}
+}
+.der-scroll .t-amdt tr[data-ancre]>td:nth-child(1){font-weight:700;font-size:14.5px;color:var(--navy)}
+.der-scroll .t-amdt tr[data-ancre]>td:nth-child(2)>a,.der-scroll .t-amdt tr[data-ancre]>td:nth-child(2)>span>a:first-child{font-size:16px;font-weight:700}
+.der-scroll .t-amdt tr[data-ancre]>td:nth-child(3){font-weight:700;font-size:15px;color:var(--ink)}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1163,7 +1179,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130174912";</script>
+<script>window.DEROULEUR_BUILD = "20261130175153";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
