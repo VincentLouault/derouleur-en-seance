@@ -888,6 +888,14 @@ body{padding-bottom:0}
   .der-scroll .t-amdt th:nth-child(7),.der-scroll .t-amdt td:nth-child(7){width:18%}
   .der-scroll .t-amdt td:nth-child(7) .tampon{font-size:11px!important;padding:2px 7px!important}
 }
+
+/* En-tête « Avis Gouvernement » : jamais coupé au milieu du mot */
+.der-scroll .t-amdt th{overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none}
+.der-scroll .t-amdt th .th-court{display:none}
+@media (max-width:1399px){
+  .der-scroll .t-amdt th .th-long{display:none}
+  .der-scroll .t-amdt th .th-court{display:inline}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1015,7 +1023,7 @@ body{padding-bottom:0}
       <div class="ph"><h3>Amendements</h3><span class="cnt" id="der-cnt"></span><div class="tabs der-tabs" id="der-tabs"></div></div>
       <div class="scroll der-scroll" id="der-scroll">
         <table class="t-amdt">
-          <thead><tr><th>Article</th><th>N°</th><th>Sénateur</th><th>Groupe</th><th>Avis commission</th><th>Avis Gouvernement</th><th>Sort</th></tr></thead>
+          <thead><tr><th>Article</th><th>N°</th><th>Sénateur</th><th>Groupe</th><th>Avis commission</th><th><span class="th-long">Avis Gouvernement</span><span class="th-court">Avis Gouv.</span></th><th>Sort</th></tr></thead>
           <tbody id="der-body"></tbody>
         </table>
       </div>
@@ -1279,7 +1287,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130181318";</script>
+<script>window.DEROULEUR_BUILD = "20261130181734";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
