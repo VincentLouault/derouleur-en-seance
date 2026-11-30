@@ -1,5 +1,5 @@
 {
-"maj": 1796037020626,
+"maj": 1796041347764,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Présidentielle 2027: de quoi vont parler Attal, Philippe, Retailleau et Lisnard autour de Larcher ce lundi soir?",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-de-quoi-vont-parler-attal-philippe-retailleau-et-lisnard-autour-de",
+"date": 1796039040000,
+"source": "LCP"
+},
+{
 "titre": "Procès pour apologie du terrorisme: Rima Hassan condamnée à six mois de prison avec sursis",
 "lien": "https://lcp.fr/actualites/proces-pour-apologie-du-terrorisme-rima-hassan-condamnee-a-six-mois-de-prison-avec",
 "date": 1796035140000,
@@ -140,12 +146,6 @@
 "titre": "Présidentielle 2027: huit députés LR soutiennent David Lisnard",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-huit-deputes-lr-soutiennent-david-lisnard-446012",
 "date": 1795765560000,
-"source": "LCP"
-},
-{
-"titre": "\"Pas créer de doute et de trouble\": Emmanuel Macron recadre Teddy Riner sur l'aide à l'Ukraine",
-"lien": "https://lcp.fr/actualites/pas-creer-de-doute-et-de-trouble-emmanuel-macron-recadre-teddy-riner-sur-l-aide-a-l",
-"date": 1795729500000,
 "source": "LCP"
 }
 ]
