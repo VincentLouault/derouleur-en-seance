@@ -1,5 +1,5 @@
 {
-"maj": 1796046836374,
+"maj": 1796050940173,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Financement libyen de la campagne de 2007: Nicolas Sarkozy condamné en appel à cinq ans de prison ferme",
+"lien": "https://lcp.fr/actualites/financement-libyen-de-la-campagne-de-2007-nicolas-sarkozy-condamne-en-appel-a-cinq-ans",
+"date": 1796050620000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle 2027: de quoi vont parler Attal, Philippe, Retailleau et Lisnard autour de Larcher ce lundi soir?",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-de-quoi-vont-parler-attal-philippe-retailleau-et-lisnard-autour-de",
 "date": 1796039040000,
@@ -140,12 +146,6 @@
 "titre": "\"Vous humiliez l'Assemblée nationale\": la niche parlementaire des LR s'achève dans la discorde",
 "lien": "https://lcp.fr/actualites/vous-humiliez-l-assemblee-nationale-la-niche-parlementaire-des-lr-s-acheve-dans-la",
 "date": 1795777380000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: huit députés LR soutiennent David Lisnard",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-huit-deputes-lr-soutiennent-david-lisnard-446012",
-"date": 1795765560000,
 "source": "LCP"
 }
 ]
