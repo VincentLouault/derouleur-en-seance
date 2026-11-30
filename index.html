@@ -1039,7 +1039,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130093851";</script>
+<script>window.DEROULEUR_BUILD = "20261130095825";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -1118,7 +1118,11 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
           // Textes examinés par parties (loi de finances…) : « Première partie », « Seconde partie »…
           var pm = lr.match(/(premi[eè]re|seconde|deuxi[eè]me|troisi[eè]me)\s+partie/i);
           if (pm) { court += " – " + pm[0].charAt(0).toUpperCase() + pm[0].slice(1); titre += " – " + pm[0]; if (!lm) lect = ""; }
-          out.push({ url: SENAT + href, session: mm[1], numero: +mm[2], titre: titre, court: court, lecture: lect });
+          // Seconde partie de la loi de finances : la mission (ou le budget annexe, le compte spécial) examinée.
+          var mi = lr.match(/partie\s+((?:Mission|Missions|Budget annexe|Compte (?:sp[ée]cial|de concours)|Comptes? d'affectation)[\s\S]*?)\s*(?:\d+(?:ère|re|e|ème)\s+lecture|Nouvelle lecture|Lecture d[ée]finitive|Commission mixte paritaire|$)/i);
+          var mission = mi ? mi[1].replace(/\s+/g, " ").trim() : "";
+          if (mission) { court += " – " + mission; titre += " – " + mission; }
+          out.push({ url: SENAT + href, session: mm[1], numero: +mm[2], titre: titre, court: court, lecture: lect, mission: mission || "" });
         });
         return out;
       });
@@ -1147,7 +1151,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
   // demande. Les jours de plus de trois jours sont gardés en mémoire du navigateur (ils ne changent plus).
   var PASSES = { lu: 0, cle: "", textes: [], promesse: null, debut: "" };
   function jourPasse(j, stable) {
-    var cle = cleJour(j.y, j.m, j.d), k = "derouleur.jp." + cle;
+    var cle = cleJour(j.y, j.m, j.d), k = "derouleur.jp2." + cle;
     if (stable) { try { var c = localStorage.getItem(k); if (c) return Promise.resolve(JSON.parse(c)); } catch (e) {} }
     return lireAccueil(j.y, j.m, j.d).then(function (textes) {
       if (stable) { try { localStorage.setItem(k, JSON.stringify(textes)); } catch (e) {} }
