@@ -896,6 +896,26 @@ body{padding-bottom:0}
   .der-scroll .t-amdt th .th-long{display:none}
   .der-scroll .t-amdt th .th-court{display:inline}
 }
+
+/* Annonce animée d'un scrutin public */
+.cloche-scr{position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle at center,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);animation:cs-fond 2.6s ease forwards}
+.cloche-scr .cs-boite{display:flex;flex-direction:column;align-items:center;gap:6px;transform-origin:center;animation:cs-zoom 2s cubic-bezier(.2,.7,.3,1) forwards,cs-sortie .6s ease 2s forwards}
+.cloche-scr .cs-cloche{font-size:84px;line-height:1;transform-origin:50% 8%;animation:cs-sonne .32s ease-in-out 0s 6 alternate;filter:drop-shadow(0 6px 14px rgba(120,80,0,.35))}
+.cloche-scr .cs-titre{font-size:58px;font-weight:900;color:#d0141e;text-transform:uppercase;letter-spacing:.04em;line-height:1;text-shadow:0 2px 0 #fff,0 0 22px rgba(255,255,255,.95),0 8px 24px rgba(160,0,0,.35);white-space:nowrap}
+.cloche-scr .cs-amdt{font-size:20px;font-weight:800;color:var(--navy);background:#fff;border-radius:99px;padding:4px 14px;box-shadow:0 6px 18px -8px rgba(20,33,61,.6)}
+@keyframes cs-zoom{0%{transform:scale(.25);opacity:0}12%{opacity:1}100%{transform:scale(1.35);opacity:1}}
+@keyframes cs-sortie{to{opacity:0;transform:scale(1.5)}}
+@keyframes cs-sonne{0%{transform:rotate(-22deg)}100%{transform:rotate(22deg)}}
+@keyframes cs-fond{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@media (max-width:720px){
+  .cloche-scr .cs-cloche{font-size:60px}
+  .cloche-scr .cs-titre{font-size:clamp(20px,6.6vw,30px)}
+  .cloche-scr .cs-amdt{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cloche-scr .cs-boite{animation:cs-sortie .6s ease 2s forwards}
+  .cloche-scr .cs-cloche{animation:none}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1287,7 +1307,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130181734";</script>
+<script>window.DEROULEUR_BUILD = "20261130182052";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2738,6 +2758,22 @@ body{padding-bottom:0}
     return h("span", { class: "grp" }, a.g);
   }
   // Scrutin public signalé par le sommaire du direct vidéo (dernier chapitre, depuis moins de 10 minutes).
+  // Scrutin public annoncé par le sommaire du direct : cloche qui sonne (sans son) et « Scrutin public » qui grossissent 2 s.
+  function annoncerScrutin(M) {
+    var sc = scrutinEnCours(); if (!sc || !sc.id) return;
+    if (sc.debut && Date.now() - sc.debut > 180000) return; // déjà ancien à l'ouverture : pas d'annonce
+    var vus; try { vus = JSON.parse(lsGet("derouleur.scrcloche") || "[]") || []; } catch (e) { vus = []; }
+    if (vus.indexOf(sc.id) >= 0) return;
+    vus.push(sc.id); lsSet("derouleur.scrcloche", JSON.stringify(vus.slice(-60)));
+    var P = M && M.prochain, old = document.getElementById("cloche-scr"); if (old) old.remove();
+    var o = h("div", { id: "cloche-scr", class: "cloche-scr", role: "status", "aria-live": "assertive" },
+      h("div", { class: "cs-boite" },
+        h("span", { class: "cs-cloche", "aria-hidden": "true" }, "🔔"),
+        h("span", { class: "cs-titre" }, "Scrutin public"),
+        P ? h("span", { class: "cs-amdt" }, "Amendement n° " + P.n) : null));
+    document.body.appendChild(o);
+    setTimeout(function () { o.remove(); }, 2600);
+  }
   function scrutinEnCours() {
     var L = window.DEROULEUR_LIVE, V = L && L.video ? L.video() : null, sc = V && V.scrutin;
     return sc && (!sc.debut || Date.now() - sc.debut < 480000) ? sc : null;
@@ -2941,6 +2977,7 @@ body{padding-bottom:0}
     var cfg = M.cfg, D = M.D, now = Date.now(), cur = M.cur;
     S.M = M;
     try { rendreSuivi(M, now); verifierAlertes(M, now); } catch (e) { if (window.console) console.warn(e); }
+    try { annoncerScrutin(M); } catch (e) { if (window.console) console.warn(e); }
     if (S.texteAffiche !== cfg.url_derouleur) {
       if (S.texteAffiche) { S.f = { article: "", groupe: "", statut: "", num: "", q: "" }; $("f-num").value = ""; $("f-q").value = ""; $("f-article").removeAttribute("data-sig"); }
       S.texteAffiche = cfg.url_derouleur;
