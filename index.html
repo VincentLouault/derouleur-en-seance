@@ -661,6 +661,48 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
 @keyframes clignoteEncart{50%{opacity:.55}}
 .tv-info{margin:0 0 6px;font-size:12px;color:rgba(255,255,255,.75)}
 .tv-scroll{max-height:340px}
+.ancien{display:none!important}
+.barre-outils{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9200;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px);background:rgba(20,33,61,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px;border-radius:99px;box-shadow:0 14px 34px -12px rgba(0,0,0,.65)}
+.barre-outils .bo-direct{all:unset;cursor:pointer;background:var(--red-btn);color:#fff;font-weight:800;font-size:15px;padding:10px 18px;border-radius:99px;white-space:nowrap}
+.barre-outils .bo-direct:hover{background:#a51f1f}
+.barre-outils .bo-audio{all:unset;cursor:pointer;background:#fff;color:var(--navy);font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:99px;white-space:nowrap}
+.barre-outils .bo-audio.on{background:#ffe3e3;color:var(--red-btn)}
+.barre-outils .audio-msg{flex-basis:100%;order:3;text-align:center;color:#fff;font-size:12px;margin:0;padding:0 8px 2px}
+.barre-outils .audio-msg a{color:#e3c58c}
+body{padding-bottom:84px}
+.der-tabs{padding:10px 14px 6px}
+.der-scroll{max-height:min(72vh,760px);overflow-y:auto!important;overscroll-behavior:contain;position:relative}
+.der-scroll thead th{position:sticky;top:0;z-index:3;background:#f7f9fc}
+.der-scroll tr.sep-total td{position:sticky;top:41px;z-index:2;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;color:#fff}
+.der-scroll tr.sep-total.ex td{background:#a27a3a}.der-scroll tr.sep-total.co td{background:var(--red-btn)}.der-scroll tr.sep-total.av td{background:var(--navy2)}
+.der-bilan{padding:0 0 8px}
+@media (max-width:720px){
+  .barre-outils{bottom:10px;padding:6px;gap:6px}
+  .barre-outils .bo-direct{font-size:14px;padding:9px 14px}
+  .barre-outils .bo-audio{font-size:13.5px;padding:9px 12px}
+  .der-scroll{max-height:70vh}
+  .der-scroll tr.sep-total td{top:0}
+}
+.der-scroll tr.cur>td{background:#fff3a8!important}
+.der-scroll tr.dc-lie>td:first-child{position:relative}
+.der-scroll tr.dc-lie>td:first-child::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:4px;background:var(--red-btn)}
+.der-scroll tr.dc-debut>td:first-child::before{top:50%;border-radius:4px 4px 0 0}
+.der-scroll tr.dc-fin>td:first-child::before{bottom:50%;border-radius:0 0 4px 4px}
+.der-scroll tr.dc-debut>td:first-child::after,.der-scroll tr.dc-fin>td:first-child::after{content:"";position:absolute;left:5px;top:50%;width:11px;height:4px;margin-top:-2px;background:var(--red-btn);border-radius:2px}
+.der-scroll tr.dc-lie>td:first-child{padding-left:24px}
+@media (max-width:720px){
+  .der-scroll tr.dc-lie{box-shadow:inset 5px 0 0 var(--red-btn)}
+  .der-scroll tr.dc-debut{border-top:3px solid var(--red-btn)!important}
+  .der-scroll tr.dc-fin{border-bottom:3px solid var(--red-btn)!important}
+  .der-scroll tr.dc-lie>td:first-child{padding-left:14px}
+  .der-scroll tr.cur{background:#fff3a8!important}
+  .der-scroll tr.dc-lie>td:first-child::before,.der-scroll tr.dc-lie>td:first-child::after{display:none!important}
+  .barre-outils{flex-wrap:nowrap}
+  .barre-outils .bo-direct,.barre-outils .bo-audio{font-size:0!important}
+  .barre-outils .bo-direct::before{content:"● Amendement en cours";font-size:14px}
+  .barre-outils .bo-audio::before{content:"🔊 Son";font-size:14px}
+  .barre-outils .bo-audio.on::before{content:"⏹ Couper"}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -671,6 +713,10 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
 <meta name="theme-color" content="#14213d">
 </head>
 <body>
+<div class="barre-outils" id="barre-outils" role="toolbar" aria-label="Barre d'outils">
+  <button type="button" class="bo-direct" id="btn-direct-ancre" title="Aller à l'amendement en discussion">● Amendement en cours</button>
+  <button type="button" class="btn-audio btn-audio-haut bo-audio" data-audio aria-label="Activer le son de la séance">🔊 Activer le son de la séance</button>
+</div>
 <div class="total hidden" id="total" role="dialog" aria-modal="true" aria-labelledby="total-titre">
   <div class="total-carte">
     <div class="total-tete">
@@ -732,9 +778,6 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
 
   <div class="recherche" id="recherche">
     <div class="barre-direct">
-    <a class="btn-direct" id="btn-direct-ancre" href="#p-cours" onclick="var r=document.querySelector('#cours-body tr.cur')||document.getElementById('p-cours');if(r){r.scrollIntoView({behavior:'smooth',block:'center'});r.classList.add('flash');setTimeout(function(){r.classList.remove('flash');},2200);}return false;">● Amendements en cours (direct)</a>
-    <button type="button" class="btn-total" id="btn-total" title="Ouvrir le dérouleur complet : examinés, en cours et à venir">☰ Dérouleur total</button>
-    <button type="button" class="btn-audio btn-audio-haut" data-audio aria-label="Activer l'audio">🔊 Activer l'audio</button>
     <button type="button" class="btn-tuto" id="btn-tuto" title="Découvrir toutes les fonctions du dérouleur">❓ Tutoriel</button>
     </div>
     <div class="suivi-bar" id="suivi-bar"></div>
@@ -783,7 +826,20 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
       </div>
     </div>
 
-    <div class="panel green" id="p-archive">
+    <div class="panel navy" id="p-derouleur">
+      <div class="ph"><h3>Amendements</h3><span class="cnt" id="der-cnt"></span></div>
+      <div class="tabs der-tabs" id="der-tabs"></div>
+      <div class="scroll der-scroll" id="der-scroll">
+        <table class="t-amdt">
+          <thead><tr><th>Article</th><th>N°</th><th>Sénateur</th><th>Groupe</th><th>Avis de la commission</th><th>Avis du Gouvernement</th><th>Sort / statut</th></tr></thead>
+          <tbody id="der-body"></tbody>
+        </table>
+      </div>
+      <div class="der-bilan hidden" id="der-bilan"></div>
+      <span class="defile">Faites défiler : les amendements examinés au-dessus, ceux à venir en dessous ↕</span>
+    </div>
+
+    <div class="panel green hidden ancien" id="p-archive">
       <div class="ph"><h3>Amendements déjà examinés</h3><span class="cnt"><span id="arch-count">0</span> · dans l'ordre d'examen, le plus récent en bas</span></div>
       <div id="arch-body">
         <div class="tabs" id="tabs"></div>
@@ -793,8 +849,8 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
       </div>
     </div>
 
-    <div class="panel red" id="p-cours">
-      <div class="ph ph-audio"><h3>Amendements en cours</h3><span class="cnt" id="cours-cnt"></span><button type="button" class="btn-audio btn-audio-ph" data-audio>🔊 Activer l'audio</button></div>
+    <div class="panel red hidden ancien" id="p-cours">
+      <div class="ph ph-audio"><h3>Amendements en cours</h3><span class="cnt" id="cours-cnt"></span></div>
       <div class="scroll">
         <table class="t-amdt">
           <thead><tr><th>Article</th><th>N°</th><th>Sénateur</th><th>Groupe</th><th>Avis de la commission</th><th>Avis du Gouvernement</th><th>Statut</th></tr></thead>
@@ -803,7 +859,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
       </div>
     </div>
 
-    <div class="panel gold" id="p-avenir">
+    <div class="panel gold hidden ancien" id="p-avenir">
       <div class="ph"><h3>Amendements à venir</h3><span class="cnt" id="avenir-cnt"></span></div>
       <div class="scroll derouleur-av" id="avenir-scroll">
         <table class="t-amdt">
@@ -1039,7 +1095,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130095825";</script>
+<script>window.DEROULEUR_BUILD = "20261130140740";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2907,7 +2963,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
     // Archive
     $("arch-count").textContent = nb(M.examines.length);
     rendreArchive(M, exAff, now);
-    if (S.totalOuvert) rendreTotal(M, exAff, enCours, avF, now);
+    rendreDerouleur(M, exAff, enCours, avF, now);
 
     // Pied de page
     var st = { explicite: 0, deduit: 0, manuel: 0, none: 0 };
@@ -3349,7 +3405,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
   function messageAudio(t) {
     document.querySelectorAll(".audio-msg").forEach(function (m) { m.remove(); });
     if (!t) return;
-    document.querySelectorAll(".btn-audio-haut").forEach(function (b0) { var bd = b0.closest(".barre-direct") || b0; bd.parentNode.insertBefore(h("div", { class: "audio-msg audio-msg-haut" }, t[0], t[1] ? h("a", { href: t[1], target: "_blank", rel: "noopener" }, " écouter sur videos.senat.fr ↗") : null), bd.nextSibling); });
+    document.querySelectorAll(".btn-audio-haut").forEach(function (b0) { var bd = b0.closest(".barre-outils, .barre-direct") || b0; bd.insertBefore(h("div", { class: "audio-msg audio-msg-haut" }, t[0], t[1] ? h("a", { href: t[1], target: "_blank", rel: "noopener" }, " écouter sur videos.senat.fr ↗") : null), bd.firstChild); });
   }
   function arreterAudio() {
     AUDIO_D.on = false;
@@ -3391,14 +3447,12 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
     { cible: "#titre-outil", titre: "Bienvenue sur le dérouleur", html: "<p>Cet outil lit en direct le site du Sénat (dérouleur « En séance », ordre du jour, vidéo de la séance) et l'actualise toutes les 30 secondes. Il suit seul le texte en discussion, jour après jour.</p><p>Survolez ou touchez le titre pour revoir sa présentation.</p>" },
     { cible: ".rubriques .col-g", titre: "Texte en cours et textes à venir", html: "<p>Le texte examiné en séance, avec la pastille <b>En séance</b>, puis le prochain texte de l'ordre du jour (« Voir le suivant » pour les autres jours). Un clic sur un texte à venir affiche son dérouleur.</p><p>L'onglet <b>Textes passés</b> liste tous les textes examinés depuis le début de la session ordinaire : un clic ouvre leur dérouleur ; « Revenir au direct » ramène au texte en séance.</p><p>La phrase dessous donne l'estimation de fin des débats.</p>" },
     { cible: "#kpis", titre: "Les chiffres clés", html: "<ul><li>amendements déposés et examinés (adoptés, rejetés) ;</li><li>👍 / 👎 et « Donner un avis » : dites-nous ce que vous pensez du dérouleur ;</li><li>la jauge d'avancement du texte.</li></ul><p>Les horaires sont estimés à 20-25 amendements par heure, en tenant compte des temps de parole et de l'ordre du jour.</p>" },
-    { cible: "#btn-direct-ancre", titre: "Aller au direct", html: "<p>Le bouton rouge vous amène directement sur l'amendement en discussion, signalé par une <b>flèche rouge</b>, avec les amendements qui l'entourent.</p>" },
-    { cible: "#btn-total", titre: "Dérouleur total", html: "<p>Ouvre le dérouleur complet : les amendements déjà examinés, en cours et à venir dans une seule liste. Elle se recentre sur l'amendement en cours à chaque actualisation (sauf si vous êtes en train de la parcourir) ; le bouton rouge « Amendement en cours » y ramène à tout moment.</p>" },
+    { cible: "#barre-outils", titre: "La barre d'outils", html: "<p>Toujours visible en bas de l'écran :</p><ul><li><b>● Amendement en cours</b> vous amène sur l'amendement en discussion dans le dérouleur, signalé par une flèche rouge ;</li><li><b>🔊 Activer le son de la séance</b> diffuse le direct de l'hémicycle sans quitter la page.</li></ul>" },
     { cible: "#suivi-bar", titre: "Mes sénateurs", html: "<p>« Choisir » : sélectionnez des sénateurs ou des groupes. Leurs amendements sont <b>surlignés en vert avec une ★</b> partout.</p><ul><li>cochez « Premier signataire » et/ou « Cosignataires » ;</li><li>« Seulement leurs amendements » filtre les tableaux ;</li><li>une <b>alerte</b> (vibration, notification) prévient quand un de leurs amendements arrive à 10 puis 3 amendements ;</li><li>« Envoyer mes favoris vers un autre appareil » les recopie sur votre téléphone.</li></ul>" },
     { cible: ".recherche .filtres", titre: "Rechercher", html: "<p>Filtrez par article, groupe, statut, n° d'amendement (« I-27 » ou « 27 ») ou nom de sénateur. La recherche s'applique aux amendements, mais aussi aux articles et aux orateurs.</p>" },
     { cible: "#s-orateurs", titre: "Prises de parole", html: "<p>Les orateurs inscrits de l'étape en cours, synchronisés avec le <b>sommaire du direct vidéo</b> :</p><ul><li>ceux qui ont parlé disparaissent ;</li><li>l'orateur <b>à la tribune</b> a une batterie qui se vide avec son temps de parole, puis affiche <b>« CONCLURE »</b>.</li></ul>" },
     { cible: "#p-articles", titre: "Articles à venir", html: "<p>Chaque article avec ses amendements et ses heures de passage estimées (sur 2 jours de séance). En italique, les autres points de l'<b>ordre du jour</b> : autres textes, questions d'actualité, réunions de commission.</p><p>Cliquez sur un article pour voir ses amendements.</p>" },
-    { cible: "#s-amendements", titre: "Les amendements", html: "<ul><li><b>déjà examinés</b> (les 4 plus récents en bas, les plus anciens en remontant, avec les onglets par sort et les bilans), <b>en cours</b> et <b>à venir</b> (liste qui défile) ;</li><li>« Objet » : une phrase de l'exposé des motifs ;</li><li>« Amdt de groupe » : amendement déposé au nom d'un groupe ;</li><li>bouton doré « Scrutin public » sous le sort d'un amendement mis aux voix par scrutin public : un clic ouvre le résultat détaillé (hémicycle siège par siège, pour/contre, détail par groupe) ;</li><li>« +N » : les cosignataires (la liste s'efface au bout d'une minute) ;</li><li>avis de la commission et du Gouvernement, sorts en tampons.</li></ul>" },
-    { cible: "[data-audio]", titre: "Écouter la séance", html: "<p>« Activer l'audio » (ici ou en tête des amendements en cours) diffuse le son du direct de l'hémicycle, sans quitter la page.</p>" },
+    { cible: "#p-derouleur", titre: "Le Dérouleur", html: "<p>Une seule liste qui se déroule : les amendements <b>déjà examinés</b> (bandeau doré), <b>en cours</b> (bandeau rouge) et <b>à venir</b> (bandeau bleu). Elle se recentre sur l'amendement en cours à chaque actualisation, sauf si vous êtes en train de la parcourir.</p><ul><li>« Objet » : une phrase de l'exposé des motifs ;</li><li>« Amdt de groupe » : amendement déposé au nom d'un groupe ;</li><li>bouton doré « Scrutin public » sous le sort : résultat détaillé du vote (hémicycle, groupes) ;</li><li>« +N » : les cosignataires ; avis de la commission et du Gouvernement ; sorts en tampons ;</li><li>onglets « Bilan par groupe » et « Bilan par article ».</li></ul>" },
     { cible: "#s-actus", titre: "Actualités", html: "<p>Les dernières infos de Public Sénat et de LCP sur 24 heures (3 visibles, les autres en dépliant).</p>" },
     { cible: "#titre-outil", titre: "Sur votre téléphone et votre ordinateur", html: "<p>Ajoutez le dérouleur à l'écran d'accueil (iPhone : Partager → « Sur l'écran d'accueil » ; Android et ordinateur : « Installer l'application ») pour l'ouvrir comme une application, avec l'icône « V ».</p><p>La page se met à jour seule, même restée ouverte en arrière-plan.</p>" }
   ];
@@ -3512,6 +3566,103 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
       ]).then(fini);
     });
   }
+  /* ---------- Le Dérouleur : examinés, en cours et à venir fusionnés dans une seule liste ---------- */
+  function rendreDerouleur(M, ex, cours, av, now) {
+    var tb = $("der-body"), sc = $("der-scroll"), tabs = vide($("der-tabs")), bil = $("der-bilan");
+    var onglet = S.ongletDer || "liste";
+    [["liste", "Dérouleur"], ["groupes", "Bilan par groupe"], ["articles", "Bilan par article"]].forEach(function (o) {
+      tabs.appendChild(h("button", { type: "button", class: "tab" + (onglet === o[0] ? " on" : ""), onclick: function () { S.ongletDer = o[0]; S.derUser = 0; rendre(); } }, o[1]));
+    });
+    $("der-cnt").textContent = nb(ex.length) + " examinés · " + nb(cours.length) + " en cours · " + nb(av.length) + " à venir";
+    if (onglet !== "liste") {
+      sc.classList.add("hidden"); bil.classList.remove("hidden");
+      var memo = S.onglet; S.onglet = onglet;
+      var arch = $("arch-content"); rendreArchive(M, ex, now); vide(bil); while (arch.firstChild) bil.appendChild(arch.firstChild);
+      S.onglet = memo; rendreArchive(M, ex, now);
+      return;
+    }
+    sc.classList.remove("hidden"); bil.classList.add("hidden");
+    // Position de lecture dans le cadre : la ligne en haut du cadre et son décalage, pour la remettre en place.
+    var ancre = null, qb = sc.getBoundingClientRect();
+    if (tb.firstChild) {
+      var lignes = tb.querySelectorAll("tr[data-ancre]");
+      for (var i = 0; i < lignes.length; i++) { var r = lignes[i].getBoundingClientRect(); if (r.bottom > qb.top + 1) { ancre = { cle: lignes[i].getAttribute("data-ancre"), dy: r.top - qb.top }; break; } }
+    }
+    vide(tb);
+    var sep = function (t, cls) { tb.appendChild(h("tr", { class: "sep-total " + cls }, h("td", { colspan: 7 }, t))); };
+    sep("Déjà examinés · " + nb(ex.length), "ex"); ex.forEach(function (a) { tb.appendChild(ligneAmdt(a, M, "passe", now)); });
+    sep("En cours", "co"); if (!cours.length) tb.appendChild(ligneVide(7, "Aucun amendement en cours d'examen.")); cours.forEach(function (a) { tb.appendChild(ligneAmdt(a, M, "cours", now)); });
+    sep("À venir · " + nb(av.length), "av");
+    // Les amendements à venir se chargent par tranches au fil du défilement (plusieurs milliers possibles).
+    S.maxDer = Math.max(150, S.maxDer || 150);
+    var nDer = 0, suite = null;
+    function ajouter(jusque) {
+      if (suite) { suite.remove(); suite = null; }
+      av.slice(nDer, jusque).forEach(function (a) { tb.appendChild(ligneAmdt(a, M, "venir", now)); });
+      nDer = Math.min(jusque, av.length);
+      if (av.length > nDer) { suite = ligneVide(7, "Chargement des " + nb(av.length - nDer) + " amendements suivants en faisant défiler…"); tb.appendChild(suite); }
+    }
+    ajouter(S.maxDer);
+    // Crochet rouge reliant les amendements d'une même discussion commune.
+    var parAncre = {};
+    ex.forEach(function (a) { parAncre["passe:" + a.n] = a; }); cours.forEach(function (a) { parAncre["cours:" + a.n] = a; }); av.forEach(function (a) { parAncre["venir:" + a.n] = a; });
+    function crochets() {
+      var rows = tb.querySelectorAll("tr[data-ancre]"), prec = null, run = [];
+      function fermer() {
+        if (run.length > 1) run.forEach(function (r, k) { r.classList.add("dc-lie", k === 0 ? "dc-debut" : k === run.length - 1 ? "dc-fin" : "dc-milieu"); });
+        run = [];
+      }
+      for (var i = 0; i < rows.length; i++) {
+        var a = parAncre[rows[i].getAttribute("data-ancre")], dc = a && a.dc;
+        if (dc && dc === prec) run.push(rows[i]); else { fermer(); if (dc) run.push(rows[i]); }
+        prec = dc || null;
+      }
+      fermer();
+    }
+    crochets();
+    sc._plus = function () { if (nDer < av.length && sc.scrollTop + sc.clientHeight > sc.scrollHeight - 600) { S.maxDer = nDer + 200; ajouter(S.maxDer); crochets(); } };
+    if (!sc._suivi) {
+      sc._suivi = 1;
+      ["wheel", "touchstart", "touchmove", "keydown", "mousedown"].forEach(function (ev) { sc.addEventListener(ev, function () { S.derUser = Date.now(); }, { passive: true }); });
+      sc.addEventListener("scroll", function () { if (sc._plus) sc._plus(); }, { passive: true });
+    }
+    // Sans geste de l'usager depuis 20 s : recentrage sur l'amendement en cours ; sinon on garde la ligne qu'il lisait.
+    if (Date.now() - Math.max(S.derUser || 0, S.pageUser || 0) > 60000 || !ancre) derCentrer(false);
+    else {
+      var e = tb.querySelector('tr[data-ancre="' + ancre.cle.replace(/"/g, '\\"') + '"]');
+      if (e) sc.scrollTop += (e.getBoundingClientRect().top - sc.getBoundingClientRect().top) - ancre.dy;
+    }
+  }
+  function derCentrer(doux) {
+    var sc = $("der-scroll"), r = sc.querySelector("tr.cur") || sc.querySelector("tr.sep-total.co");
+    if (!r) return;
+    var top = r.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight / 2 + r.offsetHeight / 2;
+    sc.scrollTo({ top: Math.max(0, top), behavior: doux ? "smooth" : "auto" });
+  }
+  // Une minute sans activité sur la page (doigt, molette, clavier, souris) : retour sur l'amendement en cours.
+  (function () {
+    var act = Date.now(), fait = false;
+    // (les défilements faits par la page elle-même ne comptent pas : seuls les gestes de l'usager)
+    ["touchstart", "touchmove", "wheel", "keydown", "mousedown", "mousemove"].forEach(function (ev) {
+      window.addEventListener(ev, function () { act = Date.now(); fait = false; }, { passive: true, capture: true });
+    });
+    setInterval(function () {
+      if (fait || Date.now() - act < 60000) return;
+      if (S.totalOuvert || document.documentElement.classList.contains("porte-ouverte") || (typeof TU !== "undefined" && TU.carte)) return;
+      fait = true; allerDirect();
+    }, 5000);
+  })();
+  function allerDirect() {
+    S.scrollAuto = Date.now();
+    S.derUser = 0; S.ongletDer = "liste";
+    var p = $("p-derouleur"); if (!p) return;
+    if ($("der-scroll").classList.contains("hidden")) rendre();
+    var r = p.getBoundingClientRect();
+    if (r.top < 0 || r.top > innerHeight * 0.3) window.scrollTo({ top: Math.max(0, scrollY + r.top - 70), behavior: "smooth" });
+    derCentrer(true);
+    var c = $("der-scroll").querySelector("tr.cur"); if (c) { c.classList.add("flash"); setTimeout(function () { c.classList.remove("flash"); }, 2200); }
+  }
+
   /* ---------- Dérouleur total : examinés, en cours et à venir dans une seule liste, recentrée sur l'amendement en cours ---------- */
   function rendreTotal(M, ex, cours, av, now) {
     var tb = vide($("total-body")), sc = $("total-scroll");
@@ -3538,6 +3689,7 @@ td.c-passage .plus-tard{color:var(--navy2);font-weight:600;opacity:.75}
     S.totalOuvert = false; $("total").classList.add("hidden"); document.documentElement.classList.remove("porte-ouverte"); vide($("total-body"));
   }
   function lierTotal() {
+    if ($("btn-direct-ancre")) $("btn-direct-ancre").addEventListener("click", allerDirect);
     if (!$("btn-total")) return;
     $("btn-total").addEventListener("click", ouvrirTotal);
     $("total-fermer").addEventListener("click", fermerTotal);
