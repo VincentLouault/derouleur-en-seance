@@ -1,5 +1,5 @@
 {
-"maj": 1796032503594,
+"maj": 1796037020626,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Procès pour apologie du terrorisme: Rima Hassan condamnée à six mois de prison avec sursis",
+"lien": "https://lcp.fr/actualites/proces-pour-apologie-du-terrorisme-rima-hassan-condamnee-a-six-mois-de-prison-avec",
+"date": 1796035140000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: Sébastien Lecornu entame une semaine de consultations politiques pour tenter de trouver un compromis",
 "lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-entame-une-semaine-de-consultations-politiques-pour-tenter",
 "date": 1796031660000,
@@ -140,12 +146,6 @@
 "titre": "\"Pas créer de doute et de trouble\": Emmanuel Macron recadre Teddy Riner sur l'aide à l'Ukraine",
 "lien": "https://lcp.fr/actualites/pas-creer-de-doute-et-de-trouble-emmanuel-macron-recadre-teddy-riner-sur-l-aide-a-l",
 "date": 1795729500000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: David Lisnard, candidat de l'automne ou ascension durable?",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-david-lisnard-candidat-de-l-automne-ou-ascension-durable-445996",
-"date": 1795720620000,
 "source": "LCP"
 }
 ]
