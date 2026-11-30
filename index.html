@@ -861,6 +861,33 @@ body{padding-bottom:0}
   .der-scroll tr.id-lie>td:nth-child(3)::before{left:15px}
   .der-scroll tr.id-debut>td:nth-child(3)::after,.der-scroll tr.id-fin>td:nth-child(3)::after{left:6px;width:13px}
 }
+
+/* Onglets du dérouleur dans le bandeau bleu, après les compteurs */
+#p-derouleur .ph{align-items:center}
+#p-derouleur .ph .der-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 0 6px;border:0;background:transparent}
+#p-derouleur .ph .der-tabs .tab{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);font-size:13px;padding:4px 12px}
+#p-derouleur .ph .der-tabs .tab:hover{background:rgba(255,255,255,.12)}
+#p-derouleur .ph .der-tabs .tab.on{background:#fff;color:var(--navy);border-color:#fff;font-weight:600}
+/* En-têtes du tableau plus discrets */
+.der-scroll .t-amdt th{font-size:9.5px!important;padding-top:6px!important;padding-bottom:6px!important;letter-spacing:.03em!important;line-height:1.2}
+/* Colonne « Article » resserrée : place pour les sorts (« Non soutenu »…) */
+@media (min-width:1100px){
+  .der-scroll .t-amdt th:nth-child(1),.der-scroll .t-amdt td:nth-child(1){width:18%}
+  .der-scroll .t-amdt th:nth-child(2),.der-scroll .t-amdt td:nth-child(2){width:16%}
+  .der-scroll .t-amdt th:nth-child(3),.der-scroll .t-amdt td:nth-child(3){width:20%}
+  .der-scroll .t-amdt th:nth-child(4),.der-scroll .t-amdt td:nth-child(4){width:9%}
+  .der-scroll .t-amdt th:nth-child(5),.der-scroll .t-amdt td:nth-child(5),.der-scroll .t-amdt th:nth-child(6),.der-scroll .t-amdt td:nth-child(6){width:9%}
+  .der-scroll .t-amdt th:nth-child(7),.der-scroll .t-amdt td:nth-child(7){width:19%}
+}
+@media (min-width:721px) and (max-width:1099px){
+  .der-scroll .t-amdt th:nth-child(1),.der-scroll .t-amdt td:nth-child(1){width:16%}
+  .der-scroll .t-amdt th:nth-child(2),.der-scroll .t-amdt td:nth-child(2){width:16%}
+  .der-scroll .t-amdt th:nth-child(3),.der-scroll .t-amdt td:nth-child(3){width:18%}
+  .der-scroll .t-amdt th:nth-child(4),.der-scroll .t-amdt td:nth-child(4){width:10%}
+  .der-scroll .t-amdt th:nth-child(5),.der-scroll .t-amdt td:nth-child(5),.der-scroll .t-amdt th:nth-child(6),.der-scroll .t-amdt td:nth-child(6){width:11%}
+  .der-scroll .t-amdt th:nth-child(7),.der-scroll .t-amdt td:nth-child(7){width:18%}
+  .der-scroll .t-amdt td:nth-child(7) .tampon{font-size:11px!important;padding:2px 7px!important}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -985,11 +1012,10 @@ body{padding-bottom:0}
     </div>
 
     <div class="panel navy" id="p-derouleur">
-      <div class="ph"><h3>Amendements</h3><span class="cnt" id="der-cnt"></span></div>
-      <div class="tabs der-tabs" id="der-tabs"></div>
+      <div class="ph"><h3>Amendements</h3><span class="cnt" id="der-cnt"></span><div class="tabs der-tabs" id="der-tabs"></div></div>
       <div class="scroll der-scroll" id="der-scroll">
         <table class="t-amdt">
-          <thead><tr><th>Article</th><th>N°</th><th>Sénateur</th><th>Groupe</th><th>Avis de la commission</th><th>Avis du Gouvernement</th><th>Sort / statut</th></tr></thead>
+          <thead><tr><th>Article</th><th>N°</th><th>Sénateur</th><th>Groupe</th><th>Avis commission</th><th>Avis Gouvernement</th><th>Sort</th></tr></thead>
           <tbody id="der-body"></tbody>
         </table>
       </div>
@@ -1253,7 +1279,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130181105";</script>
+<script>window.DEROULEUR_BUILD = "20261130181318";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
