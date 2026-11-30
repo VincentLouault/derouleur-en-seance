@@ -1,5 +1,5 @@
 {
-"maj": 1796063386387,
+"maj": 1796067743264,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "Féminisation du sport: une proposition de loi transpartisane pour obliger les fédérations à avoir une coprésidence femme-homme",
+"lien": "https://lcp.fr/actualites/feminisation-du-sport-une-proposition-de-loi-transpartisane-pour-obliger-les-federations",
+"date": 1796065920000,
+"source": "LCP"
+},
+{
+"titre": "François Hollande, recours du PS pour la présidentielle? \"Nous n'avons qu'un candidat, c'est Raphaël Glucksmann\", tranche Boris Vallaud",
+"lien": "https://lcp.fr/actualites/francois-hollande-recours-du-ps-pour-la-presidentielle-nous-n-avons-qu-un-candidat-c-est",
+"date": 1796065080000,
+"source": "LCP"
+},
+{
+"titre": "Commission d'enquête sur la pauvreté: dans son rapport, le député Gérard Leseul préconise de porter le Smic à 1.700 euros",
+"lien": "https://lcp.fr/actualites/commission-d-enquete-sur-la-pauvrete-dans-son-rapport-le-depute-gerard-leseul-preconise",
+"date": 1796063400000,
+"source": "LCP"
+},
+{
 "titre": "Économie, droits des femmes, alliances… Ce qui sépare le RN de son allié espagnol Vox",
 "lien": "https://lcp.fr/actualites/economie-droits-des-femmes-alliances-ce-qui-separe-le-rn-de-son-allie-espagnol-vox",
 "date": 1796055660000,
@@ -128,24 +146,6 @@
 "titre": "Salles pleines et inflation: les insoumis face aux conséquences financières de la \"dynamique\" de Jean-Luc Mélenchon",
 "lien": "https://lcp.fr/actualites/salles-pleines-et-inflation-les-insoumis-face-aux-consequences-financieres-de-la",
 "date": 1795935900000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: que sont les ordonnances et dans quels cas le gouvernement peut-il les utiliser?",
-"lien": "https://lcp.fr/actualites/budget-2027-que-sont-les-ordonnances-et-dans-quels-cas-le-gouvernement-peut-il-les",
-"date": 1795847760000,
-"source": "LCP"
-},
-{
-"titre": "Pouvoir d'achat, sécurité, aller-retour dans l'Hexagone: Ce que promet Marine Le Pen aux outre-mer pour 2027",
-"lien": "https://lcp.fr/actualites/pouvoir-d-achat-securite-aller-retour-dans-l-hexagone-ce-que-promet-marine-le-pen-aux",
-"date": 1795794120000,
-"source": "LCP"
-},
-{
-"titre": "\"Poursuivre l’esprit des purges\": Danielle Simonnet dénonce le refus de LFI de rencontrer ses anciens députés",
-"lien": "https://lcp.fr/actualites/poursuivre-l-esprit-des-purges-danielle-simonnet-denonce-le-refus-de-lfi-de-rencontrer",
-"date": 1795783800000,
 "source": "LCP"
 }
 ]
