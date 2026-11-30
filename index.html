@@ -750,6 +750,17 @@ body{padding-bottom:0}
   .der-scroll .t-amdt td:nth-child(2) .obj-sous{display:inline-flex;margin:0 0 0 6px!important;vertical-align:1px}
   .der-scroll .t-amdt td{line-height:1.3}
 }
+/* Son à gauche d'« Amendement en cours », en haut à droite, deux fois plus petit */
+.barre-outils{position:fixed!important;top:12px;right:12px;left:auto!important;bottom:auto!important;z-index:9200;display:flex!important;align-items:center;gap:6px;flex-direction:row}
+.barre-outils .bo-direct,.barre-outils .bo-audio{position:static!important}
+.barre-outils .bo-audio{order:-1;font-size:9.5px!important;padding:3px 7px!important;border-width:1px}
+.barre-outils .audio-msg{position:absolute!important;top:100%!important;right:0!important;left:auto!important;margin-top:6px}
+@media (max-width:720px){
+  .barre-outils{top:8px;right:8px}
+  .barre-outils .bo-audio{padding:3px 6px!important;font-size:0!important}
+  .barre-outils .bo-audio::before{content:"🔊"!important;font-size:11px!important}
+  .barre-outils .bo-audio.on::before{content:"⏹"!important}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1142,7 +1153,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130144100";</script>
+<script>window.DEROULEUR_BUILD = "20261130174754";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
