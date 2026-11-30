@@ -1142,7 +1142,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130143701";</script>
+<script>window.DEROULEUR_BUILD = "20261130144100";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3699,7 +3699,7 @@ body{padding-bottom:0}
     // Hauteur du cadre : 10 amendements visibles sur ordinateur (5 sur téléphone) autour de l'amendement en cours,
     // plus l'en-tête et un bandeau.
     (function () {
-      var NV = matchMedia("(max-width:720px)").matches ? 5 : 11; // (11 lignes de hauteur : 10 entières visibles une fois centrées)
+      var NV = matchMedia("(max-width:720px)").matches ? 5 : 9; // (9 lignes de hauteur : 8 entières visibles une fois centrées)
       var rs = Array.prototype.slice.call(tb.querySelectorAll("tr[data-ancre]")), ic = rs.indexOf(tb.querySelector("tr.cur"));
       if (rs.length <= NV) { sc.style.maxHeight = ""; return; }
       var d0 = Math.max(0, Math.min(rs.length - NV, (ic < 0 ? 0 : ic) - 3)), hh = 0;
@@ -3707,7 +3707,7 @@ body{padding-bottom:0}
       var th = sc.querySelector("thead"), tete = th && getComputedStyle(th).display !== "none" ? th.getBoundingClientRect().height : 0;
       var sep0 = tb.querySelector("tr.sep-total"), hs = sep0 ? 2 * sep0.getBoundingClientRect().height : 0; // (bandeaux « En cours » et « À venir »)
       var hMax = Math.round(tete + hs + hh + 2);
-      if (matchMedia("(max-width:720px)").matches) hMax = Math.min(hMax, Math.round(innerHeight * 0.75));
+      hMax = Math.min(hMax, Math.round(innerHeight * (matchMedia("(max-width:720px)").matches ? 0.75 : 0.78))); // le cadre laisse voir la page autour
       sc.style.maxHeight = hMax + "px";
     })();
     // Sans geste de l'usager depuis 20 s : recentrage sur l'amendement en cours ; sinon on garde la ligne qu'il lisait.
