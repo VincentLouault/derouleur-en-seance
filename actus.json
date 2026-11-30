@@ -1,5 +1,5 @@
 {
-"maj": 1796050940173,
+"maj": 1796055247893,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Pensions alimentaires: un texte instaurant une majoration en cas de non-respect du droit de visite et d'hébergement examiné par les députés",
+"lien": "https://lcp.fr/actualites/pensions-alimentaires-un-texte-instaurant-une-majoration-en-cas-de-non-respect-du-droit",
+"date": 1796052060000,
+"source": "LCP"
+},
+{
 "titre": "Financement libyen de la campagne de 2007: Nicolas Sarkozy condamné en appel à cinq ans de prison ferme",
 "lien": "https://lcp.fr/actualites/financement-libyen-de-la-campagne-de-2007-nicolas-sarkozy-condamne-en-appel-a-cinq-ans",
 "date": 1796050620000,
@@ -140,12 +146,6 @@
 "titre": "Si elle est élue, Marine Le Pen veut obliger les journalistes à respecter le secret de l'instruction",
 "lien": "https://lcp.fr/actualites/si-elle-est-elue-marine-le-pen-veut-obliger-les-journalistes-a-respecter-le-secret-de-l",
 "date": 1795782900000,
-"source": "LCP"
-},
-{
-"titre": "\"Vous humiliez l'Assemblée nationale\": la niche parlementaire des LR s'achève dans la discorde",
-"lien": "https://lcp.fr/actualites/vous-humiliez-l-assemblee-nationale-la-niche-parlementaire-des-lr-s-acheve-dans-la",
-"date": 1795777380000,
 "source": "LCP"
 }
 ]
