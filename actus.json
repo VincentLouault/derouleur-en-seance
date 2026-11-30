@@ -1,5 +1,5 @@
 {
-"maj": 1796027217010,
+"maj": 1796032503594,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: Sébastien Lecornu entame une semaine de consultations politiques pour tenter de trouver un compromis",
+"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-entame-une-semaine-de-consultations-politiques-pour-tenter",
+"date": 1796031660000,
+"source": "LCP"
+},
+{
 "titre": "\"Vague patriote\" ou \"mauvaise nouvelle\": les réactions françaises à la victoire de la droite et de l'extrême droite en Espagne",
 "lien": "https://lcp.fr/actualites/vague-patriote-ou-mauvaise-nouvelle-les-reactions-francaises-a-la-victoire-de-la-droite",
 "date": 1796026380000,
@@ -140,12 +146,6 @@
 "titre": "Présidentielle 2027: David Lisnard, candidat de l'automne ou ascension durable?",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-david-lisnard-candidat-de-l-automne-ou-ascension-durable-445996",
 "date": 1795720620000,
-"source": "LCP"
-},
-{
-"titre": "Pharmacies: les députés adoptent un texte pour assouplir les règles d'installation en milieu rural",
-"lien": "https://lcp.fr/actualites/pharmacies-les-deputes-adoptent-un-texte-pour-assouplir-les-regles-d-installation-en",
-"date": 1795718220000,
 "source": "LCP"
 }
 ]
