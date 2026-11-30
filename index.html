@@ -787,6 +787,20 @@ body{padding-bottom:0}
 .der-scroll .t-amdt tr[data-ancre]>td:nth-child(1){font-weight:700;font-size:14.5px;color:var(--navy)}
 .der-scroll .t-amdt tr[data-ancre]>td:nth-child(2)>a,.der-scroll .t-amdt tr[data-ancre]>td:nth-child(2)>span>a:first-child{font-size:16px;font-weight:700}
 .der-scroll .t-amdt tr[data-ancre]>td:nth-child(3){font-weight:700;font-size:15px;color:var(--ink)}
+
+/* Sous-amendements : lien rouge avec l'amendement de rattachement (colonne des numéros) */
+.der-scroll .sub2.sub-dc{color:var(--red-btn);font-weight:600}
+.der-scroll .sub2.sub-id{color:#2f9a3a;font-weight:600}
+@media (min-width:721px){
+  .der-scroll tr.sa-lie>td:nth-child(2){position:relative;padding-left:22px}
+  .der-scroll tr.sa-lie>td:nth-child(2)::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:3px;background:var(--red-btn)}
+  .der-scroll tr.sa-pere:not(.sa-fils)>td:nth-child(2)::before{top:16px}
+  .der-scroll tr.sa-fin:not(.sa-pere)>td:nth-child(2)::before{bottom:auto;height:19px}
+  .der-scroll tr.sa-pere>td:nth-child(2)::after,.der-scroll tr.sa-fils>td:nth-child(2)::after{content:"";position:absolute;left:6px;top:16px;width:12px;height:3px;background:var(--red-btn);border-radius:2px}
+}
+@media (max-width:720px){
+  .der-scroll tr.sa-lie>td:nth-child(2){box-shadow:inset 3px 0 0 var(--red-btn);padding-left:10px}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1179,7 +1193,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130175153";</script>
+<script>window.DEROULEUR_BUILD = "20261130175503";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -1423,7 +1437,8 @@ body{padding-bottom:0}
         var g = qual || grp || (slug && GROUPES_FICHES[slug]) || null;
         if (g) a.g = g;
         if (grp) a.ag = 1; // « M. X (groupe …) » dans le dérouleur : amendement déposé au nom du groupe
-        if (e.getAttribute("data-amdperid")) a.sa = 1;
+        if (e.getAttribute("data-amdperid")) { a.sa = 1; a.per = e.getAttribute("data-amdperid"); }
+        if (e.getAttribute("data-amdid")) a.uid = e.getAttribute("data-amdid");
         if (al) a.al = al;
         var dup = e.getAttribute("data-duplicate"), thr = e.getAttribute("data-thread");
         if (dup && dup !== "-1") a.id = dup;
@@ -2200,7 +2215,7 @@ body{padding-bottom:0}
     var cfg = config(), D = cur.donnees;
     var divs = D.divisions.map(function (d, i) { return { i: i, libelle: d.libelle, type: d.type, sort: d.sort, total: 0, restants: 0, examines: 0, cpt: {} }; });
     var am = D.amendements.map(function (a, k) {
-      var x = { k: k, n: a.n, base: cleAmdt(a.n), d: a.d, al: a.al || "", a: a.a, g: a.g || null, gs: a.gs || null, s: a.s || null, sa: !!a.sa, ag: !!a.ag, sInfo: a.sInfo || null, c: a.c || null, v: a.v || null, o: a.o || null, cs: a.cs || null, dc: a.dc || null, id: a.id || null };
+      var x = { k: k, n: a.n, base: cleAmdt(a.n), d: a.d, al: a.al || "", a: a.a, g: a.g || null, gs: a.gs || null, s: a.s || null, sa: !!a.sa, ag: !!a.ag, sInfo: a.sInfo || null, c: a.c || null, v: a.v || null, o: a.o || null, cs: a.cs || null, dc: a.dc || null, id: a.id || null, uid: a.uid || null, per: a.per || null };
       var dv = divs[a.d];
       if (dv) { dv.total++; if (x.s) { dv.examines++; dv.cpt[x.s] = (dv.cpt[x.s] || 0) + 1; } else dv.restants++; }
       return x;
@@ -2725,8 +2740,8 @@ body{padding-bottom:0}
       url ? h("a", { href: url, target: "_blank", rel: "noopener", title: "Ouvrir l'amendement sur senat.fr" }, a.n) : a.n,
       a.sa ? h("span", { class: "tag sa" }, "sous-amdt") : null,
       estProchain && (mode === "venir" || mode === "cours") ? h("span", { class: "tag next" }, M.enDirect ? "En séance" : "Prochain") : null,
-      a.ndc > 1 ? h("span", { class: "sub2" }, "discussion commune (" + a.ndc + ")") : null,
-      a.nid > 1 ? h("span", { class: "sub2" }, "identiques (" + a.nid + ")") : null);
+      a.ndc > 1 ? h("span", { class: "sub2 sub-dc" }, "discussion commune (" + a.ndc + ")") : null,
+      a.nid > 1 ? h("span", { class: "sub2 sub-id" }, "identiques (" + a.nid + ")") : null);
     var celArticle;
     var dernier;
     if (mode === "venir") {
@@ -3737,6 +3752,16 @@ body{padding-bottom:0}
         precId = idt || null;
       }
       fermerId();
+      // Lien rouge, dans la colonne des numéros, entre un amendement et ses sous-amendements.
+      var posUid = {}, fin = {};
+      for (var u = 0; u < rows.length; u++) { var c = parAncre[rows[u].getAttribute("data-ancre")]; if (c && c.uid) posUid[c.uid] = u; rows[u].classList.remove("sa-lie", "sa-pere", "sa-fils", "sa-fin"); }
+      for (var v = 0; v < rows.length; v++) {
+        var f = parAncre[rows[v].getAttribute("data-ancre")];
+        if (!f || !f.per || posUid[f.per] === undefined || posUid[f.per] >= v) continue;
+        var pp = posUid[f.per]; rows[v].classList.add("sa-fils"); rows[pp].classList.add("sa-pere");
+        if (fin[pp] === undefined || fin[pp] < v) fin[pp] = v;
+      }
+      Object.keys(fin).forEach(function (pp) { pp = +pp; for (var w = pp; w <= fin[pp]; w++) rows[w].classList.add("sa-lie"); rows[fin[pp]].classList.add("sa-fin"); });
     }
     crochets();
     sc._plus = function () { if (nDer < av.length && sc.scrollTop + sc.clientHeight > sc.scrollHeight - 600) { S.maxDer = nDer + 200; ajouter(S.maxDer); crochets(); } };
