@@ -801,6 +801,48 @@ body{padding-bottom:0}
 @media (max-width:720px){
   .der-scroll tr.sa-lie>td:nth-child(2){box-shadow:inset 3px 0 0 var(--red-btn);padding-left:10px}
 }
+
+/* Pas de défilement horizontal dans le dérouleur : tout tient dans le cadre */
+.der-scroll{overflow-x:hidden!important;touch-action:pan-y}
+@media (min-width:721px){
+  .der-scroll .t-amdt{table-layout:fixed;width:100%;max-width:100%}
+  .der-scroll .t-amdt td,.der-scroll .t-amdt th{overflow-wrap:break-word;word-break:normal;min-width:0}
+  .der-scroll .t-amdt .sub2,.der-scroll .t-amdt .pill{white-space:normal}
+  .der-scroll .t-amdt td .tampon{max-width:100%}
+}
+@media (min-width:721px) and (max-width:1099px){
+  .der-scroll .t-amdt th:nth-child(1),.der-scroll .t-amdt td:nth-child(1){width:21%}
+  .der-scroll .t-amdt th:nth-child(2),.der-scroll .t-amdt td:nth-child(2){width:16%}
+  .der-scroll .t-amdt th:nth-child(3),.der-scroll .t-amdt td:nth-child(3){width:18%}
+  .der-scroll .t-amdt th:nth-child(4),.der-scroll .t-amdt td:nth-child(4){width:10%}
+  .der-scroll .t-amdt th:nth-child(5),.der-scroll .t-amdt td:nth-child(5),.der-scroll .t-amdt th:nth-child(6),.der-scroll .t-amdt td:nth-child(6){width:11%}
+  .der-scroll .t-amdt th:nth-child(7),.der-scroll .t-amdt td:nth-child(7){width:13%}
+  .der-scroll .t-amdt th{white-space:normal;font-size:10.5px}
+}
+@media (max-width:720px){
+  .der-scroll .t-amdt,.der-scroll .t-amdt tbody,.der-scroll .t-amdt tr,.der-scroll .t-amdt td{max-width:100%;min-width:0}
+  .der-scroll .t-amdt td{overflow-wrap:anywhere}
+}
+.der-scroll .t-amdt tr[data-ancre]>td:nth-child(1){font-weight:400!important}
+.der-scroll .t-amdt tr[data-ancre]>td:nth-child(1) .art-num{font-weight:800}
+
+@media (min-width:721px){
+  .der-scroll .t-amdt td .grp,.der-scroll .t-amdt td .amdt-groupe{white-space:normal;max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
+}
+@media (min-width:721px) and (max-width:1099px){
+  .der-scroll .t-amdt td:nth-child(4){font-size:12px}
+  .der-scroll .t-amdt td:nth-child(4) .amdt-groupe{font-size:9px;padding:2px 5px}
+  .der-scroll .t-amdt td:nth-child(7) .tampon{scale:none;font-size:10px!important;padding:2px 5px!important;letter-spacing:.03em!important;max-width:100%;box-sizing:border-box;white-space:normal}
+  .der-scroll .t-amdt tr[data-ancre]>td:nth-child(2)>a{font-size:14px}
+  .der-scroll .t-amdt td:nth-child(7) .btn-scrutin{max-width:100%;box-sizing:border-box;white-space:normal;font-size:10.5px;padding:3px 6px}
+  .der-scroll .t-amdt td:nth-child(n+4),.der-scroll .t-amdt th:nth-child(n+4){padding-left:6px!important;padding-right:6px!important}
+  .der-scroll .t-amdt th{font-size:9.5px!important;letter-spacing:.02em!important}
+  .der-scroll .t-amdt td:nth-child(5) .pill,.der-scroll .t-amdt td:nth-child(6) .pill,.der-scroll .t-amdt td:nth-child(7) .pill{font-size:10.5px!important;padding:2px 6px!important;white-space:nowrap!important;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+}
+
+@media (min-width:1100px){
+  .der-scroll .t-amdt td:nth-child(7) .pill{white-space:nowrap;font-size:13px;padding:3px 10px;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1193,7 +1235,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130175503";</script>
+<script>window.DEROULEUR_BUILD = "20261130180329";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2734,6 +2776,12 @@ body{padding-bottom:0}
       h("span", null, h("span", { class: "sw sw-p" }), "Pour"), h("span", null, h("span", { class: "sw sw-c" }), "Contre"), h("span", null, h("span", { class: "sw sw-a" }), "Abstention"), h("span", null, h("span", { class: "sw sw-n" }), "Ne prend pas part")));
   }
   function pillScrutin() { return h("span", { class: "pill scrutin", title: "D'après le sommaire du direct vidéo du Sénat" }, h("i", { "aria-hidden": "true" }), "Scrutin public"); }
+  // « Article 58 (crédits de la mission) - État B » : seul « Article 58 » en gras.
+  function libArticle(lib) {
+    var m = String(lib).match(/^(Article\s+additionnel|(?:Article|Art\.)\s+(?:liminaire|premier|1er|\d+\s*(?:er)?)(?:\s+(?:bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies|undecies|duodecies)\b)?(?:\s+[A-Z]\b(?!\s*-))?)/i);
+    if (!m) return lib;
+    return [h("strong", { class: "art-num" }, m[1]), lib.slice(m[1].length)];
+  }
   function ligneAmdt(a, M, mode, now) {
     var url = urlAmdt(a, M.cfg), dv = M.divs[a.d], estProchain = M.prochain && a.k === M.prochain.k;
     var numCell = h("td", { class: "n" },
@@ -2757,10 +2805,10 @@ body{padding-bottom:0}
     var ligneObjet = a.o ? h("tr", { class: "objet-row" + (S.objets && S.objets[a.n] ? "" : " hidden") }, h("td", { colspan: 7 }, h("span", { class: "objet-box" }, h("span", { class: "objet-lab" }, "Objet du n° " + a.n + " : "), a.o))) : null;
     var bObj = objet(a, ligneObjet); if (bObj) numCell.appendChild(h("span", { class: "obj-sous" }, bObj));
     var tr = h("tr", { class: cls || null, "data-ancre": mode + ":" + a.n },
-      h("td", null, estProchain && mode === "cours" ? h("span", { class: "fleche", "aria-label": "Amendement en discussion" }, "➤") : null, dv ? dv.libelle : "", alinea(a.al) ? h("span", { class: "sub2" }, alinea(a.al)) : null),
+      h("td", null, estProchain && mode === "cours" ? h("span", { class: "fleche", "aria-label": "Amendement en discussion" }, "➤") : null, dv ? libArticle(dv.libelle) : "", alinea(a.al) ? h("span", { class: "sub2" }, alinea(a.al)) : null),
       numCell,
       h("td", null, estSuivi(a) ? h("span", { class: "etoile", title: "Sénateur ou groupe suivi" }, "★ ") : null, a.a, cosig(a)),
-      h("td", null, celluleGroupe(a), a.ag ? h("span", { class: "amdt-groupe", title: "Amendement déposé au nom du groupe (indication du dérouleur « En séance »)" }, "Amdt de groupe") : null),
+      h("td", null, celluleGroupe(a), a.ag ? h("span", { class: "amdt-groupe", title: "Amendement déposé au nom du groupe (indication du dérouleur « En séance »)" }, "Amdt groupe") : null),
       h("td", null, pillAvis(a.c)),
       h("td", null, pillAvis(a.v)),
       dernier);
@@ -3574,7 +3622,7 @@ body{padding-bottom:0}
     { cible: ".recherche .filtres", titre: "Rechercher", html: "<p>Filtrez par article, groupe, statut, n° d'amendement (« I-27 » ou « 27 ») ou nom de sénateur. La recherche s'applique aux amendements, mais aussi aux articles et aux orateurs.</p>" },
     { cible: "#s-orateurs", titre: "Prises de parole", html: "<p>Les orateurs inscrits de l'étape en cours, synchronisés avec le <b>sommaire du direct vidéo</b> :</p><ul><li>ceux qui ont parlé disparaissent ;</li><li>l'orateur <b>à la tribune</b> a une batterie qui se vide avec son temps de parole, puis affiche <b>« CONCLURE »</b>.</li></ul>" },
     { cible: "#p-articles", titre: "Articles à venir", html: "<p>Chaque article avec ses amendements et ses heures de passage estimées (sur 2 jours de séance). En italique, les autres points de l'<b>ordre du jour</b> : autres textes, questions d'actualité, réunions de commission.</p><p>Cliquez sur un article pour voir ses amendements.</p>" },
-    { cible: "#p-derouleur", titre: "Le Dérouleur", html: "<p>Une seule liste qui se déroule : les amendements <b>déjà examinés</b> (bandeau doré), <b>en cours</b> (bandeau rouge) et <b>à venir</b> (bandeau bleu). Elle se recentre sur l'amendement en cours à chaque actualisation, sauf si vous êtes en train de la parcourir.</p><ul><li>« Objet » : une phrase de l'exposé des motifs ;</li><li>« Amdt de groupe » : amendement déposé au nom d'un groupe ;</li><li>bouton doré « Scrutin public » sous le sort : résultat détaillé du vote (hémicycle, groupes) ;</li><li>« +N » : les cosignataires ; avis de la commission et du Gouvernement ; sorts en tampons ;</li><li>onglets « Bilan par groupe » et « Bilan par article ».</li></ul>" },
+    { cible: "#p-derouleur", titre: "Le Dérouleur", html: "<p>Une seule liste qui se déroule : les amendements <b>déjà examinés</b> (bandeau doré), <b>en cours</b> (bandeau rouge) et <b>à venir</b> (bandeau bleu). Elle se recentre sur l'amendement en cours à chaque actualisation, sauf si vous êtes en train de la parcourir.</p><ul><li>« Objet » : une phrase de l'exposé des motifs ;</li><li>« Amdt groupe » : amendement déposé au nom d'un groupe ;</li><li>bouton doré « Scrutin public » sous le sort : résultat détaillé du vote (hémicycle, groupes) ;</li><li>« +N » : les cosignataires ; avis de la commission et du Gouvernement ; sorts en tampons ;</li><li>onglets « Bilan par groupe » et « Bilan par article ».</li></ul>" },
     { cible: "#s-actus", titre: "Actualités", html: "<p>Les dernières infos de Public Sénat et de LCP sur 24 heures (3 visibles, les autres en dépliant).</p>" },
     { cible: "#titre-outil", titre: "Sur votre téléphone et votre ordinateur", html: "<p>Ajoutez le dérouleur à l'écran d'accueil (iPhone : Partager → « Sur l'écran d'accueil » ; Android et ordinateur : « Installer l'application ») pour l'ouvrir comme une application, avec l'icône « V ».</p><p>La page se met à jour seule, même restée ouverte en arrière-plan.</p>" }
   ];
