@@ -1253,7 +1253,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130180740";</script>
+<script>window.DEROULEUR_BUILD = "20261130181105";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2887,6 +2887,7 @@ body{padding-bottom:0}
   ["touchstart", "touchmove", "wheel", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { S.pageUser = Date.now(); }, { passive: true }); });
   function remettrePage(rp, tardif) {
     if (!rp || (tardif && Date.now() - (S.pageUser || 0) < 1500)) return; // l'usager fait défiler : on ne le contrarie pas
+    if (tardif && Date.now() - (S.scrollAuto || 0) < 2500) return; // retour automatique sur l'amendement en cours : prioritaire
     var e = null;
     if (rp.cle) { e = document.querySelector('[data-ancre="' + rp.cle.replace(/"/g, '\\"') + '"]'); if (e && !visibleDansSonCadre(e)) e = null; }
     var top0 = rp.top;
@@ -3850,7 +3851,7 @@ body{padding-bottom:0}
       sc.style.maxHeight = hMax + "px";
     })();
     // Sans geste de l'usager depuis 20 s : recentrage sur l'amendement en cours ; sinon on garde la ligne qu'il lisait.
-    if (Date.now() - Math.max(S.derUser || 0, S.pageUser || 0) > 60000 || !ancre) derCentrer(false);
+    if (Date.now() - Math.max(S.derUser || 0, S.pageUser || 0, S.activite || 0) > 60000 || !ancre) derCentrer(false);
     else {
       var e = tb.querySelector('tr[data-ancre="' + ancre.cle.replace(/"/g, '\\"') + '"]');
       if (e) sc.scrollTop += (e.getBoundingClientRect().top - sc.getBoundingClientRect().top) - ancre.dy;
@@ -3863,26 +3864,34 @@ body{padding-bottom:0}
     sc.scrollTo({ top: Math.max(0, top), behavior: doux ? "smooth" : "auto" });
   }
   // Une minute sans activité sur la page (doigt, molette, clavier, souris) : retour sur l'amendement en cours.
+  // À chaque actualisation automatique, la page revient aussi sur l'amendement en cours, sauf activité de l'usager
+  // depuis moins d'une minute (le retour se fait alors dès qu'une minute sans activité s'est écoulée).
+  S.activite = Date.now();
+  function retourPossible() {
+    return Date.now() - (S.activite || 0) >= 60000 && !S.totalOuvert && !document.documentElement.classList.contains("porte-ouverte") && !(typeof TU !== "undefined" && TU.carte) && !document.querySelector(".scr-carte");
+  }
+  function retourAuto() { if (retourPossible()) allerDirect(true); }
   (function () {
-    var act = Date.now(), fait = false;
+    var fait = false;
     // (les défilements faits par la page elle-même ne comptent pas : seuls les gestes de l'usager)
-    ["touchstart", "touchmove", "wheel", "keydown", "mousedown", "mousemove"].forEach(function (ev) {
-      window.addEventListener(ev, function () { act = Date.now(); fait = false; }, { passive: true, capture: true });
+    ["touchstart", "touchmove", "wheel", "keydown", "mousedown", "mousemove", "click"].forEach(function (ev) {
+      window.addEventListener(ev, function () { S.activite = Date.now(); fait = false; }, { passive: true, capture: true });
     });
     setInterval(function () {
-      if (fait || Date.now() - act < 60000) return;
-      if (S.totalOuvert || document.documentElement.classList.contains("porte-ouverte") || (typeof TU !== "undefined" && TU.carte)) return;
+      if (fait || !retourPossible()) return;
       fait = true; allerDirect();
     }, 5000);
   })();
-  function allerDirect() {
+  function allerDirect(discret) {
+    if (discret && typeof discret !== "boolean") discret = false; // (appel depuis un clic : l'argument est l'événement)
     S.scrollAuto = Date.now();
     S.derUser = 0; S.ongletDer = "liste";
     var p = $("p-derouleur"); if (!p) return;
     if ($("der-scroll").classList.contains("hidden")) rendre();
     var r = p.getBoundingClientRect();
     if (r.top < 0 || r.top > innerHeight * 0.3) window.scrollTo({ top: Math.max(0, scrollY + r.top - 70), behavior: "smooth" });
-    derCentrer(true);
+    derCentrer(!discret);
+    if (discret) return;
     var c = $("der-scroll").querySelector("tr.cur"); if (c) { c.classList.add("flash"); setTimeout(function () { c.classList.remove("flash"); }, 2200); }
   }
 
@@ -3959,7 +3968,7 @@ body{padding-bottom:0}
     function actualiser() {
       if (enCours && Date.now() - debutEnCours < 60000) return enCours;
       debutEnCours = Date.now();
-      enCours = chargerBase().then(function (d) { dernierOk = Date.now(); if (!S.base || d.releve !== S.base.releve) { S.base = d; } rendre(); }, function () { rendre(); })
+      enCours = chargerBase().then(function (d) { dernierOk = Date.now(); if (!S.base || d.releve !== S.base.releve) { S.base = d; } rendre(); retourAuto(); }, function () { rendre(); retourAuto(); })
         .then(function () { enCours = null; }, function () { enCours = null; });
       return enCours;
     }
