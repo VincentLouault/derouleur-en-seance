@@ -1447,7 +1447,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201164208";</script>
+<script>window.DEROULEUR_BUILD = "20261201164308";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3488,19 +3488,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
       if (fini) c.appendChild(e); // pendant l'examen, ces chiffres figurent déjà dans les indicateurs
       var termines = J.textes.filter(function (t) { return t.url !== actif && t.termine === true; });
       var interrompus = J.textes.filter(function (t) { return t.url !== actif && t.termine !== true && (t.depasse || t.pauseJour); });
-      // « Terminés ce jour » : onglet repliable (fermé par défaut), la liste s'ouvre au clic.
-      if (termines.length) {
-        var ouvert = !!S.termOuvert;
-        var bt = h("div", { class: "autres termines" + (ouvert ? " ouvert" : "") },
-          h("button", { type: "button", class: "term-ong", "aria-expanded": ouvert ? "true" : "false", onclick: function () { S.termOuvert = !S.termOuvert; rendre(); } },
-            h("span", { class: "term-fl" }, ouvert ? "▾" : "▸"), " Terminé" + (termines.length > 1 ? "s" : "") + " ce jour ", h("span", { class: "term-n" }, String(termines.length))));
-        if (ouvert) {
-          var ul = h("ul", { class: "term-liste" });
-          termines.forEach(function (t) { ul.appendChild(h("li", null, h("button", { type: "button", onclick: basculer(t) }, t.court))); });
-          bt.appendChild(ul);
-        }
-        c.appendChild(bt);
-      }
+      // (pas de rubrique « Terminés ce jour » : les textes du jour sont dans la fenêtre du calendrier)
       [[interrompus, "Examen interrompu, reprise à une prochaine séance : "]].forEach(function (x) {
         if (!x[0].length) return;
         var a = h("div", { class: "autres" }, x[1]);
