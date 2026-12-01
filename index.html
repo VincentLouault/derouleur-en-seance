@@ -1427,7 +1427,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201133013";</script>
+<script>window.DEROULEUR_BUILD = "20261201143309";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3599,11 +3599,13 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   function batterie(l) {
     var m = String(l.temps || "").match(/(\d+)\s*'/), duree = m ? +m[1] * 60000 : 0;
     if (!duree || !l.debutParole) return null;
+    if (Date.now() - l.debutParole - duree > 60000) return null; // plus d'une minute de dépassement : la batterie disparaît
     var el = h("span", { class: "batt", "data-debut": String(l.debutParole), "data-duree": String(duree) }, h("span", { class: "batt-corps" }, h("span", { class: "batt-niveau" }), h("span", { class: "batt-conclure" }, "Conclure")));
     majBatterie(el); return el;
   }
   function majBatterie(el) {
     var debut = +el.getAttribute("data-debut"), duree = +el.getAttribute("data-duree"), ecoule = Date.now() - debut, reste = duree - ecoule;
+    if (reste < -60000) { el.remove(); return; } // plus d'une minute de dépassement : on retire la batterie
     var f = Math.max(0, Math.min(1, reste / duree)), niv = el.querySelector(".batt-niveau");
     niv.style.width = (f * 100) + "%";
     // Vert (plein) → orange (à mi-temps) → rouge (vide), en dégradé continu.
@@ -3895,7 +3897,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     { cible: "#barre-outils", titre: "La barre d'outils", html: "<p>Toujours visible en bas de l'écran :</p><ul><li><b>● Amendement en cours</b> vous amène sur l'amendement en discussion dans le dérouleur, signalé par une flèche rouge ;</li><li><b>🔊 Activer le son de la séance</b> diffuse le direct de l'hémicycle sans quitter la page.</li></ul>" },
     { cible: "#suivi-bar", titre: "Mes sénateurs", html: "<p>« Choisir » : sélectionnez des sénateurs ou des groupes. Leurs amendements sont <b>surlignés en vert avec une ★</b> partout.</p><ul><li>cochez « Premier signataire » et/ou « Cosignataires » ;</li><li>« Seulement leurs amendements » filtre les tableaux ;</li><li>une <b>alerte</b> (vibration, notification) prévient quand un de leurs amendements arrive à 10 puis 3 amendements ;</li><li>« Envoyer mes favoris vers un autre appareil » les recopie sur votre téléphone.</li></ul>" },
     { cible: ".recherche .filtres", titre: "Rechercher", html: "<p>Filtrez par article, groupe, statut, n° d'amendement (« I-27 » ou « 27 ») ou nom de sénateur. La recherche s'applique aux amendements, mais aussi aux articles et aux orateurs.</p>" },
-    { cible: "#s-orateurs", titre: "Prises de parole", html: "<p>Les orateurs inscrits de l'étape en cours, synchronisés avec le <b>sommaire du direct vidéo</b> :</p><ul><li>ceux qui ont parlé disparaissent ;</li><li>l'orateur <b>à la tribune</b> a une batterie qui se vide avec son temps de parole, puis affiche <b>« CONCLURE »</b>.</li></ul>" },
+    { cible: "#s-orateurs", titre: "Prises de parole", html: "<p>Les orateurs inscrits de l'étape en cours, synchronisés avec le <b>sommaire du direct vidéo</b> :</p><ul><li>ceux qui ont parlé disparaissent ;</li><li>l'orateur <b>à la tribune</b> a une batterie qui se vide avec son temps de parole, puis affiche <b>« CONCLURE »</b> ; elle disparaît après une minute de dépassement.</li></ul>" },
     { cible: "#p-articles", titre: "Articles à venir", html: "<p>Chaque article avec ses amendements et ses heures de passage estimées (sur 2 jours de séance). En italique, les autres points de l'<b>ordre du jour</b> : autres textes, questions d'actualité, réunions de commission.</p><p>Cliquez sur un article pour voir ses amendements.</p>" },
     { cible: "#p-derouleur", titre: "Le Dérouleur", html: "<p>Une seule liste qui se déroule : les amendements <b>déjà examinés</b> (bandeau doré), <b>en cours</b> (bandeau rouge) et <b>à venir</b> (bandeau bleu). Elle se recentre sur l'amendement en cours à chaque actualisation, sauf si vous êtes en train de la parcourir.</p><ul><li>« Objet » : une phrase de l'exposé des motifs ;</li><li>« Amdt groupe » : amendement déposé au nom d'un groupe ;</li><li>bouton doré « Scrutin public » sous le sort : résultat détaillé du vote (hémicycle, groupes) ;</li><li>« +N » : les cosignataires ; avis de la commission et du Gouvernement ; sorts en tampons ;</li><li>onglets « Bilan par groupe » et « Bilan par article ».</li></ul>" },
     { cible: "#s-actus", titre: "Actualités", html: "<p>Les dernières infos de Public Sénat et de LCP sur 24 heures (3 visibles, les autres en dépliant).</p>" },
