@@ -916,6 +916,9 @@ body{padding-bottom:0}
   .cloche-scr .cs-boite{animation:cs-sortie .6s ease 2s forwards}
   .cloche-scr .cs-cloche{animation:none}
 }
+
+/* Prises de parole d'un texte pas encore en discussion : « À venir » (pas de clignotement) */
+.encart-encours.a-venir{background:#a27a3a;animation:none}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1307,7 +1310,7 @@ body{padding-bottom:0}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261130182345";</script>
+<script>window.DEROULEUR_BUILD = "20261201111046";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3365,6 +3368,15 @@ body{padding-bottom:0}
       v.appendChild(ulReste);
     }
   }
+  function texteAVenir() {
+    var M = S.M, L = window.DEROULEUR_LIVE, J = L && L.jour ? L.jour() : null, now = Date.now();
+    if (J && J.decal > 0) return true; // dérouleur d'un jour de séance à venir
+    if (!M || !M.plages || !M.plages.length) return false; // ordre du jour inconnu : on garde « En cours »
+    var minuit = new Date(); minuit.setHours(0, 0, 0, 0);
+    var dedans = M.plages.some(function (p) { return now >= p.a - 120000 && now <= p.b; });
+    var commenceAujourdhui = M.plages.some(function (p) { return p.a <= now && p.a >= +minuit; });
+    return !dedans && !commenceAujourdhui && M.plages.some(function (p) { return p.a > now; });
+  }
   function rendreOrateurs(D) {
     var blocs = ((D && D.orateurs) || []).slice(), sec = $("s-orateurs"), box = vide($("orateurs"));
     var lib = D && D.etape ? D.etape.libelle : null;
@@ -3376,17 +3388,22 @@ body{padding-bottom:0}
       });
     }
     blocs.forEach(function (b) { b.enCours = !!lib && b.titre === lib; });
+    // Texte pas encore en discussion d'après l'ordre du jour (ex. prévu à 14 h 30, il est 11 h) : « À venir » au lieu de « En cours ».
+    var aVenir = texteAVenir();
     blocs.sort(function (x, y) { return (y.enCours ? 1 : 0) - (x.enCours ? 1 : 0); });
     sec.classList.remove("hidden"); // rubrique toujours affichée
     if (!blocs.length) box.appendChild(h("p", { class: "vide orat-vide" }, "Aucune prise de parole inscrite au dérouleur pour l'étape en cours."));
     // Encart rouge « En cours » : les prises de parole inscrites au dérouleur concernent l'étape en discussion.
-    $("orat-encours").classList.toggle("hidden", !(blocs.length && blocs[0].enCours));
+    var oe = $("orat-encours");
+    oe.classList.toggle("hidden", !(blocs.length && blocs[0].enCours));
+    oe.classList.toggle("a-venir", aVenir); oe.textContent = aVenir ? "À venir" : "● En cours";
     var nOrat = 0; blocs.forEach(function (b) { nOrat += b.lignes.length; });
     // Encart visible quand la rubrique est repliée : l'orateur à la tribune, avec sa batterie.
     var trib = null; blocs.some(function (b) { return b.lignes.some(function (l) { if (l.tribune) { trib = l; return true; } return false; }); });
+    if (aVenir) trib = null;
     var ot = vide($("orat-tribune")); ot.classList.toggle("hidden", !trib);
     if (trib) ot.append(h("span", { class: "ot-tag" }, "🎙 À la tribune"), h("b", null, trib.nom), trib.groupe ? h("span", { class: "grp" }, trib.groupe) : (trib.role ? h("span", { class: "ot-role" }, trib.role) : null), batterie(trib));
-    $("orat-cnt").textContent = blocs.length ? (blocs[0].enCours ? "en cours : " + blocs[0].titre + " · " : "") + nb(nOrat) + " orateur" + (nOrat > 1 ? "s" : "") + (blocs.length > 1 ? " sur " + nb(blocs.length) + " étapes" : "") : "";
+    $("orat-cnt").textContent = blocs.length ? (blocs[0].enCours ? (aVenir ? "à venir : " : "en cours : ") + blocs[0].titre + " · " : "") + nb(nOrat) + " orateur" + (nOrat > 1 ? "s" : "") + (blocs.length > 1 ? " sur " + nb(blocs.length) + " étapes" : "") : "";
     blocs.forEach(function (b, i) {
       var minutes = 0;
       b.lignes.forEach(function (l) { var m = String(l.temps || "").match(/(\d+)\s*'/); if (m) minutes += +m[1]; });
@@ -3402,7 +3419,7 @@ body{padding-bottom:0}
           h("td", { class: "num" }, (l.temps || "").replace(/'\s*$/, " min").replace(/'/g, " min "))));
       });
       box.appendChild(h("div", { class: "panel grey", id: "orateurs-" + i },
-        h("div", { class: "ph" }, h("h3", null, b.titre, b.sous ? " · " + b.sous : "", b.enCours ? h("span", { class: "badge" }, "En cours") : null), h("span", { class: "cnt" }, (b.passes ? nb(b.passes) + " déjà intervenu" + (b.passes > 1 ? "s" : "") + " · " : "") + nb(b.lignes.length) + " orateur" + (b.lignes.length > 1 ? "s" : "") + (b.direct ? " restant" + (b.lignes.length > 1 ? "s" : "") : "") + (b.total ? " · " + String(b.total).replace(/(\d+)\s*h\s*(\d+)/, function (x, hh, mm) { return hh + " h " + String(mm).padStart(2, "0"); }) + " de temps de parole au total" : minutes ? " · " + duree(minutes) + " de temps de parole" : ""))),
+        h("div", { class: "ph" }, h("h3", null, b.titre, b.sous ? " · " + b.sous : "", b.enCours ? h("span", { class: "badge" }, aVenir ? "À venir" : "En cours") : null), h("span", { class: "cnt" }, (b.passes ? nb(b.passes) + " déjà intervenu" + (b.passes > 1 ? "s" : "") + " · " : "") + nb(b.lignes.length) + " orateur" + (b.lignes.length > 1 ? "s" : "") + (b.direct ? " restant" + (b.lignes.length > 1 ? "s" : "") : "") + (b.total ? " · " + String(b.total).replace(/(\d+)\s*h\s*(\d+)/, function (x, hh, mm) { return hh + " h " + String(mm).padStart(2, "0"); }) + " de temps de parole au total" : minutes ? " · " + duree(minutes) + " de temps de parole" : ""))),
         h("div", { class: "scroll" }, h("table", { class: "t-orat" },
           h("thead", null, h("tr", null, h("th", { class: "num" }, "N°"), h("th", null, "Orateur"), h("th", null, "Groupe ou fonction"), h("th", { class: "num" }, "Temps"))),
           tbody))));
