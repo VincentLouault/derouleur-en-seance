@@ -1012,6 +1012,29 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 .cal-j,button.cal-j{min-height:17px;font-size:10.5px;padding:0;border-radius:4px}
 .cal-grille{gap:2px}
 @media (max-width:720px){ .cal-j,button.cal-j{min-height:20px} .rub.cal .cal-tete .cal-leg{margin:0} }
+
+/* Bouton et fenêtre « Installer l'application » */
+.btn-installer{all:unset;cursor:pointer;display:inline-block;flex:0 0 auto;font-size:13px;font-weight:700;color:#2b1d05;background:linear-gradient(180deg,#d8b676,#c29a5a);border-radius:99px;padding:7px 14px;box-shadow:0 4px 12px -8px rgba(110,80,20,.8)}
+.btn-installer:hover{filter:brightness(1.05)}
+.inst-carte{width:min(1100px,100%);border-top-color:#c29a5a}
+.inst-badge{background:#c29a5a;color:#2b1d05}
+.inst-ongl{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+.inst-ong{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:5px 14px;border-radius:99px;border:1.5px solid var(--navy);color:var(--navy)}
+.inst-ong.on{background:var(--navy);color:#fff}
+.inst-img{display:block;border-radius:12px;overflow:hidden;border:1px solid #e3e8f1;background:#f4f6fa}
+.inst-img img{display:block;width:100%;height:auto}
+.inst-dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.inst-btn{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 16px;border-radius:99px;background:var(--navy);color:#fff}
+.inst-btn.sec{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+@media (max-width:720px){
+  .barre-direct .btn-installer{font-size:12px;padding:0 11px;height:38px;display:inline-flex;align-items:center;white-space:nowrap}
+  .inst-carte{padding:16px 12px}
+  .inst-img{overflow-x:auto}
+  .inst-img img{width:auto;max-width:none;height:62vh;max-height:430px}
+}
+
+.inst-glisse{display:none;font-size:11.5px;color:var(--muted);margin:5px 0 0;text-align:center}
+@media (max-width:720px){ .inst-glisse{display:block} }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1088,6 +1111,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   <div class="recherche" id="recherche">
     <div class="barre-direct">
     <button type="button" class="btn-tuto" id="btn-tuto" title="Découvrir toutes les fonctions du dérouleur">❓ Tutoriel</button>
+    <button type="button" class="btn-installer" id="btn-installer" title="Installer le dérouleur comme une application (iPhone, Android, ordinateur)">📲 Installer l'application</button>
     </div>
     <div class="suivi-bar" id="suivi-bar"></div>
     <div class="suivi-panel hidden" id="suivi-panel"></div>
@@ -1403,7 +1427,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201132237";</script>
+<script>window.DEROULEUR_BUILD = "20261201133013";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2911,6 +2935,31 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
       return h("button", { type: "button", class: "btn-scrutin", title: "Voir le résultat du scrutin public n° " + sc.num, onclick: function (e) { e.stopPropagation(); ouvrirScrutin(sc, a); } }, "Scrutin public" + (l.length > 1 && sc.num ? " n° " + sc.num : ""));
     });
   }
+  // Guides d'installation (images téléchargeables, et PDF d'origine)
+  var GUIDES = [
+    { id: "iphone", lib: "iPhone", img: "installer/vince-iphone.jpg", pdf: "installer/Installer_le_derouleur_Vince_sur_iPhone.pdf" },
+    { id: "android", lib: "Android", img: "installer/vince-android.jpg", pdf: "installer/Installer_le_derouleur_Vince_sur_Android_et_PC.pdf" },
+    { id: "ordinateur", lib: "Ordinateur", img: "installer/vince-ordinateur.jpg", pdf: "installer/Installer_le_derouleur_Vince_sur_Android_et_PC.pdf" }
+  ];
+  function ouvrirInstaller(choix) {
+    fermerScrutin();
+    var ua = navigator.userAgent || "";
+    if (!choix) choix = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iphone" : /Android/i.test(ua) ? "android" : "ordinateur";
+    var G = GUIDES.filter(function (g) { return g.id === choix; })[0] || GUIDES[0];
+    var carte = h("div", { class: "scr-carte inst-carte", role: "dialog", "aria-modal": "true", "aria-label": "Installer l'application", onclick: function (e) { e.stopPropagation(); } },
+      h("button", { type: "button", class: "scr-fermer", "aria-label": "Fermer", onclick: fermerScrutin }, "×"),
+      h("div", { class: "scr-tete" }, h("span", { class: "scr-badge inst-badge" }, "📲 Installer l'application"), h("span", { class: "scr-jour" }, "le dérouleur s'ouvre ensuite depuis l'écran d'accueil, comme une appli")),
+      h("div", { class: "inst-ongl" }, GUIDES.map(function (g) {
+        return h("button", { type: "button", class: "inst-ong" + (g.id === G.id ? " on" : ""), onclick: function () { ouvrirInstaller(g.id); } }, g.lib);
+      })),
+      h("a", { class: "inst-img", href: G.img, target: "_blank", rel: "noopener", title: "Ouvrir l'image en grand" }, h("img", { src: G.img, alt: "Étapes pour installer le dérouleur Vince sur " + G.lib, loading: "eager" })),
+      h("p", { class: "inst-glisse" }, "↔ Faites glisser l'image pour voir les 5 étapes · touchez-la pour l'agrandir"),
+      h("div", { class: "inst-dl" },
+        h("a", { class: "inst-btn", href: G.img, download: "Installer_le_derouleur_Vince_" + G.lib + ".jpg" }, "⬇ Télécharger l'image"),
+        h("a", { class: "inst-btn sec", href: G.pdf, download: "" }, "⬇ Télécharger le PDF")));
+    document.body.appendChild(h("div", { class: "modale-scrutin", id: "modale-scrutin", onclick: fermerScrutin }, carte));
+    document.documentElement.classList.add("porte-ouverte"); document.addEventListener("keydown", echapScrutin);
+  }
   function fermerScrutin() { var m = $("modale-scrutin"); if (m) m.remove(); document.documentElement.classList.remove("porte-ouverte"); document.removeEventListener("keydown", echapScrutin); }
   function echapScrutin(e) { if (e.key === "Escape") fermerScrutin(); }
   function ouvrirScrutin(sc, a) {
@@ -4171,6 +4220,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   function demarrer() {
     lierPorte(); lierBulleTitre(); lierAudio(); lierAvis(); lierTotal();
     if ($("btn-tuto")) $("btn-tuto").addEventListener("click", tutoOuvrir);
+    if ($("btn-installer")) $("btn-installer").addEventListener("click", function () { ouvrirInstaller(); });
     var o = lsGet("derouleur.onglet"); if (o) S.onglet = o;
     pliables();
     lierFiltres();
