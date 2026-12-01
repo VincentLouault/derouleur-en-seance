@@ -1,5 +1,5 @@
 {
-"maj": 1796144392035,
+"maj": 1796151502111,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Pourquoi le déplacement de Marine Le Pen à Rome signe un rapprochement avec Giorgia Meloni",
+"lien": "https://lcp.fr/actualites/pourquoi-le-deplacement-de-marine-le-pen-a-rome-signe-un-rapprochement-avec-giorgia",
+"date": 1796150400000,
+"source": "LCP"
+},
+{
 "titre": "Droit de vote à 16 ans: \"C'est prendre au sérieux les problèmes que la jeunesse soulève\", lance Mathilde Panot à Sébastien Lecornu",
 "lien": "https://lcp.fr/actualites/droit-de-vote-a-16-ans-c-est-prendre-au-serieux-les-problemes-que-la-jeunesse-souleve",
 "date": 1796143560000,
@@ -140,12 +146,6 @@
 "titre": "Féminisation du sport: une proposition de loi transpartisane pour obliger les fédérations à avoir une coprésidence femme-homme",
 "lien": "https://lcp.fr/actualites/feminisation-du-sport-une-proposition-de-loi-transpartisane-pour-obliger-les-federations",
 "date": 1796065920000,
-"source": "LCP"
-},
-{
-"titre": "François Hollande, recours du PS pour la présidentielle? \"Nous n'avons qu'un candidat, c'est Raphaël Glucksmann\", tranche Boris Vallaud",
-"lien": "https://lcp.fr/actualites/francois-hollande-recours-du-ps-pour-la-presidentielle-nous-n-avons-qu-un-candidat-c-est",
-"date": 1796065080000,
 "source": "LCP"
 }
 ]
