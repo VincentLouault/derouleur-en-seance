@@ -1443,7 +1443,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201155034";</script>
+<script>window.DEROULEUR_BUILD = "20261201155936";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3639,8 +3639,11 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   function batterie(l) {
     var m = String(l.temps || "").match(/(\d+)\s*'/), duree = m ? +m[1] * 60000 : 0;
     if (!duree || !l.debutParole) return null;
-    if (Date.now() - l.debutParole - duree > 60000) return null; // plus d'une minute de dépassement : la batterie disparaît
-    var el = h("span", { class: "batt", "data-debut": String(l.debutParole), "data-duree": String(duree) }, h("span", { class: "batt-corps" }, h("span", { class: "batt-niveau" }), h("span", { class: "batt-conclure" }, "Conclure")));
+    // Décalage de 30 s entre le chapitrage du direct vidéo et la prise de parole réelle dans l'hémicycle :
+    // la batterie démarre 30 s après l'heure du sommaire.
+    var debut = l.debutParole + 30000;
+    if (Date.now() - debut - duree > 60000) return null; // plus d'une minute de dépassement : la batterie disparaît
+    var el = h("span", { class: "batt", "data-debut": String(debut), "data-duree": String(duree) }, h("span", { class: "batt-corps" }, h("span", { class: "batt-niveau" }), h("span", { class: "batt-conclure" }, "Conclure")));
     majBatterie(el); return el;
   }
   function majBatterie(el) {
