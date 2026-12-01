@@ -1,5 +1,5 @@
 {
-"maj": 1796103136945,
+"maj": 1796111484783,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Le député Eric Bothorel proposé à la tête de l'Arcep par Emmanuel Macron",
+"lien": "https://lcp.fr/actualites/le-depute-eric-bothorel-propose-a-la-tete-de-l-arcep-par-emmanuel-macron-446149",
+"date": 1796111280000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle 2027: Marine Tondelier annonce un accord avec LFI pour faire gagner Jean-Luc Mélenchon",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-marine-tondelier-annonce-un-accord-avec-lfi-pour-faire-gagner-jean",
 "date": 1796068740000,
@@ -140,12 +146,6 @@
 "titre": "Budget 2027: Sébastien Lecornu entame une semaine de consultations politiques pour tenter de trouver un compromis",
 "lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-entame-une-semaine-de-consultations-politiques-pour-tenter",
 "date": 1796031660000,
-"source": "LCP"
-},
-{
-"titre": "\"Vague patriote\" ou \"mauvaise nouvelle\": les réactions françaises à la victoire de la droite et de l'extrême droite en Espagne",
-"lien": "https://lcp.fr/actualites/vague-patriote-ou-mauvaise-nouvelle-les-reactions-francaises-a-la-victoire-de-la-droite",
-"date": 1796026380000,
 "source": "LCP"
 }
 ]
