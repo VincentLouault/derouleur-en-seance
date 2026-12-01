@@ -1427,7 +1427,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201145534";</script>
+<script>window.DEROULEUR_BUILD = "20261201145808";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2007,7 +2007,8 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
           // (un même titre peut annoncer une discussion commune : mission, budget annexe, compte spécial… ;
           // on retient alors le premier de ces textes, dans l'ordre du jour de séance, qui n'est pas terminé)
           var lb = sansAccent(x.label), cands = ts.filter(function (t) {
-            var m = motsDe(t.court); if (!m.length) return false;
+            // (missions du PLF : on compare au nom de la mission seul, le sommaire écrivant « Examen des crédits de la mission … »)
+            var m = motsDe(t.mission || t.court); if (!m.length) return false;
             return m.filter(function (w) { return lb.indexOf(w) >= 0; }).length / m.length >= 0.8;
           });
           if (cands.length) { var c0 = cands.filter(function (t) { return t.termine !== true; })[0]; if (c0) { choisi = c0; c0.videoDirect = true; } break; }
