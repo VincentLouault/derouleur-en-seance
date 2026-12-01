@@ -1001,6 +1001,17 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 }
 
 @media (min-width:721px){ .rub.a-venir.cal{width:max-content;max-width:100%;align-self:flex-start} .cal-grille{width:420px} }
+
+/* Calendrier : toute la largeur, hauteur réduite (titre, mois et légende sur une seule ligne) */
+@media (min-width:721px){ .rub.a-venir.cal{width:auto;align-self:stretch} .cal-grille{width:auto;max-width:none} }
+.rub.cal>h2{display:none}
+.rub.cal .cal-titre{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d8b676;margin-right:4px}
+.rub.cal .cal-tete{flex-wrap:wrap;row-gap:2px}
+.rub.cal .cal-tete .cal-leg{margin:0 0 0 auto}
+.cal-js{line-height:1.1}
+.cal-j,button.cal-j{min-height:17px;font-size:10.5px;padding:0;border-radius:4px}
+.cal-grille{gap:2px}
+@media (max-width:720px){ .cal-j,button.cal-j{min-height:20px} .rub.cal .cal-tete .cal-leg{margin:0} }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1392,7 +1403,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201132115";</script>
+<script>window.DEROULEUR_BUILD = "20261201132237";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3415,12 +3426,14 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     function decaler(n) { var k = idx(S.calMois) + n; if (k < idx(premier) || k > idx(dernier)) return; S.calMois = { y: Math.floor(k / 12), m: k % 12 }; rendre(); }
     function cle(y, m, d) { return y + String(m + 1).padStart(2, "0") + String(d).padStart(2, "0"); }
     var horsJour = L.choix && L.choix() && !J.textes.some(function (t) { return t.url === L.choix(); });
-    v.appendChild(h("div", { class: "cal-tete" },
+    var tete = h("div", { class: "cal-tete" },
+      h("span", { class: "cal-titre" }, "Calendrier des séances"),
       h("button", { type: "button", class: "cal-nav", "aria-label": "Mois précédent", disabled: idx(S.calMois) <= idx(premier) ? "" : null, onclick: function () { decaler(-1); } }, "‹"),
       h("span", { class: "cal-mois" }, MOISC[cm].charAt(0).toUpperCase() + MOISC[cm].slice(1) + " " + cy),
       h("button", { type: "button", class: "cal-nav", "aria-label": "Mois suivant", disabled: idx(S.calMois) >= idx(dernier) ? "" : null, onclick: function () { decaler(1); } }, "›"),
       (cy !== C.y || cm !== C.m) ? h("button", { type: "button", class: "cal-auj", onclick: function () { S.calMois = { y: C.y, m: C.m }; rendre(); } }, "Aujourd'hui") : null,
-      horsJour ? h("button", { type: "button", class: "tv-retour", title: "Revenir au texte en séance", onclick: function () { L.choisir(null); $("banner-txt").textContent = "Chargement du dérouleur…"; chargerBase().then(function (d) { S.base = d; rendre(); }, function () { rendre(); }); } }, "↩ Revenir au direct") : null));
+      horsJour ? h("button", { type: "button", class: "tv-retour", title: "Revenir au texte en séance", onclick: function () { L.choisir(null); $("banner-txt").textContent = "Chargement du dérouleur…"; chargerBase().then(function (d) { S.base = d; rendre(); }, function () { rendre(); }); } }, "↩ Revenir au direct") : null);
+    v.appendChild(tete);
     var grille = h("div", { class: "cal-grille" });
     ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"].forEach(function (x) { grille.appendChild(h("span", { class: "cal-js" }, x)); });
     var decal0 = (new Date(Date.UTC(cy, cm, 1)).getUTCDay() + 6) % 7, nbj = new Date(Date.UTC(cy, cm + 1, 0)).getUTCDate();
@@ -3434,7 +3447,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
         h("span", { class: "cal-num" }, String(d)), h("span", { class: "cal-pts" }, Array.apply(null, Array(Math.min(3, n))).map(function () { return h("i"); }))));
     }
     v.appendChild(grille);
-    v.appendChild(h("p", { class: "cal-leg" }, h("i", { class: "lg passe" }), "examiné", h("i", { class: "lg auj" }), "aujourd'hui", h("i", { class: "lg futur" }), "à venir", h("i", { class: "lg affiche" }), "dérouleur affiché",
+    tete.appendChild(h("p", { class: "cal-leg" }, h("i", { class: "lg passe" }), "examiné", h("i", { class: "lg auj" }), "aujourd'hui", h("i", { class: "lg futur" }), "à venir", h("i", { class: "lg affiche" }), "dérouleur affiché",
       S.passesDemandes !== 2 && !C.passesLus ? h("span", { class: "cal-charge" }, " · lecture des jours passés…") : null));
     function ouvrirJour(k, d) {
       fermerScrutin();
