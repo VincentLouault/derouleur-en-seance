@@ -1035,6 +1035,22 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 
 .inst-glisse{display:none;font-size:11.5px;color:var(--muted);margin:5px 0 0;text-align:center}
 @media (max-width:720px){ .inst-glisse{display:block} }
+
+/* « Terminés ce jour » repliable */
+.autres.termines{padding:0}
+.term-ong{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:12.5px;padding:3px 10px 3px 8px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.term-ong:hover{background:rgba(255,255,255,.2)}
+.term-fl{font-size:11px;width:10px}
+.term-n{display:inline-block;min-width:16px;text-align:center;font-size:11px;background:#a27a3a;color:#fff;border-radius:99px;padding:0 5px;margin-left:2px}
+.term-liste{list-style:none;margin:6px 0 0;padding:0 0 0 6px;display:flex;flex-direction:column;gap:3px}
+.term-liste li::before{content:"✓ ";color:#7fcf8a;font-weight:800}
+.term-liste button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:12.5px}
+
+.autres.termines .term-ong{display:inline-flex!important;text-decoration:none!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:99px!important;padding:3px 10px 3px 8px!important;font-size:12.5px!important;color:#fff!important;font-weight:700!important;margin:0!important}
+.autres.termines .term-liste li{display:flex;align-items:baseline;gap:6px;border:0!important;padding:0!important;margin:0!important}
+.autres.termines .term-liste li::before{flex:0 0 auto}
+.autres.termines .term-liste button{display:inline!important;padding:0!important;margin:0!important;border:0!important;background:none!important;font-size:12.5px!important;font-weight:500!important;color:#fff!important}
+.autres.termines{border-top:1px solid rgba(255,255,255,.15);padding-top:8px!important;margin-top:8px}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1427,7 +1443,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201145808";</script>
+<script>window.DEROULEUR_BUILD = "20261201150213";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3459,7 +3475,20 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
       if (fini) c.appendChild(e); // pendant l'examen, ces chiffres figurent déjà dans les indicateurs
       var termines = J.textes.filter(function (t) { return t.url !== actif && t.termine === true; });
       var interrompus = J.textes.filter(function (t) { return t.url !== actif && t.termine !== true && (t.depasse || t.pauseJour); });
-      [[termines, "Terminé" + (termines.length > 1 ? "s" : "") + " ce jour : "], [interrompus, "Examen interrompu, reprise à une prochaine séance : "]].forEach(function (x) {
+      // « Terminés ce jour » : onglet repliable (fermé par défaut), la liste s'ouvre au clic.
+      if (termines.length) {
+        var ouvert = !!S.termOuvert;
+        var bt = h("div", { class: "autres termines" + (ouvert ? " ouvert" : "") },
+          h("button", { type: "button", class: "term-ong", "aria-expanded": ouvert ? "true" : "false", onclick: function () { S.termOuvert = !S.termOuvert; rendre(); } },
+            h("span", { class: "term-fl" }, ouvert ? "▾" : "▸"), " Terminé" + (termines.length > 1 ? "s" : "") + " ce jour ", h("span", { class: "term-n" }, String(termines.length))));
+        if (ouvert) {
+          var ul = h("ul", { class: "term-liste" });
+          termines.forEach(function (t) { ul.appendChild(h("li", null, h("button", { type: "button", onclick: basculer(t) }, t.court))); });
+          bt.appendChild(ul);
+        }
+        c.appendChild(bt);
+      }
+      [[interrompus, "Examen interrompu, reprise à une prochaine séance : "]].forEach(function (x) {
         if (!x[0].length) return;
         var a = h("div", { class: "autres" }, x[1]);
         x[0].forEach(function (t, i) { if (i) a.append(", "); a.append(h("button", { type: "button", onclick: basculer(t) }, t.court)); });
