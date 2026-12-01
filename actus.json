@@ -1,5 +1,5 @@
 {
-"maj": 1796137560389,
+"maj": 1796144392035,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Droit de vote à 16 ans: \"C'est prendre au sérieux les problèmes que la jeunesse soulève\", lance Mathilde Panot à Sébastien Lecornu",
+"lien": "https://lcp.fr/actualites/droit-de-vote-a-16-ans-c-est-prendre-au-serieux-les-problemes-que-la-jeunesse-souleve",
+"date": 1796143560000,
+"source": "LCP"
+},
+{
+"titre": "Présidentielle 2027: pour Dominique de Villepin, David Lisnard n’a \"aucune chance d'arriver au pouvoir\"",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-pour-dominique-de-villepin-david-lisnard-n-a-aucune-chance-d-arriver",
+"date": 1796143260000,
+"source": "LCP"
+},
+{
 "titre": "Devant les députés du MoDem, François Bayrou esquisse le profil d'un candidat qui pourrait rassembler la droite et le centre",
 "lien": "https://lcp.fr/actualites/devant-les-deputes-du-modem-francois-bayrou-esquisse-le-profil-d-un-candidat-qui",
 "date": 1796132160000,
@@ -134,18 +146,6 @@
 "titre": "François Hollande, recours du PS pour la présidentielle? \"Nous n'avons qu'un candidat, c'est Raphaël Glucksmann\", tranche Boris Vallaud",
 "lien": "https://lcp.fr/actualites/francois-hollande-recours-du-ps-pour-la-presidentielle-nous-n-avons-qu-un-candidat-c-est",
 "date": 1796065080000,
-"source": "LCP"
-},
-{
-"titre": "Commission d'enquête sur la pauvreté: dans son rapport, le député Gérard Leseul préconise de porter le Smic à 1.700 euros",
-"lien": "https://lcp.fr/actualites/commission-d-enquete-sur-la-pauvrete-dans-son-rapport-le-depute-gerard-leseul-preconise",
-"date": 1796063400000,
-"source": "LCP"
-},
-{
-"titre": "Économie, droits des femmes, alliances… Ce qui sépare le RN de son allié espagnol Vox",
-"lien": "https://lcp.fr/actualites/economie-droits-des-femmes-alliances-ce-qui-separe-le-rn-de-son-allie-espagnol-vox",
-"date": 1796055660000,
 "source": "LCP"
 }
 ]
