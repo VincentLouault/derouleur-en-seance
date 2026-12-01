@@ -1,5 +1,5 @@
 {
-"maj": 1796129682860,
+"maj": 1796137560389,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Devant les députés du MoDem, François Bayrou esquisse le profil d'un candidat qui pourrait rassembler la droite et le centre",
+"lien": "https://lcp.fr/actualites/devant-les-deputes-du-modem-francois-bayrou-esquisse-le-profil-d-un-candidat-qui",
+"date": 1796132160000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle: départs en série dans l'équipe de campagne de Teddy Riner",
 "lien": "https://lcp.fr/actualites/presidentielle-departs-en-serie-dans-l-equipe-de-campagne-de-teddy-riner-446152",
 "date": 1796128620000,
@@ -140,12 +146,6 @@
 "titre": "Économie, droits des femmes, alliances… Ce qui sépare le RN de son allié espagnol Vox",
 "lien": "https://lcp.fr/actualites/economie-droits-des-femmes-alliances-ce-qui-separe-le-rn-de-son-allie-espagnol-vox",
 "date": 1796055660000,
-"source": "LCP"
-},
-{
-"titre": "Pensions alimentaires: un texte instaurant une majoration en cas de non-respect du droit de visite et d'hébergement examiné par les députés",
-"lien": "https://lcp.fr/actualites/pensions-alimentaires-un-texte-instaurant-une-majoration-en-cas-de-non-respect-du-droit",
-"date": 1796052060000,
 "source": "LCP"
 }
 ]
