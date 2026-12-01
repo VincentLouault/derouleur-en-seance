@@ -1443,7 +1443,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201154429";</script>
+<script>window.DEROULEUR_BUILD = "20261201155034";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2134,7 +2134,8 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   function majFam(s) {
     var t = String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, ""), m = t.match(/[A-Z][A-Z'’-]+(?:\s+[A-Z][A-Z'’-]+)*/g) || [];
     m = m.filter(function (x) { return !/^(MM?E?S?|M)$/.test(x); });
-    return m.length ? m[0].replace(/[’']/g, "'") : "";
+    // (particule : « M. Albéric de MONTGOLFIER » dans la liste, « M. Albéric DE MONTGOLFIER » au sommaire du direct)
+    return m.length ? m[0].replace(/[’']/g, "'").replace(/^(?:DE|DU|DES|D')\s*(?=\S)/, "") : "";
   }
   function normTitre(s) { return sansAccent(s).replace(/[^a-z0-9]+/g, " ").trim(); }
   function analyserVideo(xml, page, titre) {
@@ -2218,7 +2219,8 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     // Début de l'examen du texte dans la séance : dernier grand titre du sommaire qui reprend l'intitulé du texte.
     var debutTexte = -1;
     if (texte && texte.titre) {
-      var mots = sansAccent(String(texte.titre).replace(/^[^:]*:\s*/, "")).toLowerCase().split(/[^a-z0-9]+/).filter(function (m) { return m.length > 3; });
+      // (mission du PLF : le sommaire écrit « PLF pour 2027 – Engagements financiers de l'État et CS … » ; on compare au nom de la mission)
+      var mots = sansAccent(String(texte.mission || texte.titre).replace(/^[^:]*:\s*/, "")).toLowerCase().split(/[^a-z0-9]+/).filter(function (m) { return m.length > 3 && !/^(mission|compte|special|budget|annexe)$/.test(m); });
       seq.forEach(function (x, k) {
         if (x.type !== "TI" || !mots.length) return;
         var lb = sansAccent(x.label).toLowerCase(), n = mots.filter(function (m) { return lb.indexOf(m) >= 0; }).length;
@@ -2242,11 +2244,13 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     blocs.forEach(function (b) {
       // 1. Rubrique du même titre ; 2. sinon, celle où l'on retrouve le plus d'orateurs de la liste
       //    (le Sénat range parfois une liste sous un autre intitulé, ex. orateurs de l'article 55 sous « Explications de vote »).
-      var cle = normTitre(b.titre), sec = null, k;
-      for (k = sections.length - 1; k >= 0 && !sec; k--) if (normTitre(sections[k].label) === cle) sec = sections[k];
+      // (seules comptent les rubriques ouvertes depuis le début de l'examen du texte : une « Discussion générale » d'un
+      //  texte précédent de la même séance ne doit pas être prise pour celle-ci)
+      var cle = normTitre(b.titre), sec = null, k, utiles = debutTexte >= 0 ? sections.filter(function (sx) { return sx.debut >= debutTexte; }) : sections;
+      for (k = utiles.length - 1; k >= 0 && !sec; k--) if (normTitre(utiles[k].label) === cle) sec = utiles[k];
       if (!sec) {
         var fams = b.lignes.map(function (l) { return majFam(l.nom); }).filter(Boolean), meilleur = 0;
-        sections.forEach(function (sx) {
+        utiles.forEach(function (sx) {
           var n = fams.filter(function (f) { return sx.noms[f]; }).length;
           if (n && n >= meilleur && (n >= 2 || sx.noms[fams[0]])) { meilleur = n; sec = sx; }
         });
@@ -2292,7 +2296,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
       return Promise.all([pageP, majOdj(), verifierAutres(actif), majProchain(), majActus(), majVideo(), majScrutins(actif)]);
     }).then(function (r) {
       res = analyser(r[0]);
-      try { appliquerVideo(res.orateurs, VIDEO.data, actif); } catch (e) {}
+      try { appliquerVideo(res.orateurs, VIDEO.data, actif); } catch (e) { if (window.console) console.warn("appliquerVideo", e); }
       // Discussions générales : préciser le texte étudié.
       var preciser = function (lib) { return /^Discussion g[ée]n[ée]rale/i.test(lib || "") && lib.indexOf(actif.court) < 0 ? lib + " – " + actif.court : lib; };
       res.divisions.forEach(function (d) { d.libelle = preciser(d.libelle); });
