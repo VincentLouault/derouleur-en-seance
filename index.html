@@ -982,6 +982,25 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   .cal-j,button.cal-j{min-height:26px;font-size:12px;border-radius:6px}
   .rub.cal .cal-mois{font-size:14px}
 }
+
+/* Calendrier encore plus discret */
+.rub.a-venir.cal{padding:6px 12px 6px}
+.rub.cal h2{font-size:10px!important}
+.rub.cal .cal-tete{margin:0 0 3px}
+.rub.cal .cal-mois{font-size:13px;min-width:105px}
+.rub.cal .cal-nav{width:19px;height:19px;font-size:15px}
+.cal-grille{gap:2px;max-width:420px}
+.cal-js{font-size:8.5px}
+.cal-j,button.cal-j{min-height:19px;font-size:11px;border-radius:5px;padding:1px 0}
+.cal-pts{display:none}
+.cal-leg{font-size:9.5px;margin:3px 0 0}
+.cal-leg .lg{width:7px;height:7px}
+@media (max-width:720px){
+  .cal-grille{max-width:none}
+  .cal-j,button.cal-j{min-height:21px;font-size:11px}
+}
+
+@media (min-width:721px){ .rub.a-venir.cal{width:max-content;max-width:100%;align-self:flex-start} .cal-grille{width:420px} }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1373,7 +1392,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201131848";</script>
+<script>window.DEROULEUR_BUILD = "20261201132115";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
