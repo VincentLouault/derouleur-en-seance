@@ -1,5 +1,5 @@
 {
-"maj": 1796213826921,
+"maj": 1796222663881,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "\"Jusqu’à Noël pour décider\": Gabriel Attal fixe une échéance pour la primaire et donne rendez-vous en janvier",
+"lien": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne",
+"date": 1796221500000,
+"source": "LCP"
+},
+{
+"titre": "Facturation électronique: \"La réforme est nécessaire, mais elle peut encore être ajustée\"",
+"lien": "https://lcp.fr/actualites/facturation-electronique-la-reforme-est-necessaire-mais-elle-peut-encore-etre-ajustee",
+"date": 1796218140000,
+"source": "LCP"
+},
+{
+"titre": "Aliments ultra-transformés: des députés dénoncent leur impact environnemental et plaident pour un durcissement de la réglementation",
+"lien": "https://lcp.fr/actualites/aliments-ultra-transformes-des-deputes-denoncent-leur-impact-environnemental-et-plaident",
+"date": 1796215380000,
+"source": "LCP"
+},
+{
 "titre": "Après les animaleries, les députés interdisent la vente de chiens et de chats dans les foires et salons",
 "lien": "https://lcp.fr/actualites/apres-les-animaleries-les-deputes-interdisent-la-vente-de-chiens-et-de-chats-dans-les",
 "date": 1796202600000,
@@ -128,24 +146,6 @@
 "titre": "\"Je n’ai jamais interféré dans la vie politique américaine\": le message d’Emmanuel Macron à Donald Trump",
 "lien": "https://lcp.fr/actualites/je-n-ai-jamais-interfere-dans-la-vie-politique-americaine-le-message-d-emmanuel-macron-a",
 "date": 1796128260000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle: pourquoi rien n'a avancé sur le mode de sélection d'un candidat de la droite et du centre, lors du dîner autour de Gérard Larcher",
-"lien": "https://lcp.fr/actualites/presidentielle-pourquoi-rien-n-a-avance-sur-le-mode-de-selection-d-un-candidat-de-la",
-"date": 1796125260000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle, législatives, Ukraine, 6e République: ce que contient l'accord entre les insoumis et les écologistes",
-"lien": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les",
-"date": 1796119980000,
-"source": "LCP"
-},
-{
-"titre": "Le député Eric Bothorel proposé à la tête de l'Arcep par Emmanuel Macron",
-"lien": "https://lcp.fr/actualites/le-depute-eric-bothorel-propose-a-la-tete-de-l-arcep-par-emmanuel-macron-446149",
-"date": 1796111280000,
 "source": "LCP"
 }
 ]
