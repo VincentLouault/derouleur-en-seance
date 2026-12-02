@@ -1,7 +1,13 @@
 {
-"maj": 1796196473793,
+"maj": 1796205893765,
 "sources": {
 "Public Sénat": [
+{
+"titre": "APL : le Sénat modifie les règles de calcul pour les étudiants rattachés au foyer fiscal de leurs parents",
+"lien": "https://www.publicsenat.fr/actualites/politique/apl-le-senat-modifie-les-regles-de-calcul-pour-les-etudiants-rattaches-au-foyer-fiscal-de-leurs-parents",
+"date": 1796174471000,
+"source": "Public Sénat"
+},
 {
 "titre": "Un monde, un regard — Guy Savoy, le grand roman de la cuisine",
 "lien": "https://www.publicsenat.fr/emission/un-monde-un-regard/guy-savoy-le-grand-roman-de-la-cuisine-e11",
@@ -67,15 +73,21 @@
 "lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-laccord-historique-conclu-entre-les-ecologistes-et-lfi",
 "date": 1796121161000,
 "source": "Public Sénat"
-},
-{
-"titre": "Primaire de la droite : « Les divergences demeurent », Gérard Larcher ne parvient pas à mettre d’accord Édouard Philippe et David Lisnard",
-"lien": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-les-divergences-demeurent-gerard-larcher-ne-parvient-pas-a-mettre-daccord-edouard-philippe-et-david-lisnard",
-"date": 1796113550000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "Après les animaleries, les députés interdisent la vente de chiens et de chats dans les foires et salons",
+"lien": "https://lcp.fr/actualites/apres-les-animaleries-les-deputes-interdisent-la-vente-de-chiens-et-de-chats-dans-les",
+"date": 1796202600000,
+"source": "LCP"
+},
+{
+"titre": "Budget 2027: Sébastien Lecornu prêt à recourir au 49.3",
+"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-pret-a-recourir-au-493-446182",
+"date": 1796198520000,
+"source": "LCP"
+},
 {
 "titre": "Indemnisation des victimes d'essais nucléaires: au terme d'un bras de fer avec le gouvernement, les députés adoptent définitivement le texte",
 "lien": "https://lcp.fr/actualites/indemnisation-des-victimes-d-essais-nucleaires-au-terme-d-un-bras-de-fer-avec-le",
@@ -134,18 +146,6 @@
 "titre": "Le député Eric Bothorel proposé à la tête de l'Arcep par Emmanuel Macron",
 "lien": "https://lcp.fr/actualites/le-depute-eric-bothorel-propose-a-la-tete-de-l-arcep-par-emmanuel-macron-446149",
 "date": 1796111280000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: Marine Tondelier annonce un accord avec LFI pour faire gagner Jean-Luc Mélenchon",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-marine-tondelier-annonce-un-accord-avec-lfi-pour-faire-gagner-jean",
-"date": 1796068740000,
-"source": "LCP"
-},
-{
-"titre": "Indemnisation des victimes d'essais nucléaires: deux députés dénoncent un \"revirement complet du gouvernement\"",
-"lien": "https://lcp.fr/actualites/indemnisation-des-victimes-d-essais-nucleaires-deux-deputes-denoncent-un-revirement",
-"date": 1796068500000,
 "source": "LCP"
 }
 ]
