@@ -1,5 +1,5 @@
 {
-"maj": 1796222663881,
+"maj": 1796230256415,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Pour protéger \"l'aléa sportif\" dans le football, le député Alexandre Portier veut interdire la multitpropriété",
+"lien": "https://lcp.fr/actualites/pour-proteger-l-alea-sportif-dans-le-football-le-depute-alexandre-portier-veut-interdire",
+"date": 1796230200000,
+"source": "LCP"
+},
+{
+"titre": "\"Stratégique pour le pays\": les acteurs du nucléaire défendent le projet de construction des EPR2",
+"lien": "https://lcp.fr/actualites/strategique-pour-le-pays-les-acteurs-du-nucleaire-defendent-le-projet-de-construction",
+"date": 1796226300000,
+"source": "LCP"
+},
+{
 "titre": "\"Jusqu’à Noël pour décider\": Gabriel Attal fixe une échéance pour la primaire et donne rendez-vous en janvier",
 "lien": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne",
 "date": 1796221500000,
@@ -89,8 +101,8 @@
 "source": "LCP"
 },
 {
-"titre": "Aliments ultra-transformés: des députés dénoncent leur impact environnemental et plaident pour un durcissement de la réglementation",
-"lien": "https://lcp.fr/actualites/aliments-ultra-transformes-des-deputes-denoncent-leur-impact-environnemental-et-plaident",
+"titre": "Aliments ultra-transformés: des députés dénoncent l'impact environnemental et prônent un durcissement de la réglementation",
+"lien": "https://lcp.fr/actualites/aliments-ultra-transformes-des-deputes-denoncent-l-impact-environnemental-et-pronent-un",
 "date": 1796215380000,
 "source": "LCP"
 },
@@ -134,18 +146,6 @@
 "titre": "Devant les députés du MoDem, François Bayrou esquisse le profil d'un candidat qui pourrait rassembler la droite et le centre",
 "lien": "https://lcp.fr/actualites/devant-les-deputes-du-modem-francois-bayrou-esquisse-le-profil-d-un-candidat-qui",
 "date": 1796132160000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle: départs en série dans l'équipe de campagne de Teddy Riner",
-"lien": "https://lcp.fr/actualites/presidentielle-departs-en-serie-dans-l-equipe-de-campagne-de-teddy-riner-446152",
-"date": 1796128620000,
-"source": "LCP"
-},
-{
-"titre": "\"Je n’ai jamais interféré dans la vie politique américaine\": le message d’Emmanuel Macron à Donald Trump",
-"lien": "https://lcp.fr/actualites/je-n-ai-jamais-interfere-dans-la-vie-politique-americaine-le-message-d-emmanuel-macron-a",
-"date": 1796128260000,
 "source": "LCP"
 }
 ]
