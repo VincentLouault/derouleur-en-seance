@@ -1,7 +1,25 @@
 {
-"maj": 1796313659503,
+"maj": 1796321145807,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Présidentielle 2027 : « Arrêtez de jouer avec les stylos et les crayons », lance Jérôme Durain aux candidats qui veulent redécouper la carte des régions",
+"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-arretez-de-jouer-avec-les-stylos-et-les-crayons-lance-jerome-durain-aux-candidats-qui-veulent-redecouper-la-carte-des-regions",
+"date": 1796318684000,
+"source": "Public Sénat"
+},
+{
+"titre": "Protection des mineurs en ligne : les sénateurs défendent une régulation européenne « graduée » plutôt qu’une interdiction à 15 ans",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/protection-des-mineurs-en-ligne-les-senateurs-defendent-une-regulation-europeenne-graduee-plutot-quune-interdiction-a-15-ans",
+"date": 1796315862000,
+"source": "Public Sénat"
+},
+{
+"titre": "« On était à deux doigts de le faire adopter ! » : comment députés et sénateurs sont passés à côté d’un accord sur le projet de loi logement",
+"lien": "https://www.publicsenat.fr/actualites/territoires/on-etait-a-deux-doigts-de-le-faire-adopter-comment-deputes-et-senateurs-sont-passes-a-cote-dun-accord-sur-le-projet-de-loi-logement",
+"date": 1796315543000,
+"source": "Public Sénat"
+},
 {
 "titre": "Budget 2027 : le Sénat adopte les crédits de la mission « Sécurités », la gauche dénonce l’absence de moyens dédiés à la loi intégrale contre les violences sexuelles et sexistes",
 "lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-adopte-les-credits-de-la-mission-securites-la-gauche-denonce-labsence-de-moyens-dedies-a-la-loi-integrale-contre-les-violences-sexuelles-et-sexistes",
@@ -55,27 +73,15 @@
 "lien": "https://www.publicsenat.fr/actualites/politique/accord-lfi-ecologistes-cest-un-renoncement-de-lideal-europeen-pour-les-ecologistes-juge-carole-delga",
 "date": 1796288158000,
 "source": "Public Sénat"
-},
-{
-"titre": "« Ce n’est pas une mesure sérieuse » : Carole Delga fustige la réponse du gouvernement à la mobilisation lycéenne",
-"lien": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-une-mesure-serieuse-carole-delga-fustige-la-reponse-du-gouvernement-a-la-mobilisation-lyceenne",
-"date": 1796287656000,
-"source": "Public Sénat"
-},
-{
-"titre": "Logement : députés et sénateurs échouent à trouver un compromis sur le projet de loi",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/logement-deputes-et-senateurs-echouent-a-trouver-un-compromis-sur-le-projet-de-loi",
-"date": 1796285104000,
-"source": "Public Sénat"
-},
-{
-"titre": "Présidentielle 2027 : « Si Edouard Philippe ne veut pas de la primaire, la primaire n’aura pas lieu », estime Gabriel Attal",
-"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-si-edouard-philippe-ne-veut-pas-de-la-primaire-la-primaire-naura-pas-lieu-estime-gabriel-attal",
-"date": 1796249722000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "Depuis l’élection d’Emmanuel Macron, deux Français sur trois estiment que la liberté des médias s’est dégradée",
+"lien": "https://lcp.fr/actualites/depuis-l-election-d-emmanuel-macron-deux-francais-sur-trois-estiment-que-la-liberte-des",
+"date": 1796321100000,
+"source": "LCP"
+},
 {
 "titre": "Esclavage: l'Assemblée nationale vote à l'unanimité un texte visant à \"examiner les conditions\" d'une \"réparation\"",
 "lien": "https://lcp.fr/actualites/esclavage-l-assemblee-nationale-vote-a-l-unanimite-un-texte-visant-a-examiner-les",
@@ -140,12 +146,6 @@
 "titre": "\"Stratégique pour le pays\": les acteurs du nucléaire défendent le projet de construction des EPR2",
 "lien": "https://lcp.fr/actualites/strategique-pour-le-pays-les-acteurs-du-nucleaire-defendent-le-projet-de-construction",
 "date": 1796226300000,
-"source": "LCP"
-},
-{
-"titre": "\"Jusqu’à Noël pour décider\": Gabriel Attal fixe une échéance pour la primaire et donne rendez-vous en janvier",
-"lien": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne",
-"date": 1796221500000,
 "source": "LCP"
 }
 ]
