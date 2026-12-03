@@ -1,81 +1,87 @@
 {
-"maj": 1796304416004,
+"maj": 1796313659503,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Budget 2027 : le Sénat adopte les crédits de la mission « Sécurités », la gauche dénonce l’absence de moyens dédiés à la loi intégrale contre les violences sexuelles et sexistes",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-adopte-les-credits-de-la-mission-securites-la-gauche-denonce-labsence-de-moyens-dedies-a-la-loi-integrale-contre-les-violences-sexuelles-et-sexistes",
+"date": 1796312163000,
+"source": "Public Sénat"
+},
+{
+"titre": "2027 : un collectif d’une douzaine de personnalités de la droite et du centre cherche à peser sur la présidentielle",
+"lien": "https://www.publicsenat.fr/actualites/politique/2027-un-collectif-dune-douzaine-de-personnalites-de-la-droite-et-du-centre-cherche-a-peser-sur-la-presidentielle",
+"date": 1796311389000,
+"source": "Public Sénat"
+},
+{
+"titre": "Audition d’Aurore Bergé au Sénat : « Quand on regarde la transcription dans les budgets, les engagements ne sont pas au rendez-vous », déclare la sénatrice PS Annie Le Houérou",
+"lien": "https://www.publicsenat.fr/actualites/politique/audition-daurore-berge-au-senat-quand-on-regarde-la-transcription-dans-les-budgets-les-engagements-ne-sont-pas-au-rendez-vous-declare-la-senatrice-ps-annie-le-houerou",
+"date": 1796308139000,
+"source": "Public Sénat"
+},
+{
+"titre": "Primaire de la droite et du centre : « Si en février nous avons plus d’un candidat, alors on pourrait voir s’installer le duel entre Madame Le Pen et Monsieur Mélenchon », prévient Gérard Larcher",
+"lien": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-et-du-centre-si-en-fevrier-nous-avons-plus-dun-candidat-alors-on-pourrait-voir-sinstaller-le-duel-entre-madame-le-pen-et-monsieur-melenchon",
+"date": 1796303223000,
+"source": "Public Sénat"
+},
+{
+"titre": "Présidentielle 2027 : « Notre devoir, c’est d’éliminer Mélenchon au premier tour et Marine Le Pen au second », martèle Valérie Pécresse",
+"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-notre-devoir-cest-deliminer-melenchon-au-premier-tour-et-marine-le-pen-au-second-martele-valerie-pecresse",
+"date": 1796303059000,
+"source": "Public Sénat"
+},
+{
+"titre": "Guerre en Ukraine : la Russie intensifie ses frappes, l’ambassade d’Allemagne à Kiev endommagée",
+"lien": "https://www.publicsenat.fr/actualites/international/guerre-en-ukraine-la-russie-intensifie-ses-frappes-lambassade-dallemagne-a-kiev-endommagee",
+"date": 1796296700000,
+"source": "Public Sénat"
+},
+{
+"titre": "Audition au Sénat de la Coalition féministe et enfantiste : « Nous ne doutons pas des compétences de la justice mais il y a aujourd’hui trop de classements sans suite »",
+"lien": "https://www.publicsenat.fr/actualites/politique/audition-au-senat-de-la-coalition-feministe-et-enfantiste-nous-ne-doutons-pas-des-competences-de-la-justice-mais-il-y-a-aujourdhui-trop-de-classements-sans-suite",
+"date": 1796295551000,
+"source": "Public Sénat"
+},
+{
+"titre": "Présidentielle 2027 : Karim Bouamrane retire sa candidature et rallie Raphaël Glucksmann",
+"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann",
+"date": 1796289523000,
+"source": "Public Sénat"
+},
+{
+"titre": "Accord LFI-Ecologistes : « C’est un renoncement de l’idéal européen pour les écologistes », juge Carole Delga",
+"lien": "https://www.publicsenat.fr/actualites/politique/accord-lfi-ecologistes-cest-un-renoncement-de-lideal-europeen-pour-les-ecologistes-juge-carole-delga",
+"date": 1796288158000,
+"source": "Public Sénat"
+},
+{
+"titre": "« Ce n’est pas une mesure sérieuse » : Carole Delga fustige la réponse du gouvernement à la mobilisation lycéenne",
+"lien": "https://www.publicsenat.fr/actualites/politique/ce-nest-pas-une-mesure-serieuse-carole-delga-fustige-la-reponse-du-gouvernement-a-la-mobilisation-lyceenne",
+"date": 1796287656000,
+"source": "Public Sénat"
+},
+{
+"titre": "Logement : députés et sénateurs échouent à trouver un compromis sur le projet de loi",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/logement-deputes-et-senateurs-echouent-a-trouver-un-compromis-sur-le-projet-de-loi",
+"date": 1796285104000,
+"source": "Public Sénat"
+},
 {
 "titre": "Présidentielle 2027 : « Si Edouard Philippe ne veut pas de la primaire, la primaire n’aura pas lieu », estime Gabriel Attal",
 "lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-si-edouard-philippe-ne-veut-pas-de-la-primaire-la-primaire-naura-pas-lieu-estime-gabriel-attal",
 "date": 1796249722000,
 "source": "Public Sénat"
-},
-{
-"titre": "« La République a un moteur, c’est l’école » : Gabriel Attal place l’éducation au cœur de ses propositions",
-"lien": "https://www.publicsenat.fr/actualites/education/la-republique-a-un-moteur-cest-lecole-gabriel-attal-place-leducation-au-coeur-de-ses-propositions",
-"date": 1796248597000,
-"source": "Public Sénat"
-},
-{
-"titre": "Budget 2027 : le Sénat adopte des crédits en hausse de 333 millions d’euros pour les collectivités territoriales, « une dynamique trompeuse », alerte le rapporteur",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/budget-2027-le-senat-adopte-des-credits-en-hausse-de-333-millions-deuros-pour-les-collectivites-territoriales-une-dynamique-trompeuse-alerte-le-rapporteur",
-"date": 1796244880000,
-"source": "Public Sénat"
-},
-{
-"titre": "HEC Débats – Public Sénat : la rencontre avec Gabriel Attal",
-"lien": "https://www.publicsenat.fr/actualites/politique/hec-debats-public-senat-suivez-la-rencontre-avec-gabriel-attal-en-direct",
-"date": 1796238900000,
-"source": "Public Sénat"
-},
-{
-"titre": "Présidentielle : Emmanuel Macron estime qu’il battrait Marine Le Pen « sans aucun doute » s’il pouvait se présenter en 2027 et ouvre la porte à un retour",
-"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-emmanuel-macron-estime-quil-battrait-marine-le-pen-sans-aucun-doute-sil-pouvait-se-presenter-en-2027-et-ouvre-la-porte-a-un-retour",
-"date": 1796235647000,
-"source": "Public Sénat"
-},
-{
-"titre": "Budget 2027 : 49.3, ordonnances, loi spéciale… Quelle serait l’option préférable pour Sébastien Lecornu ?",
-"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-49-3-ordonnances-loi-speciale-quelle-serait-loption-preferable-pour-sebastien-lecornu",
-"date": 1796231120000,
-"source": "Public Sénat"
-},
-{
-"titre": "La proposition de loi RN-UDR sur les peines planchers rejetée en commission au Sénat",
-"lien": "https://www.publicsenat.fr/actualites/societe/la-proposition-de-loi-rn-udr-sur-les-peines-planchers-rejetee-en-commission-au-senat",
-"date": 1796230317000,
-"source": "Public Sénat"
-},
-{
-"titre": "Une commission d’enquête sur les certificats d’économies d’énergie pourrait être lancée en 2027 au Sénat",
-"lien": "https://www.publicsenat.fr/actualites/environnement/une-commission-denquete-sur-les-certificats-deconomies-denergie-pourrait-etre-lancee-en-2027-au-senat",
-"date": 1796226961000,
-"source": "Public Sénat"
-},
-{
-"titre": "Passeports, cartes grises : malgré l’opposition du gouvernement, le Sénat vote une baisse de 29,5 millions d’euros des crédits de l’agence des titres sécurisés",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/passeports-cartes-grises-malgre-lopposition-du-gouvernement-le-senat-vote-une-baisse-de-295-millions-deuros-des-credits-de-lagence-des-titres-securises",
-"date": 1796225469000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — SENS PUBLIC 26/12/10 Je P1",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-10-je-p1-e0",
-"date": 1796219494000,
-"source": "Public Sénat"
-},
-{
-"titre": "Condamnation de Robert Ménard : vrai ou faux, le mariage empêche-t-il l’exécution d’une OQTF ?",
-"lien": "https://www.publicsenat.fr/actualites/politique/condamnation-de-robert-menard-vrai-ou-faux-le-mariage-empeche-t-il-lexecution-dune-oqtf",
-"date": 1796219328000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — SENS PUBLIC 26/12/09 Me P1",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-09-me-p1-e0",
-"date": 1796218900000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "Esclavage: l'Assemblée nationale vote à l'unanimité un texte visant à \"examiner les conditions\" d'une \"réparation\"",
+"lien": "https://lcp.fr/actualites/esclavage-l-assemblee-nationale-vote-a-l-unanimite-un-texte-visant-a-examiner-les",
+"date": 1796313180000,
+"source": "LCP"
+},
 {
 "titre": "Malgré la polémique, Mathilde Panot \"appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents\" de voter Mélenchon",
 "lien": "https://lcp.fr/actualites/malgre-la-polemique-mathilde-panot-appelle-vraiment-les-enfants-a-convaincre-leurs",
@@ -140,12 +146,6 @@
 "titre": "\"Jusqu’à Noël pour décider\": Gabriel Attal fixe une échéance pour la primaire et donne rendez-vous en janvier",
 "lien": "https://lcp.fr/actualites/jusqu-a-noel-pour-decider-gabriel-attal-fixe-une-echeance-pour-la-primaire-et-donne",
 "date": 1796221500000,
-"source": "LCP"
-},
-{
-"titre": "Facturation électronique: \"La réforme est nécessaire, mais elle peut encore être ajustée\"",
-"lien": "https://lcp.fr/actualites/facturation-electronique-la-reforme-est-necessaire-mais-elle-peut-encore-etre-ajustee",
-"date": 1796218140000,
 "source": "LCP"
 }
 ]
