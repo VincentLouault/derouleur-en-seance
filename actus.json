@@ -1,9 +1,27 @@
 {
-"maj": 1796277565483,
+"maj": 1796286604379,
 "sources": {
 "Public Sénat": [
 {
-"titre": "HEC Débats – Public Sénat : suivez en direct la rencontre avec Gabriel Attal",
+"titre": "Présidentielle 2027 : « Si Edouard Philippe ne veut pas de la primaire, la primaire n’aura pas lieu », estime Gabriel Attal",
+"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-si-edouard-philippe-ne-veut-pas-de-la-primaire-la-primaire-naura-pas-lieu-estime-gabriel-attal",
+"date": 1796249722000,
+"source": "Public Sénat"
+},
+{
+"titre": "« La République a un moteur, c’est l’école » : Gabriel Attal place l’éducation au cœur de ses propositions",
+"lien": "https://www.publicsenat.fr/actualites/education/la-republique-a-un-moteur-cest-lecole-gabriel-attal-place-leducation-au-coeur-de-ses-propositions",
+"date": 1796248597000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget 2027 : le Sénat adopte des crédits en hausse de 333 millions d’euros pour les collectivités territoriales, « une dynamique trompeuse », alerte le rapporteur",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/budget-2027-le-senat-adopte-des-credits-en-hausse-de-333-millions-deuros-pour-les-collectivites-territoriales-une-dynamique-trompeuse-alerte-le-rapporteur",
+"date": 1796244880000,
+"source": "Public Sénat"
+},
+{
+"titre": "HEC Débats – Public Sénat : la rencontre avec Gabriel Attal",
 "lien": "https://www.publicsenat.fr/actualites/politique/hec-debats-public-senat-suivez-la-rencontre-avec-gabriel-attal-en-direct",
 "date": 1796238900000,
 "source": "Public Sénat"
@@ -55,27 +73,21 @@
 "lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-09-me-p1-e0",
 "date": 1796218900000,
 "source": "Public Sénat"
-},
-{
-"titre": "Sens Public — SENS PUBLIC 26/12/08 Ma P1",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-08-ma-p1-e0",
-"date": 1796218898000,
-"source": "Public Sénat"
-},
-{
-"titre": "Bonjour chez vous ! — BONJOUR CHEZ VOUS 26/12/10 Je P1",
-"lien": "https://www.publicsenat.fr/emission/bonjour-chez-vous/bonjour-chez-vous-26-12-10-je-p1-e0",
-"date": 1796218841000,
-"source": "Public Sénat"
-},
-{
-"titre": "Bonjour chez vous ! — BONJOUR CHEZ VOUS 26/12/09 Me P3",
-"lien": "https://www.publicsenat.fr/emission/bonjour-chez-vous/bonjour-chez-vous-26-12-09-me-p3-e0",
-"date": 1796218245000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "PMA: les députés votent en faveur des tests sur les embryons pour éviter les fausses couches",
+"lien": "https://lcp.fr/actualites/pma-les-deputes-votent-en-faveur-des-tests-sur-les-embryons-pour-eviter-les-fausses",
+"date": 1796284740000,
+"source": "LCP"
+},
+{
+"titre": "Congé climatique: face à l'aggravation des canicules, les députés écologistes veulent adapter le droit du travail",
+"lien": "https://lcp.fr/actualites/conge-climatique-face-a-l-aggravation-des-canicules-les-deputes-ecologistes-veulent",
+"date": 1796277900000,
+"source": "LCP"
+},
 {
 "titre": "Logement: échec de la réunion de conciliation entre députés et sénateurs, quel avenir pour le projet de loi?",
 "lien": "https://lcp.fr/actualites/logement-echec-de-la-reunion-de-conciliation-entre-deputes-et-senateurs-quel-avenir-pour",
@@ -134,18 +146,6 @@
 "titre": "Pourquoi le déplacement de Marine Le Pen à Rome signe un rapprochement avec Giorgia Meloni",
 "lien": "https://lcp.fr/actualites/pourquoi-le-deplacement-de-marine-le-pen-a-rome-signe-un-rapprochement-avec-giorgia",
 "date": 1796150400000,
-"source": "LCP"
-},
-{
-"titre": "Droit de vote à 16 ans: \"C'est prendre au sérieux les problèmes que la jeunesse soulève\", lance Mathilde Panot à Sébastien Lecornu",
-"lien": "https://lcp.fr/actualites/droit-de-vote-a-16-ans-c-est-prendre-au-serieux-les-problemes-que-la-jeunesse-souleve",
-"date": 1796143560000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: pour Dominique de Villepin, David Lisnard n’a \"aucune chance d'arriver au pouvoir\"",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-pour-dominique-de-villepin-david-lisnard-n-a-aucune-chance-d-arriver",
-"date": 1796143260000,
 "source": "LCP"
 }
 ]
