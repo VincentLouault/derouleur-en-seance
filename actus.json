@@ -1,5 +1,5 @@
 {
-"maj": 1796321145807,
+"maj": 1796328210475,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Sécurité des personnels éducatifs: \"Une digue a cédé\", alertent les syndicats de proviseurs",
+"lien": "https://lcp.fr/actualites/securite-des-personnels-educatifs-une-digue-a-cede-alertent-les-syndicats-de-proviseurs",
+"date": 1796324520000,
+"source": "LCP"
+},
+{
 "titre": "Depuis l’élection d’Emmanuel Macron, deux Français sur trois estiment que la liberté des médias s’est dégradée",
 "lien": "https://lcp.fr/actualites/depuis-l-election-d-emmanuel-macron-deux-francais-sur-trois-estiment-que-la-liberte-des",
 "date": 1796321100000,
@@ -140,12 +146,6 @@
 "titre": "Pour protéger \"l'aléa sportif\" dans le football, le député Alexandre Portier veut interdire la multipropriété",
 "lien": "https://lcp.fr/actualites/pour-proteger-l-alea-sportif-dans-le-football-le-depute-alexandre-portier-veut-interdire",
 "date": 1796230200000,
-"source": "LCP"
-},
-{
-"titre": "\"Stratégique pour le pays\": les acteurs du nucléaire défendent le projet de construction des EPR2",
-"lien": "https://lcp.fr/actualites/strategique-pour-le-pays-les-acteurs-du-nucleaire-defendent-le-projet-de-construction",
-"date": 1796226300000,
 "source": "LCP"
 }
 ]
