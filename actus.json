@@ -1,5 +1,5 @@
 {
-"maj": 1796252180526,
+"maj": 1796259561138,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Logement: échec de la réunion de conciliation entre députés et sénateurs, quel avenir pour le projet de loi?",
+"lien": "https://lcp.fr/actualites/logement-echec-de-la-reunion-de-conciliation-entre-deputes-et-senateurs-quel-avenir-pour",
+"date": 1796255100000,
+"source": "LCP"
+},
+{
 "titre": "Pour protéger \"l'aléa sportif\" dans le football, le député Alexandre Portier veut interdire la multipropriété",
 "lien": "https://lcp.fr/actualites/pour-proteger-l-alea-sportif-dans-le-football-le-depute-alexandre-portier-veut-interdire",
 "date": 1796230200000,
@@ -140,12 +146,6 @@
 "titre": "Présidentielle 2027: pour Dominique de Villepin, David Lisnard n’a \"aucune chance d'arriver au pouvoir\"",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-pour-dominique-de-villepin-david-lisnard-n-a-aucune-chance-d-arriver",
 "date": 1796143260000,
-"source": "LCP"
-},
-{
-"titre": "Devant les députés du MoDem, François Bayrou esquisse le profil d'un candidat qui pourrait rassembler la droite et le centre",
-"lien": "https://lcp.fr/actualites/devant-les-deputes-du-modem-francois-bayrou-esquisse-le-profil-d-un-candidat-qui",
-"date": 1796132160000,
 "source": "LCP"
 }
 ]
