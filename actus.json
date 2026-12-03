@@ -1,5 +1,5 @@
 {
-"maj": 1796286604379,
+"maj": 1796296017950,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "Si elle est élue, Marine Le Pen promet de revenir sur la reconnaissance par la France d'un Etat de Palestine",
+"lien": "https://lcp.fr/actualites/si-elle-est-elue-marine-le-pen-promet-de-revenir-sur-la-reconnaissance-par-la-france-d",
+"date": 1796295780000,
+"source": "LCP"
+},
+{
+"titre": "Cancer du sein: les députés demandent au gouvernement de l'inscrire parmi les maladies professionnelles",
+"lien": "https://lcp.fr/actualites/cancer-du-sein-les-deputes-demandent-au-gouvernement-de-l-inscrire-parmi-les-maladies",
+"date": 1796293500000,
+"source": "LCP"
+},
+{
+"titre": "Présidentielle 2027: Karim Bouamrane, le maire PS de Saint-Ouen, retire sa candidature et soutient Raphaël Glucksmann",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-karim-bouamrane-le-maire-ps-de-saint-ouen-retire-sa-candidature-et",
+"date": 1796286840000,
+"source": "LCP"
+},
+{
 "titre": "PMA: les députés votent en faveur des tests sur les embryons pour éviter les fausses couches",
 "lien": "https://lcp.fr/actualites/pma-les-deputes-votent-en-faveur-des-tests-sur-les-embryons-pour-eviter-les-fausses",
 "date": 1796284740000,
@@ -128,24 +146,6 @@
 "titre": "Après les animaleries, les députés interdisent la vente de chiens et de chats dans les foires et salons",
 "lien": "https://lcp.fr/actualites/apres-les-animaleries-les-deputes-interdisent-la-vente-de-chiens-et-de-chats-dans-les",
 "date": 1796202600000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: Sébastien Lecornu prêt à recourir au 49.3",
-"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-pret-a-recourir-au-493-446182",
-"date": 1796198520000,
-"source": "LCP"
-},
-{
-"titre": "Indemnisation des victimes d'essais nucléaires: au terme d'un bras de fer avec le gouvernement, les députés adoptent définitivement le texte",
-"lien": "https://lcp.fr/actualites/indemnisation-des-victimes-d-essais-nucleaires-au-terme-d-un-bras-de-fer-avec-le",
-"date": 1796155200000,
-"source": "LCP"
-},
-{
-"titre": "Pourquoi le déplacement de Marine Le Pen à Rome signe un rapprochement avec Giorgia Meloni",
-"lien": "https://lcp.fr/actualites/pourquoi-le-deplacement-de-marine-le-pen-a-rome-signe-un-rapprochement-avec-giorgia",
-"date": 1796150400000,
 "source": "LCP"
 }
 ]
