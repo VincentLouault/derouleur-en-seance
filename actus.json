@@ -1,5 +1,5 @@
 {
-"maj": 1796296017950,
+"maj": 1796304416004,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Malgré la polémique, Mathilde Panot \"appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents\" de voter Mélenchon",
+"lien": "https://lcp.fr/actualites/malgre-la-polemique-mathilde-panot-appelle-vraiment-les-enfants-a-convaincre-leurs",
+"date": 1796299620000,
+"source": "LCP"
+},
+{
+"titre": "\"Le plus raté de la Ve République\": le jugement sévère d’Edouard Philippe sur le second quinquennat d’Emmanuel Macron",
+"lien": "https://lcp.fr/actualites/le-plus-rate-de-la-ve-republique-le-jugement-severe-d-edouard-philippe-sur-le-second",
+"date": 1796298300000,
+"source": "LCP"
+},
+{
 "titre": "Si elle est élue, Marine Le Pen promet de revenir sur la reconnaissance par la France d'un Etat de Palestine",
 "lien": "https://lcp.fr/actualites/si-elle-est-elue-marine-le-pen-promet-de-revenir-sur-la-reconnaissance-par-la-france-d",
 "date": 1796295780000,
@@ -134,18 +146,6 @@
 "titre": "Facturation électronique: \"La réforme est nécessaire, mais elle peut encore être ajustée\"",
 "lien": "https://lcp.fr/actualites/facturation-electronique-la-reforme-est-necessaire-mais-elle-peut-encore-etre-ajustee",
 "date": 1796218140000,
-"source": "LCP"
-},
-{
-"titre": "Aliments ultra-transformés: des députés dénoncent l'impact environnemental et prônent un durcissement de la réglementation",
-"lien": "https://lcp.fr/actualites/aliments-ultra-transformes-des-deputes-denoncent-l-impact-environnemental-et-pronent-un",
-"date": 1796215380000,
-"source": "LCP"
-},
-{
-"titre": "Après les animaleries, les députés interdisent la vente de chiens et de chats dans les foires et salons",
-"lien": "https://lcp.fr/actualites/apres-les-animaleries-les-deputes-interdisent-la-vente-de-chiens-et-de-chats-dans-les",
-"date": 1796202600000,
 "source": "LCP"
 }
 ]
