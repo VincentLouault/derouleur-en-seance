@@ -1057,6 +1057,22 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 @keyframes pulse-encours{0%,100%{opacity:1}50%{opacity:.55}}
 
 .cal-nb{font-weight:700;color:var(--navy)}
+
+/* Compteur de vitesse d'examen à côté du titre « Le Dérouleur » */
+.amhead>div:first-child{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vitesse{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:14px;padding:5px 14px 5px 8px;margin:0 0 6px;box-shadow:0 10px 24px -14px rgba(20,33,61,.9)}
+.vitesse:empty{display:none}
+.v-cadran svg{display:block}
+.v-aiguille{transform-origin:50px 50px;transition:transform 1.2s cubic-bezier(.3,1.4,.5,1)}
+.v-txt{display:flex;flex-direction:column;line-height:1.05}
+.v-val{font-size:24px;font-weight:900;letter-spacing:-.01em}
+.v-unit{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.v-sous{font-size:10.5px;opacity:.7;margin-top:2px}
+@media (max-width:720px){
+  .vitesse{padding:4px 10px 4px 6px;gap:6px}
+  .v-cadran svg{width:84px;height:49px}
+  .v-val{font-size:20px}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1177,7 +1193,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   <section id="s-amendements">
     <div class="amhead">
       <div>
-        <h2 class="titre-derouleur">Le Dérouleur</h2>
+        <h2 class="titre-derouleur">Le Dérouleur</h2><div class="vitesse" id="vitesse" title="Vitesse d'examen des amendements sur les 30 dernières minutes"></div>
       </div>
     </div>
 
@@ -1449,7 +1465,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261204161248";</script>
+<script>window.DEROULEUR_BUILD = "20261204214907";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2937,6 +2953,49 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   }
   // Scrutin public signalé par le sommaire du direct vidéo (dernier chapitre, depuis moins de 10 minutes).
   // Scrutin public annoncé par le sommaire du direct : cloche qui sonne (sans son) et « Scrutin public » qui grossissent 2 s.
+  // Compteur de vitesse : amendements examinés par heure sur les 30 dernières minutes. Le Sénat ne date pas les sorts :
+  // on relève le nombre d'amendements examinés à chaque actualisation (mémorisé sur l'appareil, 3 h d'historique).
+  var VMAX = 60;
+  function majVitesse(M) {
+    var el = $("vitesse"); if (!el) return;
+    var now = Date.now(), url = (M.cfg && M.cfg.url_derouleur) || "", ex = M.examines.length, ech;
+    var horsDirect = L_choixHorsDirect();
+    try { ech = JSON.parse(lsGet("derouleur.vitesse") || "[]") || []; } catch (e) { ech = []; }
+    ech = ech.filter(function (x) { return now - x.t < 3 * 3600000; });
+    var der = ech.filter(function (x) { return x.u === url; }).pop();
+    if (!horsDirect && url && (!der || der.e !== ex || now - der.t > 60000)) ech.push({ t: now, u: url, e: ex });
+    lsSet("derouleur.vitesse", JSON.stringify(ech.slice(-400)));
+    var debut = now - 30 * 60000, faits = 0, premier = null, parU = {};
+    ech.forEach(function (x) {
+      var p = parU[x.u]; parU[x.u] = x;
+      if (!p || x.t < debut) return;
+      if (p.t < debut - 120000) return; // trou de relevé (page fermée longtemps) : on ne sait pas quand les sorts sont tombés
+      if (premier === null || p.t < premier) premier = p.t;
+      if (x.e > p.e) faits += x.e - p.e;
+    });
+    var couv = premier === null ? 0 : now - Math.max(debut, premier);
+    var v = couv >= 5 * 60000 ? faits / (couv / 3600000) : null;
+    dessinerVitesse(el, v, couv);
+  }
+  function L_choixHorsDirect() { var L = window.DEROULEUR_LIVE; return !!(L && L.choix && L.choix() && L.enSeance && L.choix() !== L.enSeance()); }
+  function dessinerVitesse(el, v, couv) {
+    var f = v === null ? 0 : Math.max(0, Math.min(1, v / VMAX)), ang = -90 + f * 180;
+    var cx = 50, cy = 50, r = 40;
+    function pt(a, rr) { var rad = (a - 90) * Math.PI / 180; return (cx + rr * Math.cos(rad)).toFixed(1) + " " + (cy + rr * Math.sin(rad)).toFixed(1); }
+    var grads = "";
+    for (var g = 0; g <= 6; g++) { var a = -90 + g * 30; grads += '<line x1="' + pt(a, 33).split(" ")[0] + '" y1="' + pt(a, 33).split(" ")[1] + '" x2="' + pt(a, 39).split(" ")[0] + '" y2="' + pt(a, 39).split(" ")[1] + '" stroke="#fff" stroke-width="' + (g % 2 ? 1 : 1.8) + '" opacity=".85"/>'; }
+    var lbl = [0, 20, 40, 60].map(function (n) { var a = -90 + n / VMAX * 180, p = pt(a, 25).split(" "); return '<text x="' + p[0] + '" y="' + (+p[1] + 3) + '" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" opacity=".8">' + n + "</text>"; }).join("");
+    var svg = '<svg viewBox="0 0 100 58" width="104" height="60" aria-hidden="true">' +
+      '<defs><linearGradient id="vg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7fa3d6"/><stop offset=".5" stop-color="#d8b676"/><stop offset="1" stop-color="#d0141e"/></linearGradient></defs>' +
+      '<path d="M ' + pt(-90, r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + pt(90, r) + '" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M ' + pt(-90, r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + pt(90, r) + '" fill="none" stroke="url(#vg)" stroke-width="7" stroke-linecap="round"/>' +
+      grads + lbl +
+      '<g class="v-aiguille" style="transform:rotate(' + ang.toFixed(1) + 'deg)"><path d="M 48.3 50 L 50 13 L 51.7 50 Z" fill="#fff"/></g>' +
+      '<circle cx="50" cy="50" r="5" fill="#fff"/><circle cx="50" cy="50" r="2.2" fill="#d0141e"/></svg>';
+    var val = v === null ? "—" : String(Math.round(v));
+    var sous = v === null ? (couv > 0 ? "mesure en cours (" + Math.max(1, Math.round(couv / 60000)) + " min)" : "mesure en cours") : couv < 29 * 60000 ? "sur " + Math.round(couv / 60000) + " min" : "sur 30 min";
+    el.innerHTML = '<div class="v-cadran">' + svg + '</div><div class="v-txt"><span class="v-val">' + val + '</span><span class="v-unit">amdts / h</span><span class="v-sous">' + sous + "</span></div>";
+  }
   function annoncerScrutin(M) {
     var sc = scrutinEnCours(); if (!sc || !sc.id) return;
     if (sc.debut && Date.now() - sc.debut > 180000) return; // déjà ancien à l'ouverture : pas d'annonce
@@ -3181,6 +3240,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     S.M = M;
     try { rendreSuivi(M, now); verifierAlertes(M, now); } catch (e) { if (window.console) console.warn(e); }
     try { annoncerScrutin(M); } catch (e) { if (window.console) console.warn(e); }
+    try { majVitesse(M); } catch (e) { if (window.console) console.warn(e); }
     if (S.texteAffiche !== cfg.url_derouleur) {
       if (S.texteAffiche) { S.f = { article: "", groupe: "", statut: "", num: "", q: "" }; $("f-num").value = ""; $("f-q").value = ""; $("f-article").removeAttribute("data-sig"); }
       S.texteAffiche = cfg.url_derouleur;
@@ -3965,6 +4025,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     { cible: ".recherche .filtres", titre: "Rechercher", html: "<p>Filtrez par article, groupe, statut, n° d'amendement (« I-27 » ou « 27 ») ou nom de sénateur. La recherche s'applique aux amendements, mais aussi aux articles et aux orateurs.</p>" },
     { cible: "#s-orateurs", titre: "Prises de parole", html: "<p>Les orateurs inscrits de l'étape en cours, synchronisés avec le <b>sommaire du direct vidéo</b> :</p><ul><li>ceux qui ont parlé disparaissent ;</li><li>l'orateur <b>à la tribune</b> a une batterie qui se vide avec son temps de parole, puis affiche <b>« CONCLURE »</b> ; elle disparaît après une minute de dépassement.</li></ul>" },
     { cible: "#p-articles", titre: "Articles à venir", html: "<p>Chaque article avec ses amendements et ses heures de passage estimées (sur 2 jours de séance). En italique, les autres points de l'<b>ordre du jour</b> : autres textes, questions d'actualité, réunions de commission.</p><p>Cliquez sur un article pour voir ses amendements.</p>" },
+    { cible: "#vitesse", titre: "Compteur de vitesse", html: "<p>Le cadran indique la <b>vitesse d'examen des amendements</b> (amendements réglés par heure) sur les <b>30 dernières minutes</b>. Le Sénat ne datant pas les sorts, la mesure se fait pendant que la page est ouverte : elle s'affiche après 5 minutes et devient complète au bout de 30 minutes.</p>" },
     { cible: "#p-derouleur", titre: "Le Dérouleur", html: "<p>Une seule liste qui se déroule : les amendements <b>déjà examinés</b> (bandeau doré), <b>en cours</b> (bandeau rouge) et <b>à venir</b> (bandeau bleu). Elle se recentre sur l'amendement en cours à chaque actualisation, sauf si vous êtes en train de la parcourir.</p><ul><li>« Objet » : une phrase de l'exposé des motifs ;</li><li>« Amdt groupe » : amendement déposé au nom d'un groupe ;</li><li>bouton doré « Scrutin public » sous le sort : résultat détaillé du vote (hémicycle, groupes) ;</li><li>« +N » : les cosignataires ; avis de la commission et du Gouvernement ; sorts en tampons ;</li><li>onglets « Bilan par groupe » et « Bilan par article ».</li></ul>" },
     { cible: "#s-actus", titre: "Actualités", html: "<p>Les dernières infos de Public Sénat et de LCP sur 24 heures (3 visibles, les autres en dépliant).</p>" },
     { cible: "#titre-outil", titre: "Sur votre téléphone et votre ordinateur", html: "<p>Ajoutez le dérouleur à l'écran d'accueil (iPhone : Partager → « Sur l'écran d'accueil » ; Android et ordinateur : « Installer l'application ») pour l'ouvrir comme une application, avec l'icône « V ».</p><p>La page se met à jour seule, même restée ouverte en arrière-plan.</p>" }
