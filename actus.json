@@ -1,7 +1,19 @@
 {
-"maj": 1796363943772,
+"maj": 1796368927042,
 "sources": {
 "Public Sénat": [
+{
+"titre": "« Sans garde-fous, on va vers des risques majeurs » : la mise en garde de Laurence Devillers sur l’IA",
+"lien": "https://www.publicsenat.fr/actualites/societe/sans-garde-fous-on-va-vers-des-risques-majeurs-la-mise-en-garde-de-laurence-devillers-sur-lia",
+"date": 1796366700000,
+"source": "Public Sénat"
+},
+{
+"titre": "Dans une lettre au Premier ministre, les sénateurs socialistes enjoignent le gouvernement à « renouer avec la promesse républicaine d’égalité des chances »",
+"lien": "https://www.publicsenat.fr/actualites/politique/dans-une-lettre-au-premier-ministre-les-senateurs-socialistes-enjoignent-le-gouvernement-a-renouer-avec-la-promesse-republicaine-degalite-des-chances",
+"date": 1796365800000,
+"source": "Public Sénat"
+},
 {
 "titre": "Budget : la majorité sénatoriale vote une coupe de 400 millions d’euros dans l’aide médicale d’Etat, devenue « totem politique »",
 "lien": "https://www.publicsenat.fr/actualites/sante/budget-la-majorite-senatoriale-vote-une-coupe-de-400-millions-deuros-dans-laide-medicale-detat-devenue-totem-politique",
@@ -60,18 +72,6 @@
 "titre": "Guerre en Ukraine : la Russie intensifie ses frappes, l’ambassade d’Allemagne à Kiev endommagée",
 "lien": "https://www.publicsenat.fr/actualites/international/guerre-en-ukraine-la-russie-intensifie-ses-frappes-lambassade-dallemagne-a-kiev-endommagee",
 "date": 1796296700000,
-"source": "Public Sénat"
-},
-{
-"titre": "Audition au Sénat de la Coalition féministe et enfantiste : « Nous ne doutons pas des compétences de la justice mais il y a aujourd’hui trop de classements sans suite »",
-"lien": "https://www.publicsenat.fr/actualites/politique/audition-au-senat-de-la-coalition-feministe-et-enfantiste-nous-ne-doutons-pas-des-competences-de-la-justice-mais-il-y-a-aujourdhui-trop-de-classements-sans-suite",
-"date": 1796295551000,
-"source": "Public Sénat"
-},
-{
-"titre": "Présidentielle 2027 : Karim Bouamrane retire sa candidature et rallie Raphaël Glucksmann",
-"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann",
-"date": 1796289523000,
 "source": "Public Sénat"
 }
 ],
