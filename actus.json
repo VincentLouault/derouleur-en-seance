@@ -1,5 +1,5 @@
 {
-"maj": 1796414154971,
+"maj": 1796417513559,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Intelligence artificielle: fonction publique, modèle social, Europe... Ce qu'il faut retenir du débat présidentiel sur l'IA",
+"lien": "https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir",
+"date": 1796415060000,
+"source": "LCP"
+},
+{
 "titre": "Protection de l'enfance: vers l'adoption définitive du projet de loi, après l'accord entre députés et sénateurs",
 "lien": "https://lcp.fr/actualites/protection-de-l-enfance-vers-l-adoption-definitive-du-projet-de-loi-apres-l-accord-entre",
 "date": 1796403600000,
@@ -140,12 +146,6 @@
 "titre": "Malgré la polémique, Mathilde Panot \"appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents\" de voter Mélenchon",
 "lien": "https://lcp.fr/actualites/malgre-la-polemique-mathilde-panot-appelle-vraiment-les-enfants-a-convaincre-leurs",
 "date": 1796299620000,
-"source": "LCP"
-},
-{
-"titre": "\"Le plus raté de la Ve République\": le jugement sévère d’Edouard Philippe sur le second quinquennat d’Emmanuel Macron",
-"lien": "https://lcp.fr/actualites/le-plus-rate-de-la-ve-republique-le-jugement-severe-d-edouard-philippe-sur-le-second",
-"date": 1796298300000,
 "source": "LCP"
 }
 ]
