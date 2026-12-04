@@ -1,7 +1,13 @@
 {
-"maj": 1796341697332,
+"maj": 1796348955131,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Budget : la majorité sénatoriale vote une coupe de 400 millions d’euros dans l’aide médicale d’Etat, devenue « totem politique »",
+"lien": "https://www.publicsenat.fr/actualites/sante/budget-la-majorite-senatoriale-vote-une-coupe-de-400-millions-deuros-dans-laide-medicale-detat-devenue-totem-politique",
+"date": 1796344649000,
+"source": "Public Sénat"
+},
 {
 "titre": "Présidentielle 2027 : « Arrêtez de jouer avec les stylos et les crayons », lance Jérôme Durain aux candidats qui veulent redécouper la carte des régions",
 "lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-arretez-de-jouer-avec-les-stylos-et-les-crayons-lance-jerome-durain-aux-candidats-qui-veulent-redecouper-la-carte-des-regions",
@@ -66,12 +72,6 @@
 "titre": "Présidentielle 2027 : Karim Bouamrane retire sa candidature et rallie Raphaël Glucksmann",
 "lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann",
 "date": 1796289523000,
-"source": "Public Sénat"
-},
-{
-"titre": "Accord LFI-Ecologistes : « C’est un renoncement de l’idéal européen pour les écologistes », juge Carole Delga",
-"lien": "https://www.publicsenat.fr/actualites/politique/accord-lfi-ecologistes-cest-un-renoncement-de-lideal-europeen-pour-les-ecologistes-juge-carole-delga",
-"date": 1796288158000,
 "source": "Public Sénat"
 }
 ],
