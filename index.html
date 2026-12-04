@@ -1081,6 +1081,16 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 @keyframes ms-bat{0%,100%{transform:scale(1)}12%{transform:scale(1.25)}24%{transform:scale(1)}36%{transform:scale(1.18)}48%{transform:scale(1)}}
 @media (max-width:720px){ .merci-seance{font-size:12px;max-width:none;transform:none;padding:6px 11px} }
 @media (prefers-reduced-motion:reduce){ .ms-coeur{animation:none} }
+
+/* Compteur réduit dans le bandeau du dérouleur, sur téléphone */
+.vitesse-mini{display:none}
+@media (max-width:720px){
+  .vitesse-mini{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border-radius:10px;padding:2px 8px 2px 4px;margin-left:2px}
+  .vitesse-mini .v-cadran svg{width:50px;height:29px}
+  .vitesse-mini .v-val{font-size:15px}
+  .vitesse-mini .v-unit{font-size:8px;letter-spacing:.03em}
+  .vitesse-mini .v-sous{font-size:8.5px;margin-top:0}
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1206,7 +1216,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     </div>
 
     <div class="panel navy" id="p-derouleur">
-      <div class="ph"><h3>Amendements</h3><span class="cnt" id="der-cnt"></span><div class="tabs der-tabs" id="der-tabs"></div></div>
+      <div class="ph"><h3>Amendements</h3><div class="vitesse-mini" id="vitesse-mini" title="Vitesse d'examen sur les 30 dernières minutes"></div><span class="cnt" id="der-cnt"></span><div class="tabs der-tabs" id="der-tabs"></div></div>
       <div class="scroll der-scroll" id="der-scroll">
         <table class="t-amdt">
           <thead><tr><th>Article</th><th>N°</th><th>Sénateur</th><th>Groupe</th><th>Avis commission</th><th><span class="th-long">Avis Gouvernement</span><span class="th-court">Avis Gouv.</span></th><th>Sort</th></tr></thead>
@@ -1473,7 +1483,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261204223829";</script>
+<script>window.DEROULEUR_BUILD = "20261204232810";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3004,6 +3014,9 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     var val = v === null ? "—" : String(Math.round(v));
     var sous = v === null ? "mesure en cours (" + Math.min(29, Math.floor(couv / 60000)) + "/30 min)" : "sur les 30 dernières min";
     el.innerHTML = '<div class="v-cadran">' + svg + '</div><div class="v-txt"><span class="v-val">' + val + '</span><span class="v-unit">amdts / h</span><span class="v-sous">' + sous + "</span></div>";
+    // Version réduite dans le bandeau du dérouleur (téléphone : toujours visible quand on suit l'amendement en cours)
+    var mini = $("vitesse-mini");
+    if (mini) mini.innerHTML = '<div class="v-cadran">' + svg.replace('id="vg"', 'id="vg2"').replace("url(#vg)", "url(#vg2)") + '</div><div class="v-txt"><span class="v-val">' + val + '</span><span class="v-unit">amdts/h · 30 min</span>' + (v === null ? '<span class="v-sous">' + Math.min(29, Math.floor(couv / 60000)) + "/30 min</span>" : "") + "</div>";
   }
   function annoncerScrutin(M) {
     var sc = scrutinEnCours(); if (!sc || !sc.id) return;
