@@ -1,5 +1,5 @@
 {
-"maj": 1796368927042,
+"maj": 1796374198890,
 "sources": {
 "Public Sénat": [
 {
@@ -15,7 +15,7 @@
 "source": "Public Sénat"
 },
 {
-"titre": "Budget : la majorité sénatoriale vote une coupe de 400 millions d’euros dans l’aide médicale d’Etat, devenue « totem politique »",
+"titre": "Budget : la majorité sénatoriale vote une coupe de 400 millions d’euros dans les crédits de l’aide médicale d’Etat, devenue « totem politique »",
 "lien": "https://www.publicsenat.fr/actualites/sante/budget-la-majorite-senatoriale-vote-une-coupe-de-400-millions-deuros-dans-laide-medicale-detat-devenue-totem-politique",
 "date": 1796344649000,
 "source": "Public Sénat"
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Panier alimentaire à prix coûtant, cancer du sein, esclavage… Les quatre victoires des écologistes à l’Assemblée nationale",
+"lien": "https://lcp.fr/actualites/panier-alimentaire-a-prix-coutant-cancer-du-sein-esclavage-les-quatre-victoires-des",
+"date": 1796370120000,
+"source": "LCP"
+},
+{
+"titre": "Attentat raciste de Trappes: pourquoi l’hommage national aux victimes crispe",
+"lien": "https://lcp.fr/actualites/attentat-raciste-de-trappes-pourquoi-l-hommage-national-aux-victimes-crispe-446291",
+"date": 1796369280000,
+"source": "LCP"
+},
+{
 "titre": "Sécurité des personnels éducatifs: \"Une digue a cédé\", alertent les syndicats de proviseurs",
 "lien": "https://lcp.fr/actualites/securite-des-personnels-educatifs-une-digue-a-cede-alertent-les-syndicats-de-proviseurs",
 "date": 1796324520000,
@@ -134,18 +146,6 @@
 "titre": "Congé climatique: face à l'aggravation des canicules, les députés écologistes veulent adapter le droit du travail",
 "lien": "https://lcp.fr/actualites/conge-climatique-face-a-l-aggravation-des-canicules-les-deputes-ecologistes-veulent",
 "date": 1796277900000,
-"source": "LCP"
-},
-{
-"titre": "Logement: échec de la réunion de conciliation entre députés et sénateurs, quel avenir pour le projet de loi?",
-"lien": "https://lcp.fr/actualites/logement-echec-de-la-reunion-de-conciliation-entre-deputes-et-senateurs-quel-avenir-pour",
-"date": 1796255100000,
-"source": "LCP"
-},
-{
-"titre": "Pour protéger \"l'aléa sportif\" dans le football, le député Alexandre Portier veut interdire la multipropriété",
-"lien": "https://lcp.fr/actualites/pour-proteger-l-alea-sportif-dans-le-football-le-depute-alexandre-portier-veut-interdire",
-"date": 1796230200000,
 "source": "LCP"
 }
 ]
