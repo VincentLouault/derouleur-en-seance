@@ -1,7 +1,25 @@
 {
-"maj": 1796381940905,
+"maj": 1796385951539,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Sens Public — SENS PUBLIC 26/12/07 Lu P1",
+"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-07-lu-p1-e0",
+"date": 1796383438000,
+"source": "Public Sénat"
+},
+{
+"titre": "Sondage : 87 % des Français pensent que la Présidence de la République exerce des pressions sur les journalistes",
+"lien": "https://www.publicsenat.fr/actualites/politique/sondage-87-des-francais-pensent-que-la-presidence-de-la-republique-exerce-des-pressions-sur-les-journalistes",
+"date": 1796382923000,
+"source": "Public Sénat"
+},
+{
+"titre": "« Notre fils a été assassiné parce qu’il était noir. Dix balles contre un homme qui ne faisait que vivre », l’hommage émouvant de la mère de Pengo Bossio Wangi aux Invalides",
+"lien": "https://www.publicsenat.fr/actualites/politique/notre-fils-a-ete-assassine-parce-quil-etait-noir-dix-balles-contre-un-homme-qui-ne-faisait-que-vivre-lhommage-emouvant-de-la-mere-de-pengo-bossio-wangi-aux-inval",
+"date": 1796382014000,
+"source": "Public Sénat"
+},
 {
 "titre": "Hommage national aux victimes de l’attentat raciste de Trappes et La Verrière : Sébastien Lecornu appelle à « regarder en face le racisme qui tue en France »",
 "lien": "https://www.publicsenat.fr/actualites/politique/hommage-national-aux-victimes-de-lattentat-raciste-de-trappes-et-la-verriere-sebastien-lecornu-appelle-a-regarder-en-face-le-racisme-qui-tue-en-france",
@@ -55,27 +73,15 @@
 "lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-adopte-les-credits-de-la-mission-securites-la-gauche-denonce-labsence-de-moyens-dedies-a-la-loi-integrale-contre-les-violences-sexuelles-et-sexistes",
 "date": 1796312163000,
 "source": "Public Sénat"
-},
-{
-"titre": "2027 : un collectif d’une douzaine de personnalités de la droite et du centre cherche à peser sur la présidentielle",
-"lien": "https://www.publicsenat.fr/actualites/politique/2027-un-collectif-dune-douzaine-de-personnalites-de-la-droite-et-du-centre-cherche-a-peser-sur-la-presidentielle",
-"date": 1796311389000,
-"source": "Public Sénat"
-},
-{
-"titre": "Audition d’Aurore Bergé au Sénat : « Quand on regarde la transcription dans les budgets, les engagements ne sont pas au rendez-vous », déclare la sénatrice PS Annie Le Houérou",
-"lien": "https://www.publicsenat.fr/actualites/politique/audition-daurore-berge-au-senat-quand-on-regarde-la-transcription-dans-les-budgets-les-engagements-ne-sont-pas-au-rendez-vous-declare-la-senatrice-ps-annie-le-houerou",
-"date": 1796308139000,
-"source": "Public Sénat"
-},
-{
-"titre": "Primaire de la droite et du centre : « Si en février nous avons plus d’un candidat, alors on pourrait voir s’installer le duel entre Madame Le Pen et Monsieur Mélenchon », prévient Gérard Larcher",
-"lien": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-et-du-centre-si-en-fevrier-nous-avons-plus-dun-candidat-alors-on-pourrait-voir-sinstaller-le-duel-entre-madame-le-pen-et-monsieur-melenchon",
-"date": 1796303223000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "Banquet à Vannes samedi: le Canon français au cœur d'une bataille politique",
+"lien": "https://lcp.fr/actualites/banquet-a-vannes-samedi-le-canon-francais-au-coeur-d-une-bataille-politique-446251",
+"date": 1796384700000,
+"source": "LCP"
+},
 {
 "titre": "Panier alimentaire à prix coûtant, cancer du sein, esclavage… Les quatre victoires des écologistes à l’Assemblée nationale",
 "lien": "https://lcp.fr/actualites/panier-alimentaire-a-prix-coutant-cancer-du-sein-esclavage-les-quatre-victoires-des",
@@ -140,12 +146,6 @@
 "titre": "PMA: les députés votent en faveur des tests sur les embryons pour éviter les fausses couches",
 "lien": "https://lcp.fr/actualites/pma-les-deputes-votent-en-faveur-des-tests-sur-les-embryons-pour-eviter-les-fausses",
 "date": 1796284740000,
-"source": "LCP"
-},
-{
-"titre": "Congé climatique: face à l'aggravation des canicules, les députés écologistes veulent adapter le droit du travail",
-"lien": "https://lcp.fr/actualites/conge-climatique-face-a-l-aggravation-des-canicules-les-deputes-ecologistes-veulent",
-"date": 1796277900000,
 "source": "LCP"
 }
 ]
