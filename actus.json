@@ -1,7 +1,13 @@
 {
-"maj": 1796421011431,
+"maj": 1796424322067,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Agriculture : le Sénat adopte le plan de relance de 340 millions d’euros du gouvernement",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/agriculture-le-senat-adopte-le-plan-de-relance-de-340-millions-deuros-du-gouvernementbrouillon-auto",
+"date": 1796421749000,
+"source": "Public Sénat"
+},
 {
 "titre": "Justice : le Sénat adopte les crédits en hausse, la gauche dénonce le manque de moyens alloués à l’aide juridictionnelle et à la mise en œuvre de la loi intégrale",
 "lien": "https://www.publicsenat.fr/actualites/politique/justice-le-senat-adopte-les-credits-en-hausse-la-gauche-denonce-le-manque-de-moyens-alloues-a-laide-juridictionnelle-et-a-la-mise-en-oeuvre-de-la-loi-integrale",
@@ -66,12 +72,6 @@
 "titre": "Sondage : 87 % des Français pensent que la Présidence de la République exerce des pressions sur les journalistes",
 "lien": "https://www.publicsenat.fr/actualites/politique/sondage-87-des-francais-pensent-que-la-presidence-de-la-republique-exerce-des-pressions-sur-les-journalistes",
 "date": 1796382923000,
-"source": "Public Sénat"
-},
-{
-"titre": "« Notre fils a été assassiné parce qu’il était noir. Dix balles contre un homme qui ne faisait que vivre », l’hommage émouvant de la mère de Pengo Bossio Wangi aux Invalides",
-"lien": "https://www.publicsenat.fr/actualites/politique/notre-fils-a-ete-assassine-parce-quil-etait-noir-dix-balles-contre-un-homme-qui-ne-faisait-que-vivre-lhommage-emouvant-de-la-mere-de-pengo-bossio-wangi-aux-inval",
-"date": 1796382014000,
 "source": "Public Sénat"
 }
 ],
