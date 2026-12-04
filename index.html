@@ -1055,6 +1055,8 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 .cal-encours{display:inline-block;margin-right:7px;vertical-align:2px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#d0141e;border-radius:99px;padding:2px 8px;animation:pulse-encours 1.6s ease-in-out infinite}
 .cal-txt.en-cours{border-left-color:#d0141e}
 @keyframes pulse-encours{0%,100%{opacity:1}50%{opacity:.55}}
+
+.cal-nb{font-weight:700;color:var(--navy)}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1447,7 +1449,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261201164308";</script>
+<script>window.DEROULEUR_BUILD = "20261204161248";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2055,6 +2057,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   }
 
   /* Sorts transmis par l'équipe quand le Sénat ne les a pas encore publiés (le sort officiel l'emporte dès sa parution). */
+  var COMPTES = {};
   var CORRECTIONS = {}; // ex. { "2026-2027/155": { "I-5": "Adopté" } }
 
   /* ---------- 6 ter. Scrutins publics (liste de la session sur senat.fr, relue toutes les 2 minutes) ---------- */
@@ -2395,6 +2398,18 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     choix: function () { return CHOIX; },
     passes: majPasses,
     textesPasses: function () { return PASSES.textes; },
+    // Nombre d'amendements d'un texte (relu sur son dérouleur, gardé 2 minutes) : { total, restants }
+    compteAmdts: function (url) {
+      var c = COMPTES[url];
+      if (c && Date.now() - c.lu < 120000) return c.p;
+      var p = lire(url).then(function (pg) {
+        var r = analyser(pg), total = r.amendements.length;
+        return { total: total, restants: r.amendements.filter(function (a) { return !a.s; }).length };
+      });
+      COMPTES[url] = { lu: Date.now(), p: p };
+      p.catch(function () { delete COMPTES[url]; });
+      return p;
+    },
     // Calendrier : textes par jour (jours passés de la session, jour affiché, jours à venir publiés) et ordre du jour.
     calendrier: function () {
       var p = partiesParis(Date.now() - 6 * 3600000), jours = {};
@@ -3543,7 +3558,19 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
         return h("button", { type: "button", class: "cal-txt" + (t.url === actif ? " affiche" : "") + (enC ? " en-cours" : ""), onclick: function () { fermerScrutin(); basculer(t)(); } },
           heure ? h("span", { class: "cal-h" }, heure) : null,
           h("span", { class: "l-titre" }, enC ? h("span", { class: "cal-encours" }, "● En cours") : null, t.court, t.url === actif ? h("span", { class: "tv-affiche" }, "affiché") : null),
-          h("span", { class: "l-sous" }, [t.lecture, "voir le dérouleur →"].filter(Boolean).join(" · ")));
+          h("span", { class: "l-sous" }, t.lecture ? t.lecture + " · " : "", compteur(t), " · voir le dérouleur →"));
+      }
+      // Nombre d'amendements de chaque texte (lu sur son dérouleur à l'ouverture de la fenêtre)
+      function compteur(t) {
+        var sp = h("span", { class: "cal-nb" }, "… amendements");
+        if (!L.compteAmdts) { sp.textContent = ""; return sp; }
+        L.compteAmdts(t.url).then(function (c) {
+          var lib = c.total === 0 ? "aucun amendement" : c.total + " amendement" + (c.total > 1 ? "s" : "");
+          if (k >= C.auj && c.total && c.restants < c.total) lib += c.restants ? " · " + c.restants + " restant" + (c.restants > 1 ? "s" : "") + " à examiner" : " · tous examinés";
+          else if (k >= C.auj && c.total) lib += " à examiner";
+          sp.textContent = lib;
+        }, function () { sp.textContent = "amendements : non disponible"; });
+        return sp;
       }
       // Ordre du jour : seuls les intitulés (pas les temps de parole, délais ni listes de questions) ; les textes publiés
       // dans « En séance » s'y rattachent par leur numéro et ouvrent leur dérouleur.
