@@ -1,5 +1,5 @@
 {
-"maj": 1796402852641,
+"maj": 1796406444450,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Protection de l'enfance: vers l'adoption définitive du projet de loi, après l'accord entre députés et sénateurs",
+"lien": "https://lcp.fr/actualites/protection-de-l-enfance-vers-l-adoption-definitive-du-projet-de-loi-apres-l-accord-entre",
+"date": 1796403600000,
+"source": "LCP"
+},
+{
 "titre": "Ingérences étrangères: à cinq mois de la présidentielle, la France a déjà détecté plus de 150 opérations de déstabilisation",
 "lien": "https://lcp.fr/actualites/ingerences-etrangeres-a-cinq-mois-de-la-presidentielle-la-france-a-deja-detecte-plus-de",
 "date": 1796398980000,
@@ -140,12 +146,6 @@
 "titre": "\"Le plus raté de la Ve République\": le jugement sévère d’Edouard Philippe sur le second quinquennat d’Emmanuel Macron",
 "lien": "https://lcp.fr/actualites/le-plus-rate-de-la-ve-republique-le-jugement-severe-d-edouard-philippe-sur-le-second",
 "date": 1796298300000,
-"source": "LCP"
-},
-{
-"titre": "Si elle est élue, Marine Le Pen promet de revenir sur la reconnaissance par la France d'un Etat de Palestine",
-"lien": "https://lcp.fr/actualites/si-elle-est-elue-marine-le-pen-promet-de-revenir-sur-la-reconnaissance-par-la-france-d",
-"date": 1796295780000,
 "source": "LCP"
 }
 ]
