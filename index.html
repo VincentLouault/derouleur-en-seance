@@ -1073,6 +1073,14 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   .v-cadran svg{width:84px;height:49px}
   .v-val{font-size:20px}
 }
+
+/* Petite annotation de remerciement à droite du compteur */
+.merci-seance{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;max-width:360px;font-size:13px;line-height:1.3;font-style:italic;color:var(--navy);background:#fff8ea;border:1.5px dashed #d8b676;border-radius:14px;padding:7px 14px;box-shadow:0 8px 20px -14px rgba(110,80,20,.7);transform:rotate(-1.2deg)}
+.merci-seance b{font-weight:700}
+.ms-coeur{font-style:normal;font-size:17px;color:#d0141e;animation:ms-bat 1.8s ease-in-out infinite;display:inline-block}
+@keyframes ms-bat{0%,100%{transform:scale(1)}12%{transform:scale(1.25)}24%{transform:scale(1)}36%{transform:scale(1.18)}48%{transform:scale(1)}}
+@media (max-width:720px){ .merci-seance{font-size:12px;max-width:none;transform:none;padding:6px 11px} }
+@media (prefers-reduced-motion:reduce){ .ms-coeur{animation:none} }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1193,7 +1201,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   <section id="s-amendements">
     <div class="amhead">
       <div>
-        <h2 class="titre-derouleur">Le Dérouleur</h2><div class="vitesse" id="vitesse" title="Vitesse d'examen des amendements sur les 30 dernières minutes"></div>
+        <h2 class="titre-derouleur">Le Dérouleur</h2><div class="vitesse" id="vitesse" title="Vitesse d'examen des amendements sur les 30 dernières minutes"></div><p class="merci-seance"><span class="ms-coeur" aria-hidden="true">♥</span><span>Cette application marche grâce aux <b>services de la séance du Sénat</b>, merci à eux&nbsp;!</span></p>
       </div>
     </div>
 
@@ -1465,7 +1473,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261204215648";</script>
+<script>window.DEROULEUR_BUILD = "20261204223608";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
