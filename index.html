@@ -1465,7 +1465,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261204214907";</script>
+<script>window.DEROULEUR_BUILD = "20261204215648";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2986,7 +2986,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     for (var g = 0; g <= 6; g++) { var a = -90 + g * 30; grads += '<line x1="' + pt(a, 33).split(" ")[0] + '" y1="' + pt(a, 33).split(" ")[1] + '" x2="' + pt(a, 39).split(" ")[0] + '" y2="' + pt(a, 39).split(" ")[1] + '" stroke="#fff" stroke-width="' + (g % 2 ? 1 : 1.8) + '" opacity=".85"/>'; }
     var lbl = [0, 20, 40, 60].map(function (n) { var a = -90 + n / VMAX * 180, p = pt(a, 25).split(" "); return '<text x="' + p[0] + '" y="' + (+p[1] + 3) + '" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" opacity=".8">' + n + "</text>"; }).join("");
     var svg = '<svg viewBox="0 0 100 58" width="104" height="60" aria-hidden="true">' +
-      '<defs><linearGradient id="vg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7fa3d6"/><stop offset=".5" stop-color="#d8b676"/><stop offset="1" stop-color="#d0141e"/></linearGradient></defs>' +
+      '<defs><linearGradient id="vg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d0141e"/><stop offset=".5" stop-color="#f0a81e"/><stop offset="1" stop-color="#2fa84f"/></linearGradient></defs>' +
       '<path d="M ' + pt(-90, r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + pt(90, r) + '" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9" stroke-linecap="round"/>' +
       '<path d="M ' + pt(-90, r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + pt(90, r) + '" fill="none" stroke="url(#vg)" stroke-width="7" stroke-linecap="round"/>' +
       grads + lbl +
