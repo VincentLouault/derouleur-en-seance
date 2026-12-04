@@ -1,5 +1,5 @@
 {
-"maj": 1796385951539,
+"maj": 1796390996058,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "\"Ce serait une catastrophe\": ce qui pourrait être bloqué jusqu’à l'automne 2027 en cas d'absence de budget",
+"lien": "https://lcp.fr/actualites/ce-serait-une-catastrophe-ce-qui-pourrait-etre-bloque-jusqu-a-l-automne-2027-en-cas-d",
+"date": 1796387400000,
+"source": "LCP"
+},
+{
 "titre": "Banquet à Vannes samedi: le Canon français au cœur d'une bataille politique",
 "lien": "https://lcp.fr/actualites/banquet-a-vannes-samedi-le-canon-francais-au-coeur-d-une-bataille-politique-446251",
 "date": 1796384700000,
@@ -140,12 +146,6 @@
 "titre": "Présidentielle 2027: Karim Bouamrane, le maire PS de Saint-Ouen, retire sa candidature et soutient Raphaël Glucksmann",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-karim-bouamrane-le-maire-ps-de-saint-ouen-retire-sa-candidature-et",
 "date": 1796286840000,
-"source": "LCP"
-},
-{
-"titre": "PMA: les députés votent en faveur des tests sur les embryons pour éviter les fausses couches",
-"lien": "https://lcp.fr/actualites/pma-les-deputes-votent-en-faveur-des-tests-sur-les-embryons-pour-eviter-les-fausses",
-"date": 1796284740000,
 "source": "LCP"
 }
 ]
