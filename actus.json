@@ -1,5 +1,5 @@
 {
-"maj": 1796453130989,
+"maj": 1796457825752,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "En meeting au Havre, Jean-Luc Mélenchon défie Édouard Philippe mais LFI a déjà un autre adversaire en ligne de mire",
+"lien": "https://lcp.fr/actualites/en-meeting-au-havre-jean-luc-melenchon-defie-edouard-philippe-mais-lfi-a-deja-un-autre",
+"date": 1796455200000,
+"source": "LCP"
+},
+{
 "titre": "Intelligence artificielle: fonction publique, modèle social, Europe... Ce qu'il faut retenir du débat présidentiel sur l'IA",
 "lien": "https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir",
 "date": 1796415060000,
@@ -140,12 +146,6 @@
 "titre": "Esclavage: l'Assemblée nationale vote à l'unanimité un texte visant à \"examiner les conditions\" d'une \"réparation\"",
 "lien": "https://lcp.fr/actualites/esclavage-l-assemblee-nationale-vote-a-l-unanimite-un-texte-visant-a-examiner-les",
 "date": 1796313180000,
-"source": "LCP"
-},
-{
-"titre": "Malgré la polémique, Mathilde Panot \"appelle vraiment les enfants à convaincre leurs parents et leurs grands-parents\" de voter Mélenchon",
-"lien": "https://lcp.fr/actualites/malgre-la-polemique-mathilde-panot-appelle-vraiment-les-enfants-a-convaincre-leurs",
-"date": 1796299620000,
 "source": "LCP"
 }
 ]
