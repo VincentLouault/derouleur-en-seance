@@ -1,7 +1,13 @@
 {
-"maj": 1796431728439,
+"maj": 1796437393036,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Agriculture : le Sénat rétablit à l’unanimité une subvention de 100 millions aux régions supprimée par le gouvernement",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/agriculture-le-senat-retablit-a-lunanimite-une-subvention-de-100-millions-aux-regions-supprimee-par-le-gouvernement",
+"date": 1796429950000,
+"source": "Public Sénat"
+},
 {
 "titre": "Agriculture : le Sénat adopte le plan de relance de 340 millions d’euros du gouvernement",
 "lien": "https://www.publicsenat.fr/actualites/parlementaire/agriculture-le-senat-adopte-le-plan-de-relance-de-340-millions-deuros-du-gouvernementbrouillon-auto",
@@ -66,12 +72,6 @@
 "titre": "Sens Public — SENS PUBLIC 26/12/07 Lu P1",
 "lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-07-lu-p1-e0",
 "date": 1796383438000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sondage : 87 % des Français pensent que la Présidence de la République exerce des pressions sur les journalistes",
-"lien": "https://www.publicsenat.fr/actualites/politique/sondage-87-des-francais-pensent-que-la-presidence-de-la-republique-exerce-des-pressions-sur-les-journalistes",
-"date": 1796382923000,
 "source": "Public Sénat"
 }
 ],
