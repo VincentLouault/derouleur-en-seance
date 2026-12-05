@@ -1,7 +1,31 @@
 {
-"maj": 1796494825993,
+"maj": 1796498987784,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Le Sénat réduit le budget du RSA de 220 millions pour s’adapter à une réforme… finalement rejetée",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/le-senat-reduit-le-budget-du-rsa-de-220-millions-pour-sadapter-a-une-reforme-finalement-rejetee",
+"date": 1796494928000,
+"source": "Public Sénat"
+},
+{
+"titre": "Immigration : le Sénat alourdit les coupes dans le budget de l’OFPRA, chargé d’examiner les demandes d’asile",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/immigration-le-senat-alourdit-les-coupes-dans-le-budget-de-lofpra-charge-dexaminer-les-demandes-dasile",
+"date": 1796471200000,
+"source": "Public Sénat"
+},
+{
+"titre": "« Contre-productive et suicidaire pour Vatry » : la taxe sur les petits colis précipite le déclin de l’aéroport jusqu’à sa fermeture",
+"lien": "https://www.publicsenat.fr/actualites/politique/contre-productive-et-suicidaire-pour-vatry-la-taxe-sur-les-petits-colis-precipite-le-declin-de-laeroport-jusqua-sa-fermeture",
+"date": 1796468347000,
+"source": "Public Sénat"
+},
+{
+"titre": "« À qui profite la colère ? » : le deuxième épisode de « Cap sur l’Élysée » à voir en avant-première",
+"lien": "https://www.publicsenat.fr/actualites/politique/a-qui-profite-la-colere-le-deuxieme-episode-de-cap-sur-lelysee-a-voir-en-avant-premiere",
+"date": 1796454000000,
+"source": "Public Sénat"
+},
 {
 "titre": "Data centers : « L’Europe est devenue une colonie numérique des Etats-Unis », déplore le général Christophe Gomart, eurodéputé LR",
 "lien": "https://www.publicsenat.fr/actualites/international/data-centers-leurope-est-devenue-une-colonie-numerique-des-etats-unis-deplore-le-general-christophe-gomart-eurodepute-lr",
@@ -48,30 +72,6 @@
 "titre": "Documentaire — Élégie pour Les Lilas",
 "lien": "https://www.publicsenat.fr/emission/documentaire/elegie-pour-les-lilas-e0",
 "date": 1796403659000,
-"source": "Public Sénat"
-},
-{
-"titre": "Documentaire — Abysses, le nouveau front diplomatique",
-"lien": "https://www.publicsenat.fr/emission/documentaire/abysses-le-nouveau-front-diplomatique-e0",
-"date": 1796402454000,
-"source": "Public Sénat"
-},
-{
-"titre": "Handicap : pourquoi le rejet de la prolongation du cumul entre ASS et AAH, voté au Sénat, inquiète les personnes concernées",
-"lien": "https://www.publicsenat.fr/actualites/politique/handicap-pourquoi-le-rejet-de-la-prolongation-du-cumul-entre-ass-et-aah-vote-au-senat-inquiete-les-personnes-concernees",
-"date": 1796402150000,
-"source": "Public Sénat"
-},
-{
-"titre": "Documentaire — La haine en stage",
-"lien": "https://www.publicsenat.fr/emission/documentaire/la-haine-en-stage-e0",
-"date": 1796401868000,
-"source": "Public Sénat"
-},
-{
-"titre": "« Les enseignants français sont devenus les smicards de l’école européenne ! » : les sénateurs votent une revalorisation des enseignants dans le budget 2027",
-"lien": "https://www.publicsenat.fr/actualites/education/les-enseignants-francais-sont-devenus-les-smicards-de-lecole-europeenne-les-senateurs-votent-une-revalorisation-des-enseignants-dans-le-budget-2027",
-"date": 1796398977000,
 "source": "Public Sénat"
 }
 ],
