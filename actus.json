@@ -1,5 +1,5 @@
 {
-"maj": 1796491727325,
+"maj": 1796494825993,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "\"On a perdu le contrôle\": pourquoi la multiplication des datacenters provoque la colère en Europe",
+"lien": "https://lcp.fr/actualites/on-a-perdu-le-controle-pourquoi-la-multiplication-des-datacenters-provoque-la-colere-en",
+"date": 1796493780000,
+"source": "LCP"
+},
+{
 "titre": "En meeting au Havre, Jean-Luc Mélenchon défie Édouard Philippe mais LFI a déjà un autre adversaire en ligne de mire",
 "lien": "https://lcp.fr/actualites/en-meeting-au-havre-jean-luc-melenchon-defie-edouard-philippe-mais-lfi-a-deja-un-autre",
 "date": 1796455200000,
@@ -140,12 +146,6 @@
 "titre": "Depuis l’élection d’Emmanuel Macron, deux Français sur trois estiment que la liberté des médias s’est dégradée",
 "lien": "https://lcp.fr/actualites/depuis-l-election-d-emmanuel-macron-deux-francais-sur-trois-estiment-que-la-liberte-des",
 "date": 1796321100000,
-"source": "LCP"
-},
-{
-"titre": "Esclavage: l'Assemblée nationale vote à l'unanimité un texte visant à \"examiner les conditions\" d'une \"réparation\"",
-"lien": "https://lcp.fr/actualites/esclavage-l-assemblee-nationale-vote-a-l-unanimite-un-texte-visant-a-examiner-les",
-"date": 1796313180000,
 "source": "LCP"
 }
 ]
