@@ -1,7 +1,19 @@
 {
-"maj": 1796588503578,
+"maj": 1796592177205,
 "sources": {
 "Public Sénat": [
+{
+"titre": "« Jupiter c’est fini, place au collectif ! » : très offensif, Raphaël Glucksmann réussit son premier grand meeting de campagne",
+"lien": "https://www.publicsenat.fr/actualites/politique/jupiter-cest-fini-place-au-collectif-tres-offensif-raphael-glucksmann-reussit-son-premier-grand-meeting-de-campagne",
+"date": 1796583647000,
+"source": "Public Sénat"
+},
+{
+"titre": "Arié Elmaleh, jouer collectif",
+"lien": "https://www.publicsenat.fr/actualites/politique/arie-elmaleh-jouer-collectif",
+"date": 1796563800000,
+"source": "Public Sénat"
+},
 {
 "titre": "Le Sénat réduit le budget du RSA de 220 millions pour s’adapter à une réforme… finalement rejetée",
 "lien": "https://www.publicsenat.fr/actualites/parlementaire/le-senat-reduit-le-budget-du-rsa-de-220-millions-pour-sadapter-a-une-reforme-finalement-rejetee",
@@ -60,18 +72,6 @@
 "titre": "Documentaire — DOCUMENTAIRE : Iran, plaidoyer pour la justice",
 "lien": "https://www.publicsenat.fr/emission/documentaire/documentaire-iran-plaidoyer-pour-la-justice-e0",
 "date": 1796404948000,
-"source": "Public Sénat"
-},
-{
-"titre": "Documentaire — Amours virtuelles",
-"lien": "https://www.publicsenat.fr/emission/documentaire/amours-virtuelles-e0",
-"date": 1796404938000,
-"source": "Public Sénat"
-},
-{
-"titre": "Documentaire — Élégie pour Les Lilas",
-"lien": "https://www.publicsenat.fr/emission/documentaire/elegie-pour-les-lilas-e0",
-"date": 1796403659000,
 "source": "Public Sénat"
 }
 ],
