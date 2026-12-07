@@ -1,5 +1,5 @@
 {
-"maj": 1796658506839,
+"maj": 1796662209532,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: le premier 49.3 d'une longue série déclenché ce mardi?",
+"lien": "https://lcp.fr/actualites/budget-2027-le-premier-493-d-une-longue-serie-declenche-ce-mardi-446472",
+"date": 1796660460000,
+"source": "LCP"
+},
+{
+"titre": "100.000 boursiers de plus, 60.000 places supplémentaires dans le supérieur: le plan de Sébastien Lecornu pour répondre à la colère des jeunes",
+"lien": "https://lcp.fr/actualites/100000-boursiers-de-plus-60000-places-supplementaires-dans-le-superieur-le-plan-de",
+"date": 1796660160000,
+"source": "LCP"
+},
+{
 "titre": "Presse présidentielle: ce qu'il faut retenir du grand oral des candidats à l'Elysée",
 "lien": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee",
 "date": 1796648520000,
@@ -134,18 +146,6 @@
 "titre": "Protection de l'enfance: vers l'adoption définitive du projet de loi, après l'accord entre députés et sénateurs",
 "lien": "https://lcp.fr/actualites/protection-de-l-enfance-vers-l-adoption-definitive-du-projet-de-loi-apres-l-accord-entre",
 "date": 1796403600000,
-"source": "LCP"
-},
-{
-"titre": "Ingérences étrangères: à cinq mois de la présidentielle, la France a déjà détecté plus de 150 opérations de déstabilisation",
-"lien": "https://lcp.fr/actualites/ingerences-etrangeres-a-cinq-mois-de-la-presidentielle-la-france-a-deja-detecte-plus-de",
-"date": 1796398980000,
-"source": "LCP"
-},
-{
-"titre": "Des faux Corot aux arnaques à l’IA, l’Assemblée nationale s'attaque à une loi vieille de 131 ans",
-"lien": "https://lcp.fr/actualites/des-faux-corot-aux-arnaques-a-l-ia-l-assemblee-nationale-s-attaque-a-une-loi-vieille-de",
-"date": 1796397180000,
 "source": "LCP"
 }
 ]
