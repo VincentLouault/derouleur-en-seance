@@ -1,9 +1,63 @@
 {
-"maj": 1796662209532,
+"maj": 1796666115645,
 "sources": {
 "Public Sénat": [
 {
-"titre": "EN DIRECT : suivez le grand oral des candidats à la présidentielle sur la liberté d’informer",
+"titre": "Débat entre les candidats de la droite et du centre : vers un ticket Lisnard/ Retailleau ?",
+"lien": "https://www.publicsenat.fr/actualites/politique/debat-entre-les-candidats-de-la-droite-et-du-centre-vers-un-ticket-lisnard-retailleau",
+"date": 1796664570000,
+"source": "Public Sénat"
+},
+{
+"titre": "Affaires africaines : Tout savoir sur l’ouverture du procès de Vincent Bolloré",
+"lien": "https://www.publicsenat.fr/actualites/societe/affaires-africaines-tout-savoir-sur-louverture-du-proces-de-vincent-bollore",
+"date": 1796662736000,
+"source": "Public Sénat"
+},
+{
+"titre": "DGSE renforcée, munitions, A400M, IA, première unité robotique : le Sénat adopte un budget de la défense en hausse de 6,4 milliards d’euros",
+"lien": "https://www.publicsenat.fr/actualites/international/dgse-renforcee-munitions-a400m-ia-premiere-unite-robotique-le-senat-adopte-un-budget-de-la-defense-en-hausse-de-64-milliards-deuros",
+"date": 1796661248000,
+"source": "Public Sénat"
+},
+{
+"titre": "Refonte de Parcoursup, 60 000 places supplémentaires dans le supérieur, 100 000 nouveaux boursiers… Les réponses de Sébastien Lecornu au mouvement lycéen",
+"lien": "https://www.publicsenat.fr/actualites/education/refonte-de-parcoursup-60-000-places-supplementaires-dans-le-superieur-100-000-nouveaux-boursiers-les-reponses-de-sebastien-lecornu-au-mouvement-lyceen",
+"date": 1796660288000,
+"source": "Public Sénat"
+},
+{
+"titre": "Censure du RN sur le budget ? « On se dit qu’il vaut mieux un mauvais budget qu’on peut changer à notre arrivée au pouvoir, plutôt qu’une loi spéciale », affirme Marine le Pen",
+"lien": "https://www.publicsenat.fr/actualites/politique/censure-du-rn-sur-le-budget-on-se-dit-quil-vaut-mieux-un-mauvais-budget-quon-peut-changer-a-notre-arrivee-au-pouvoir-plutot-quune-loi-speciale-affirme",
+"date": 1796651687000,
+"source": "Public Sénat"
+},
+{
+"titre": "Photovoltaïques : le Sénat supprime la possibilité pour l’État de résilier avant leur terme d’anciens contrats d’achat d’électricité solaire",
+"lien": "https://www.publicsenat.fr/actualites/politique/photovoltaiques-le-senat-supprime-la-possibilite-pour-letat-de-resilier-avant-leur-terme-danciens-contrats-dachat-delectricite-solaire",
+"date": 1796641428000,
+"source": "Public Sénat"
+},
+{
+"titre": "Primaire de la droite et du centre : Gabriel Attal dénonce une « situation bloquée »",
+"lien": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-et-du-centre-gabriel-attal-denonce-une-situation-bloquee",
+"date": 1796636765000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget : le RN pourrait ne pas censurer le gouvernement en cas de « budget réversible »",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-le-rn-pourrait-ne-pas-censurer-le-gouvernement-en-cas-de-budget-reversible",
+"date": 1796634239000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget 2027 : le Sénat supprime les avantages des anciens Premiers ministres",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-supprime-les-avantages-des-anciens-premiers-ministres",
+"date": 1796634028000,
+"source": "Public Sénat"
+},
+{
+"titre": "Présidentielle 2027 : ce qu’il faut retenir du grand oral des candidats sur la liberté d’informer",
 "lien": "https://www.publicsenat.fr/actualites/politique/en-direct-suivez-le-grand-oral-des-candidats-a-la-presidentielle-sur-la-liberte-dinformer",
 "date": 1796630778000,
 "source": "Public Sénat"
@@ -19,63 +73,15 @@
 "lien": "https://www.publicsenat.fr/emission/c-pas-si-loin/c-pas-si-loin-e16",
 "date": 1796629593000,
 "source": "Public Sénat"
-},
-{
-"titre": "Masterclass — Masterclass",
-"lien": "https://www.publicsenat.fr/emission/masterclass/masterclass-e7",
-"date": 1796629556000,
-"source": "Public Sénat"
-},
-{
-"titre": "Le Grand Jury — Le grand jury RTL – Public Sénat",
-"lien": "https://www.publicsenat.fr/emission/le-grand-jury-rtl-public-senat-ouest-france-m6/le-grand-jury-rtl-public-senat-e17",
-"date": 1796629538000,
-"source": "Public Sénat"
-},
-{
-"titre": "Un monde en doc — Un monde en doc",
-"lien": "https://www.publicsenat.fr/emission/un-monde-en-doc/un-monde-en-doc-e15",
-"date": 1796629529000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — SENS PUBLIC 26/12/10 Je P2",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-10-je-p2-e0",
-"date": 1796629511000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — SENS PUBLIC 26/12/09 Me P2",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-09-me-p2-e0",
-"date": 1796629510000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — SENS PUBLIC 26/12/08 Ma P2",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-08-ma-p2-e0",
-"date": 1796629509000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — SENS PUBLIC 26/12/07 Lu P2",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-26-12-07-lu-p2-e0",
-"date": 1796629507000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — Sens Public",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-e82",
-"date": 1796629487000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — Sens Public",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-e81",
-"date": 1796629485000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "TikTok devance largement la télévision pour s’informer sur la politique chez les jeunes",
+"lien": "https://lcp.fr/actualites/tiktok-devance-largement-la-television-pour-s-informer-sur-la-politique-chez-les-jeunes",
+"date": 1796663100000,
+"source": "LCP"
+},
 {
 "titre": "Budget 2027: le premier 49.3 d'une longue série déclenché ce mardi?",
 "lien": "https://lcp.fr/actualites/budget-2027-le-premier-493-d-une-longue-serie-declenche-ce-mardi-446472",
@@ -140,12 +146,6 @@
 "titre": "Intelligence artificielle: fonction publique, modèle social, Europe... Ce qu'il faut retenir du débat présidentiel sur l'IA",
 "lien": "https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir",
 "date": 1796415060000,
-"source": "LCP"
-},
-{
-"titre": "Protection de l'enfance: vers l'adoption définitive du projet de loi, après l'accord entre députés et sénateurs",
-"lien": "https://lcp.fr/actualites/protection-de-l-enfance-vers-l-adoption-definitive-du-projet-de-loi-apres-l-accord-entre",
-"date": 1796403600000,
 "source": "LCP"
 }
 ]
