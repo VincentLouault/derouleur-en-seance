@@ -1,5 +1,5 @@
 {
-"maj": 1796670312244,
+"maj": 1796675814857,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Logements sociaux: le gouvernement veut \"sacrifier\" le droit de veto des maires pour faire adopter la loi logement",
+"lien": "https://lcp.fr/actualites/logements-sociaux-le-gouvernement-veut-sacrifier-le-droit-de-veto-des-maires-pour-faire",
+"date": 1796672280000,
+"source": "LCP"
+},
+{
 "titre": "TikTok devance largement la télévision pour s’informer sur la politique chez les jeunes",
 "lien": "https://lcp.fr/actualites/tiktok-devance-largement-la-television-pour-s-informer-sur-la-politique-chez-les-jeunes",
 "date": 1796663100000,
@@ -140,12 +146,6 @@
 "titre": "En meeting au Havre, Jean-Luc Mélenchon défie Édouard Philippe mais LFI a déjà un autre adversaire en ligne de mire",
 "lien": "https://lcp.fr/actualites/en-meeting-au-havre-jean-luc-melenchon-defie-edouard-philippe-mais-lfi-a-deja-un-autre",
 "date": 1796455200000,
-"source": "LCP"
-},
-{
-"titre": "Intelligence artificielle: fonction publique, modèle social, Europe... Ce qu'il faut retenir du débat présidentiel sur l'IA",
-"lien": "https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir",
-"date": 1796415060000,
 "source": "LCP"
 }
 ]
