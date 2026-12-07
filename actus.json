@@ -1,7 +1,13 @@
 {
-"maj": 1796666115645,
+"maj": 1796670312244,
 "sources": {
 "Public Sénat": [
+{
+"titre": "« Avoir des parlementaires, ça crédibilise aussi un candidat à la présidentielle » : David Lisnard réunit discrètement ses soutiens ce mardi",
+"lien": "https://www.publicsenat.fr/actualites/politique/avoir-des-parlementaires-ca-credibilise-aussi-un-candidat-a-la-presidentielle-david-lisnard-reunit-discretement-ses-soutiens-ce-mardi",
+"date": 1796667075000,
+"source": "Public Sénat"
+},
 {
 "titre": "Débat entre les candidats de la droite et du centre : vers un ticket Lisnard/ Retailleau ?",
 "lien": "https://www.publicsenat.fr/actualites/politique/debat-entre-les-candidats-de-la-droite-et-du-centre-vers-un-ticket-lisnard-retailleau",
@@ -66,12 +72,6 @@
 "titre": "Adieu camarade — Effondrement 1990-1991 (6/6)",
 "lien": "https://www.publicsenat.fr/emission/adieu-camarade/effondrement-1990-1991-6-6-e6",
 "date": 1796629605000,
-"source": "Public Sénat"
-},
-{
-"titre": "C pas si loin — C pas si loin",
-"lien": "https://www.publicsenat.fr/emission/c-pas-si-loin/c-pas-si-loin-e16",
-"date": 1796629593000,
 "source": "Public Sénat"
 }
 ],
