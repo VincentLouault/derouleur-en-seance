@@ -1,5 +1,5 @@
 {
-"maj": 1796636280232,
+"maj": 1796640886083,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "\"Il ne faut pas que Jean-Luc Mélenchon dirige la France\": Raphaël Glucksmann met en cause ses positions sur l’Ukraine",
+"lien": "https://lcp.fr/actualites/il-ne-faut-pas-que-jean-luc-melenchon-dirige-la-france-raphael-glucksmann-met-en-cause",
+"date": 1796639700000,
+"source": "LCP"
+},
+{
+"titre": "Présidentielle 2027: Raphaël Glucksmann promet la proportionnelle avant de dissoudre l’Assemblée",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l",
+"date": 1796639160000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle: le député et ancien ministre macroniste Guillaume Kasbarian rejoint les rangs de David Lisnard",
 "lien": "https://lcp.fr/actualites/presidentielle-le-depute-et-ancien-ministre-macroniste-guillaume-kasbarian-rejoint-les",
 "date": 1796631360000,
@@ -134,18 +146,6 @@
 "titre": "Banquet à Vannes samedi: le Canon français au cœur d'une bataille politique",
 "lien": "https://lcp.fr/actualites/banquet-a-vannes-samedi-le-canon-francais-au-coeur-d-une-bataille-politique-446251",
 "date": 1796384700000,
-"source": "LCP"
-},
-{
-"titre": "Panier alimentaire à prix coûtant, cancer du sein, esclavage… Les quatre victoires des écologistes à l’Assemblée nationale",
-"lien": "https://lcp.fr/actualites/panier-alimentaire-a-prix-coutant-cancer-du-sein-esclavage-les-quatre-victoires-des",
-"date": 1796370120000,
-"source": "LCP"
-},
-{
-"titre": "Attentat raciste de Trappes: pourquoi l’hommage national aux victimes crispe",
-"lien": "https://lcp.fr/actualites/attentat-raciste-de-trappes-pourquoi-l-hommage-national-aux-victimes-crispe-446291",
-"date": 1796369280000,
 "source": "LCP"
 }
 ]
