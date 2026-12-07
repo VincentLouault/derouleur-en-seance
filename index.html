@@ -1091,6 +1091,22 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   .vitesse-mini .v-unit{font-size:8px;letter-spacing:.03em}
   .vitesse-mini .v-sous{font-size:8.5px;margin-top:0}
 }
+
+/* Lien vers le texte de l'article (colonne Article du dérouleur) et fenêtre « article » */
+.art-lien{all:unset;cursor:pointer;color:inherit;text-decoration:underline;text-decoration-color:rgba(20,33,61,.35);text-underline-offset:3px}
+.art-lien:hover{text-decoration-color:var(--red-btn);color:var(--navy)}
+.art-carte{width:min(820px,100%);border-top-color:#d8b676}
+.art-badge{background:#d8b676;color:#2b1d05}
+.art-sort{font-size:13px;margin:0 0 8px}
+.art-texte{max-height:46vh;overflow:auto;background:#fbfaf6;border:1px solid #ece4cf;border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.5;color:var(--ink)}
+.art-texte p{margin:0 0 8px}
+.art-texte p.art-st{font-weight:700;text-align:center}
+.art-adoptes h4{margin:14px 0 6px;font-size:14px;color:var(--navy)}
+.art-adoptes ul{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.art-adoptes a{font-weight:700;color:var(--navy)}
+.art-objet{color:var(--muted)}
+.art-attente{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.art-note{font-size:12px;color:var(--muted);margin:12px 0 0}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1483,7 +1499,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261207111032";</script>
+<script>window.DEROULEUR_BUILD = "20261207111426";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -1712,7 +1728,10 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
         if (cur >= 0 && cont && res.divisions[cur]._cont === cont && !e.closest(".post-article")) return;
         if (cur >= 0 && cont && cont.getAttribute("data-groupe") === "EV" && /explications? de vote|scrutin public solennel/i.test(res.divisions[cur].libelle)) return;
         if (cur >= 0 && res.divisions[cur].libelle === lib && res.divisions[cur].n === 0) return;
-        res.divisions.push({ libelle: lib, type: typeDivision(lib), sort: null, n: 0, _cont: cont }); cur = res.divisions.length - 1;
+        // lien « Consulter le texte de l'article » (texte de séance, ancre de l'article)
+        var ban = e.closest(".banner-yellow"), al = ban && ban.querySelector("a[href*='textes/']"), lienArt = null;
+        if (al) { try { lienArt = new URL(al.getAttribute("href"), SENAT + "/enseance/x/y/").href; } catch (er) {} }
+        res.divisions.push({ libelle: lib, type: typeDivision(lib), sort: null, n: 0, _cont: cont, lien: lienArt }); cur = res.divisions.length - 1;
       } else if (e.tagName === "LI") {
         var lien = e.querySelector("a");
         // Motion (question préalable, exception d'irrecevabilité…) : son sort règle la division « Motions ».
@@ -2408,7 +2427,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
       dernier = {
         config: config, releve: new Date().toISOString(), source: "lecture directe de senat.fr",
         donnees: { schema: 1, titre: res.titre || actif.titre, lecture: res.lecture || actif.lecture, deposes: res.deposes, a_examiner_senat: res.a_examiner_senat, courant: courantPub,
-          divisions: res.divisions.map(function (d) { return { libelle: d.libelle, type: d.type, sort: d.sort }; }), amendements: res.amendements, stats_groupes: { fiche: 1 }, orateurs: res.orateurs,
+          divisions: res.divisions.map(function (d) { return { libelle: d.libelle, type: d.type, sort: d.sort, lien: d.lien || null }; }), amendements: res.amendements, stats_groupes: { fiche: 1 }, orateurs: res.orateurs,
           etape: et.idx >= 0 ? { idx: et.idx, libelle: et.libelle, type: et.type, odj: !!et.odj } : null, divs_a_venir: et.aVenir, statut_texte: et.statut,
           priorites: (function () { try { return prioritesOdj(ODJ.page, actif.numero, actif.session, res.divisions); } catch (e) { return []; } })() }
       };
@@ -2539,7 +2558,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
   function modele() {
     var cur = courant(); if (!cur) return null;
     var cfg = config(), D = cur.donnees;
-    var divs = D.divisions.map(function (d, i) { return { i: i, libelle: d.libelle, type: d.type, sort: d.sort, total: 0, restants: 0, examines: 0, cpt: {} }; });
+    var divs = D.divisions.map(function (d, i) { return { i: i, libelle: d.libelle, type: d.type, sort: d.sort, lien: d.lien || null, total: 0, restants: 0, examines: 0, cpt: {} }; });
     var am = D.amendements.map(function (a, k) {
       var x = { k: k, n: a.n, base: cleAmdt(a.n), d: a.d, al: a.al || "", a: a.a, g: a.g || null, gs: a.gs || null, s: a.s || null, sa: !!a.sa, ag: !!a.ag, sInfo: a.sInfo || null, c: a.c || null, v: a.v || null, o: a.o || null, cs: a.cs || null, dc: a.dc || null, id: a.id || null, uid: a.uid || null, per: a.per || null };
       var dv = divs[a.d];
@@ -3089,6 +3108,45 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     document.body.appendChild(h("div", { class: "modale-scrutin", id: "modale-scrutin", onclick: fermerScrutin }, carte));
     document.documentElement.classList.add("porte-ouverte"); document.addEventListener("keydown", echapScrutin);
   }
+  // Fenêtre « article » : texte de l'article (texte de séance publié par le Sénat) + amendements adoptés en séance dessus.
+  var TEXTES_ART = {};
+  function ouvrirArticle(dv) {
+    fermerScrutin();
+    var M = S.M, cfg = M && M.cfg, url = dv.lien, base = url.split("#")[0], ancre = decodeURIComponent(url.split("#")[1] || "");
+    var corps = h("div", { class: "art-texte" }, h("p", { class: "vide" }, "Chargement du texte de l'article…"));
+    var adoptes = M ? M.am.filter(function (a) { return a.d === dv.i && /^adopt/i.test(a.s || ""); }) : [];
+    var enAttente = M ? M.am.filter(function (a) { return a.d === dv.i && !a.s; }).length : 0;
+    var listeAd = h("div", { class: "art-adoptes" },
+      h("h4", null, adoptes.length ? "Amendement" + (adoptes.length > 1 ? "s" : "") + " adopté" + (adoptes.length > 1 ? "s" : "") + " en séance sur cet article (" + adoptes.length + ")" : "Aucun amendement adopté en séance sur cet article" + (enAttente ? " pour l'instant" : "")),
+      adoptes.length ? h("ul", null, adoptes.map(function (a) {
+        var u = urlAmdt(a, cfg);
+        return h("li", null, u ? h("a", { href: u, target: "_blank", rel: "noopener" }, "n° " + a.n) : "n° " + a.n, " — ", a.a || "", a.g ? " (" + a.g + ")" : "", a.o ? h("span", { class: "art-objet" }, " · " + a.o) : null);
+      })) : null,
+      enAttente ? h("p", { class: "art-attente" }, enAttente + " amendement" + (enAttente > 1 ? "s" : "") + " encore à examiner sur cet article.") : null);
+    var carte = h("div", { class: "scr-carte art-carte", role: "dialog", "aria-modal": "true", "aria-label": dv.libelle, onclick: function (e) { e.stopPropagation(); } },
+      h("button", { type: "button", class: "scr-fermer", "aria-label": "Fermer", onclick: fermerScrutin }, "×"),
+      h("div", { class: "scr-tete" }, h("span", { class: "scr-badge art-badge" }, "Texte de l'article"), h("span", { class: "scr-jour" }, dv.libelle)),
+      dv.sort ? h("p", { class: "art-sort" }, "Sort de l'article : ", h("b", null, dv.sort)) : null,
+      corps, listeAd,
+      h("p", { class: "art-note" }, "Texte de l'article tel que soumis à la séance (texte de la commission). Les amendements adoptés en séance ci-dessus le modifient : le Sénat publie le texte consolidé après l'adoption du texte. ",
+        h("a", { href: url, target: "_blank", rel: "noopener" }, "Voir sur senat.fr ↗")));
+    document.body.appendChild(h("div", { class: "modale-scrutin", id: "modale-scrutin", onclick: fermerScrutin }, carte));
+    document.documentElement.classList.add("porte-ouverte"); document.addEventListener("keydown", echapScrutin);
+    var pr = TEXTES_ART[base] = TEXTES_ART[base] || fetch(base, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
+    pr.catch(function () { delete TEXTES_ART[base]; });
+    pr.then(function (doc) {
+      var an = ancre && doc.getElementById(ancre), art = null, n = an;
+      while (n && n !== doc.body && !art) { var sib = n; while (sib && !art) { sib = sib.nextElementSibling; if (sib && sib.matches && sib.matches("article")) art = sib; else if (sib && sib.querySelector && sib.querySelector(".article_anchor")) sib = null; } n = n.parentElement; }
+      vide(corps);
+      if (!art) { corps.appendChild(h("p", { class: "vide" }, "Texte de l'article introuvable ; il reste consultable sur senat.fr.")); return; }
+      var paras = art.querySelectorAll("p, li");
+      Array.prototype.forEach.call(paras, function (p) {
+        var t = (p.textContent || "").replace(/\s+/g, " ").trim(); if (!t) return;
+        corps.appendChild(h("p", { class: /TCNumArticle|Titre|TCSousTitre/.test(p.className) ? "art-st" : null }, t));
+      });
+      if (!corps.childNodes.length) corps.appendChild(h("p", { class: "vide" }, "Texte de l'article vide (voir sur senat.fr)."));
+    }, function () { vide(corps).appendChild(h("p", { class: "vide" }, "Texte indisponible pour le moment ; il reste consultable sur senat.fr.")); });
+  }
   function fermerScrutin() { var m = $("modale-scrutin"); if (m) m.remove(); document.documentElement.classList.remove("porte-ouverte"); document.removeEventListener("keydown", echapScrutin); }
   function echapScrutin(e) { if (e.key === "Escape") fermerScrutin(); }
   function ouvrirScrutin(sc, a) {
@@ -3176,7 +3234,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     var ligneObjet = a.o ? h("tr", { class: "objet-row" + (S.objets && S.objets[a.n] ? "" : " hidden") }, h("td", { colspan: 7 }, h("span", { class: "objet-box" }, h("span", { class: "objet-lab" }, "Objet du n° " + a.n + " : "), a.o))) : null;
     var bObj = objet(a, ligneObjet); if (bObj) numCell.appendChild(h("span", { class: "obj-sous" }, bObj));
     var tr = h("tr", { class: cls || null, "data-ancre": mode + ":" + a.n },
-      h("td", null, estProchain && mode === "cours" ? h("span", { class: "fleche", "aria-label": "Amendement en discussion" }, "➤") : null, dv ? libArticle(dv.libelle) : "", alinea(a.al) ? h("span", { class: "sub2" }, alinea(a.al)) : null),
+      h("td", null, estProchain && mode === "cours" ? h("span", { class: "fleche", "aria-label": "Amendement en discussion" }, "➤") : null, dv ? (dv.lien ? h("button", { type: "button", class: "art-lien", title: "Lire le texte de l'article et les amendements adoptés", onclick: function () { ouvrirArticle(dv); } }, libArticle(dv.libelle)) : libArticle(dv.libelle)) : "", alinea(a.al) ? h("span", { class: "sub2" }, alinea(a.al)) : null),
       numCell,
       h("td", null, estSuivi(a) ? h("span", { class: "etoile", title: "Sénateur ou groupe suivi" }, "★ ") : null, a.a, cosig(a)),
       h("td", null, celluleGroupe(a), a.ag ? h("span", { class: "amdt-groupe", title: "Amendement déposé au nom du groupe (indication du dérouleur « En séance »)" }, "Amdt groupe") : null),
