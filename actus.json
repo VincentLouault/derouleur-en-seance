@@ -1,5 +1,5 @@
 {
-"maj": 1796644560931,
+"maj": 1796649266818,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Presse présidentielle: ce qu'il faut retenir du grand oral des candidats à l'Elysée",
+"lien": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee",
+"date": 1796648520000,
+"source": "LCP"
+},
+{
+"titre": "Mort de Quentin Deranque: pour Yaël Braun-Pivet, le député Raphaël Arnault (LFI) \"devrait lui-même démissionner de son mandat\"",
+"lien": "https://lcp.fr/actualites/mort-de-quentin-deranque-pour-yael-braun-pivet-le-depute-raphael-arnault-lfi-devrait-lui",
+"date": 1796646420000,
+"source": "LCP"
+},
+{
 "titre": "\"Il ne faut pas que Jean-Luc Mélenchon dirige la France\": Raphaël Glucksmann met en cause ses positions sur l’Ukraine",
 "lien": "https://lcp.fr/actualites/il-ne-faut-pas-que-jean-luc-melenchon-dirige-la-france-raphael-glucksmann-met-en-cause",
 "date": 1796639700000,
@@ -134,18 +146,6 @@
 "titre": "Des faux Corot aux arnaques à l’IA, l’Assemblée nationale s'attaque à une loi vieille de 131 ans",
 "lien": "https://lcp.fr/actualites/des-faux-corot-aux-arnaques-a-l-ia-l-assemblee-nationale-s-attaque-a-une-loi-vieille-de",
 "date": 1796397180000,
-"source": "LCP"
-},
-{
-"titre": "\"Ce serait une catastrophe\": ce qui pourrait être bloqué jusqu’à l'automne 2027 en cas d'absence de budget",
-"lien": "https://lcp.fr/actualites/ce-serait-une-catastrophe-ce-qui-pourrait-etre-bloque-jusqu-a-l-automne-2027-en-cas-d",
-"date": 1796387400000,
-"source": "LCP"
-},
-{
-"titre": "Banquet à Vannes samedi: le Canon français au cœur d'une bataille politique",
-"lien": "https://lcp.fr/actualites/banquet-a-vannes-samedi-le-canon-francais-au-coeur-d-une-bataille-politique-446251",
-"date": 1796384700000,
 "source": "LCP"
 }
 ]
