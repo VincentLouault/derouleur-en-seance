@@ -1107,6 +1107,35 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 .art-objet{color:var(--muted)}
 .art-attente{font-size:12.5px;color:var(--muted);margin:6px 0 0}
 .art-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+
+/* Bouton et fenêtre « Article consolidé » */
+.btn-conso{all:unset;cursor:pointer;display:inline-block;margin-top:5px;font-size:11px;font-weight:800;letter-spacing:.02em;color:#1f7a3a;background:#eaf7ee;border:1.5px solid #2fa84f;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.btn-conso:hover{background:#d6f0de}
+.cons-carte{width:min(900px,100%);border-top-color:#2fa84f}
+.cons-badge{background:#2fa84f;color:#fff}
+.cons-leg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;margin:0 0 10px}
+.cons-leg .cons-auteur{color:var(--muted)}
+.cons-del,del{background:#fde4e4;color:#b3121b;text-decoration:line-through;text-decoration-thickness:1.5px;border-radius:3px;padding:0 2px}
+.cons-add,ins{background:#e3f6e8;color:#17713a;text-decoration:none;font-weight:600;border-radius:3px;padding:0 2px}
+.cons-texte{max-height:52vh;overflow:auto;background:#fbfaf6;border:1px solid #ece4cf;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.55}
+.cons-al{display:flex;gap:10px;padding:4px 0;border-bottom:1px dashed #eee5cf}
+.cons-al:last-child{border-bottom:0}
+.cons-num{flex:0 0 26px;text-align:right;font-size:11px;font-weight:800;color:#a27a3a;padding-top:3px}
+.cons-t{flex:1;white-space:pre-wrap}
+.cons-al.nouveau .cons-num{color:#17713a}
+.cons-plie{all:unset;cursor:pointer;display:block;margin:4px 0 4px 36px;font-size:12px;font-style:italic;color:var(--navy2);text-decoration:underline}
+.cons-info{font-size:13px;color:var(--navy);margin:0 0 8px}
+.cons-info.rouge{color:#b3121b;font-weight:700}
+.cons-err{margin-top:10px;background:#fff6e0;border:1px solid #f0c36a;border-radius:10px;padding:8px 12px;font-size:12.5px}
+.cons-err ul{margin:4px 0 0;padding-left:18px}
+.cons-dispo{margin-top:10px;font-size:13px}
+.cons-dispo summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.cons-dispo p{margin:4px 0}
+.cons-cred-box{overflow-x:auto}
+.cons-cred{border-collapse:collapse;font-size:12.5px;width:100%}
+.cons-cred th,.cons-cred td{border:1px solid #e3e8f1;padding:4px 8px;text-align:right}
+.cons-cred th:first-child,.cons-cred td:first-child{text-align:left}
+.cons-cred td.cons-add,.cons-cred td.cons-del{text-decoration:none;border-radius:0}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -1499,7 +1528,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261207111426";</script>
+<script>window.DEROULEUR_BUILD = "20261207112730";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -3108,6 +3137,364 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     document.body.appendChild(h("div", { class: "modale-scrutin", id: "modale-scrutin", onclick: fermerScrutin }, carte));
     document.documentElement.classList.add("porte-ouverte"); document.addEventListener("keydown", echapScrutin);
   }
+  /* ---------- Consolidation d'un article avec un amendement (rouge : supprimé, vert : ajouté) ---------- */
+  var CONS = (function () {
+    var NB = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10 };
+    var ORD = { premiere: 1, "première": 1, seconde: 2, deuxieme: 2, "deuxième": 2, troisieme: 3, "troisième": 3, quatrieme: 4, "quatrième": 4, cinquieme: 5, "cinquième": 5 };
+    var OBJ = "(?:mot|mots|taux|montant|montants|nombre|nombres|r[ée]f[ée]rence|r[ée]f[ée]rences|date|dates|ann[ée]e|ann[ée]es|chiffre|chiffres|pourcentage|pourcentages|somme|sommes|signe|terme|termes|expression|expressions|lettre|lettres|signes)";
+    function ws(s) { s = String(s); if (s.normalize) s = s.normalize("NFC"); return s.replace(/[\s\u00a0\u202f]+/g, " ").replace(/\b(\d+|I)\s(er|re)\b/g, "$1$2").trim(); }
+    function cmp(s) { return s.replace(/[’‘ʼ]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-"); }
+    function nombre(w) { w = String(w || "").toLowerCase(); return NB[w] || parseInt(w, 10) || 0; }
+    function nu(p) {
+      return cmp(ws(p)).replace(/^(?:[IVXLC]+\.?\s*-\s*)/, "").replace(/^(?:\d+\u00b0|[a-z]\))\s*/, "")
+        .replace(/^pour (?:compenser|tenir compte)[^,]*,\s*/i, "").replace(/\s*:\s*$/, " :").trim();
+    }
+    var RX = {
+      loc: /^(?:a l'|à l')?al(?:i|í)n[ée]as?\s+(\d+)(?:\s*(?:à|a|et)\s*(\d+))?\s*(?:,\s*(.+?))?\.?\s*:?$/i,
+      locPhrase: /^(?:(?:à|a) )?(?:la )?(premi[èe]re|seconde|deuxi[èe]me|troisi[èe]me|quatri[èe]me|cinqui[èe]me|derni[èe]re) phrase(?: (?:de l'|du )?al[ii]n[ée]a (\d+))?\s*:?\.?$/i,
+      apresAl: /^(apr[èe]s|avant) l'al[ii]n[ée]a\s+(\d+)\s*(?:,\s*ins[ée]rer\s+(un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\d+)\s+(?:al[ii]n[ée]as?|paragraphes?)\s+ainsi\s+r[ée]dig[ée]s?\s*:?)?\.?$/i,
+      inserAl: /^ins[ée]rer\s+(un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\d+)\s+(?:al[ii]n[ée]as?|paragraphes?)\s+ainsi\s+r[ée]dig[ée]s?\s*:?$/i,
+      apresCet: /^(apr[èe]s|avant) cet al[ii]n[ée]a,?\s*ins[ée]rer\s+(un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\d+)\s+(?:al[ii]n[ée]as?|paragraphes?)\s+ainsi\s+r[ée]dig[ée]s?\s*:?$/i,
+      supArt: /^supprimer cet article\.?$/i,
+      redArt: /^r[ée]diger ainsi cet article\s*:?$/i,
+      apresArt: /^(?:apr[èe]s|avant) l'article\b/i,
+      artAdd: /^ins[ée]rer un article additionnel ainsi r[ée]dig[ée]\s*:?$/i,
+      credits: /^modifier ainsi les cr[ée]dits/i,
+      supScope: /^supprimer (cet al[ii]n[ée]a|ces al[ii]n[ée]as|cette phrase|ces phrases|ce paragraphe)\.?$/i,
+      supAls: /^supprimer (?:les al[ii]n[ée]as\s+(\d+)\s*(?:à|a|et)\s*(\d+)|l'al[ii]n[ée]a\s+(\d+))\.?$/i,
+      redScope: /^r[ée]diger ainsi (cet al[ii]n[ée]a|ces al[ii]n[ée]as|cette phrase|ces phrases|ce paragraphe|le d[ée]but de cet al[ii]n[ée]a|la fin de cet al[ii]n[ée]a)\s*:?$/i,
+      rempl: new RegExp("^remplacer (?:le |la |les |l')?(?:(premi[èe]re|seconde|deuxi[èe]me|derni[èe]re) occurrence (?:du |de la |des |de l')?)?" + OBJ + "?\\s*:?$", "i"),
+      par: new RegExp("^par (?:le |la |les |l')?" + OBJ + "?\\s*:?$", "i"),
+      et: new RegExp("^et (?:le |la |les |l')?" + OBJ + "?\\s*:?$", "i"),
+      supMots: new RegExp("^supprimer (?:le |la |les |l')?" + OBJ + "\\s*:?$", "i"),
+      avant: new RegExp("^(apr[èe]s|avant) (?:le |la |les |l')?" + OBJ + "\\s*:?$", "i"),
+      inserer: new RegExp("^ins[ée]rer (?:le |la |les |l')?(?:" + OBJ + "|une phrase ainsi r[ée]dig[ée]e|(?:deux|trois|\\d+) phrases ainsi r[ée]dig[ée]es)\\s*:?$", "i"),
+      completer: /^compl[ée]ter (cet al[ii]n[ée]a|ces al[ii]n[ée]as|cette phrase|ce paragraphe) par (?:le mot|les mots|la r[ée]f[ée]rence|les r[ée]f[ée]rences|une phrase ainsi r[ée]dig[ée]e|(?:deux|trois|quatre|\d+) phrases ainsi r[ée]dig[ée]es|les mots et une phrase ainsi r[ée]dig[ée]e)\s*:?$/i,
+      remplScope: /^remplacer (cet al[ii]n[ée]a|ces al[ii]n[ée]as|cette phrase|ces phrases) par (un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\d+) (?:al[ii]n[ée]as?|paragraphes?|phrases?) ainsi r[ée]dig[ée]e?s?\s*:?$/i,
+      inserScope: /^ins[ée]rer (?:un|une|deux|trois|quatre|cinq|\d+) (?:paragraphes?|[A-Z]|[a-z]\)|\d+°(?: [a-z]+)?|al[ii]n[ée]as?|divisions?|sous-paragraphes?) ainsi r[ée]dig[ée]e?s?\s*:?$/i,
+      auDebut: /^(au d[ée]but|[àa] la fin)(?: de cet article)?\.?\s*:?$/i,
+      complArt: /^compl[ée]ter cet article par (un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\d+) (?:al[ii]n[ée]as?|paragraphes?|phrases?)\s+ainsi\s+r[ée]dig[ée]s?\s*:?$/i,
+      // une instruction tient sur une ligne avec guillemets : Remplacer le mot : « a » par le mot : « b »
+      remplLigne: /^remplacer (?:le |la |les |l')?[^«]*«\s*([^»]+?)\s*»\s*par (?:le |la |les |l')?[^«]*«\s*([^»]+?)\s*»\.?$/i,
+      supLigne: /^supprimer (?:le |la |les |l')?[^«]*«\s*([^»]+?)\s*»\.?$/i
+    };
+    function estInstruction(p) {
+      var q = nu(p);
+      for (var k in RX) if (RX[k].test(q)) return true;
+      return /^(?:[IVXLC]+\.?\s*-\s*)al[ii]n[ée]a/i.test(cmp(ws(p)));
+    }
+    /* Segments d'un alinéa : { t, k } avec k = "=" (inchangé), "-" (supprimé), "+" (ajouté) */
+    function texteNeuf(al) { return al.segs.filter(function (s) { return s.k !== "-"; }).map(function (s) { return s.t; }).join(""); }
+    function supprimer(al, a, b) {
+      var out = [], pos = 0;
+      al.segs.forEach(function (s) {
+        if (s.k === "-") { out.push(s); return; }
+        var s0 = pos, s1 = pos + s.t.length; pos = s1;
+        var x0 = Math.max(a, s0), x1 = Math.min(b, s1);
+        if (x0 >= x1) { out.push(s); return; }
+        if (x0 > s0) out.push({ t: s.t.slice(0, x0 - s0), k: s.k });
+        if (s.k === "=") out.push({ t: s.t.slice(x0 - s0, x1 - s0), k: "-" });
+        if (x1 < s1) out.push({ t: s.t.slice(x1 - s0), k: s.k });
+      });
+      al.segs = out;
+    }
+    function inserer(al, pos, t) {
+      var out = [], p = 0, fait = false;
+      al.segs.forEach(function (s) {
+        if (s.k === "-" || fait) { out.push(s); return; }
+        var s1 = p + s.t.length;
+        if (pos === p) { out.push({ t: t, k: "+" }); out.push(s); fait = true; }
+        else if (pos > p && pos < s1) { out.push({ t: s.t.slice(0, pos - p), k: s.k }, { t: t, k: "+" }, { t: s.t.slice(pos - p), k: s.k }); fait = true; }
+        else out.push(s);
+        p = s1;
+      });
+      if (!fait) out.push({ t: t, k: "+" });
+      al.segs = out;
+    }
+    function fusion(al) {
+      var o = [];
+      al.segs.forEach(function (s) { if (!s.t) return; var d = o[o.length - 1]; if (d && d.k === s.k) d.t += s.t; else o.push({ t: s.t, k: s.k }); });
+      al.segs = o;
+    }
+    // Phrases d'un texte : [début, fin) ; on ne coupe pas après « L. », « art. », « n° », etc.
+    function phrases(t) {
+      var r = [], d = 0, re = /[.!?](?:\s*»)?(?=\s+[«"]?\s*[A-ZÀ-ÖØ-Þ])/g, m;
+      while ((m = re.exec(t))) {
+        var avant = t.slice(Math.max(0, m.index - 4), m.index);
+        if (/(?:^|[\s(])(?:[A-Z]|art|Art|al|n°|cf|ex|etc|M|MM|Mme)$/.test(avant)) continue;
+        r.push([d, m.index + m[0].length]); d = m.index + m[0].length;
+      }
+      r.push([d, t.length]);
+      return r.map(function (x) { var s = t.slice(x[0], x[1]), l = s.length - s.replace(/^[\s«"]+/, "").length; return [x[0] + l, x[1]]; });
+    }
+    function plage(al, sc) { // [début, fin) dans le texte neuf de l'alinéa, selon la phrase visée
+      var t = texteNeuf(al);
+      if (!sc || !sc.phrase) return [0, t.length];
+      var ph = phrases(t), n = sc.phrase;
+      var x = n === -1 ? ph[ph.length - 1] : ph[n - 1];
+      return x || null;
+    }
+    function chercher(al, rng, x, tous) {
+      var t = cmp(texteNeuf(al)), aig = cmp(ws(x)), res = [], i = rng[0];
+      while (aig && (i = t.indexOf(aig, i)) >= 0 && i + aig.length <= rng[1]) { res.push(i); if (!tous) break; i += aig.length; }
+      return res;
+    }
+    function ordinal(s) {
+      if (!s) return null; s = s.toLowerCase();
+      var m = s.match(/(premi[èe]re|seconde|deuxi[èe]me|troisi[èe]me|quatri[èe]me|cinqui[èe]me|derni[èe]re) phrase/);
+      if (!m) return null;
+      if (/derni/.test(m[1])) return -1;
+      return ORD[m[1].replace("è", "e")] || ORD[m[1]] || null;
+    }
+
+    function consolider(alineas, dispo) {
+      var A = alineas.map(function (a) { return { num: a.num, segs: [{ t: ws(a.t), k: "=" }], etat: "" }; });
+      var R = { alineas: A, erreurs: [], type: "article", ok: true };
+      var P = dispo.map(ws).filter(Boolean), i = 0, scope = null;
+      function idx(num) { for (var k = 0; k < A.length; k++) if (String(A[k].num) === String(num)) return k; return -1; }
+      function cibles() { // alinéas visés par la portée courante
+        if (!scope) return A.filter(function (a) { return a.etat !== "nouveau" || true; });
+        var o = []; for (var n = scope.a; n <= scope.b; n++) { var k = idx(n); if (k >= 0) o.push(A[k]); else R.erreurs.push("alinéa " + n + " introuvable dans le texte"); }
+        return o;
+      }
+      function suivants(nb) { // paragraphes de texte qui suivent une instruction
+        var o = [];
+        while (i < P.length && (nb ? o.length < nb : true) && !(o.length && estInstruction(P[i]))) { o.push(P[i]); i++; if (nb && o.length >= nb) break; }
+        return o;
+      }
+      function un() { if (i >= P.length) { R.erreurs.push("texte attendu manquant"); return ""; } return P[i++]; }
+      function erreur(msg) { R.erreurs.push(msg); }
+      function remplacer(x, y, tous) {
+        var faits = 0;
+        cibles().forEach(function (al) {
+          var rng = plage(al, scope); if (!rng) return;
+          var pos = chercher(al, rng, x, tous !== false);
+          for (var k = pos.length - 1; k >= 0; k--) { supprimer(al, pos[k], pos[k] + ws(x).length); if (y) inserer(al, pos[k], ws(y)); faits++; }
+        });
+        if (!faits) erreur("« " + x + " » introuvable" + (scope ? " à l'alinéa " + scope.a + (scope.b !== scope.a ? " à " + scope.b : "") : ""));
+      }
+      function completer(y, phrase) {
+        cibles().forEach(function (al) {
+          var rng = plage(al, scope); if (!rng) { erreur("phrase introuvable"); return; }
+          var t = texteNeuf(al), fin = rng[1];
+          if (phrase) { inserer(al, fin, (t.slice(0, fin).match(/\s$/) ? "" : " ") + ws(y)); return; }
+          // avant la ponctuation finale (et le guillemet fermant)
+          var m = t.slice(rng[0], fin).match(/\s*(?:[.;:,](?:\s*»)?(?:\s*;)?|»\s*;?)\s*$/), p = m ? fin - m[0].length : fin;
+          var y2 = ws(y); inserer(al, p, (/^[,.;:)]/.test(y2) ? "" : " ") + y2);
+        });
+      }
+      function remplacerPlage(nouv) {
+        var cs = cibles();
+        cs.forEach(function (al, j) {
+          var rng = plage(al, scope); if (!rng) { erreur("phrase introuvable"); return; }
+          supprimer(al, rng[0], rng[1]);
+          if (j === 0) { if (scope && scope.phrase) inserer(al, rng[0], nouv.join(" ")); else if (nouv.length) { inserer(al, rng[0], nouv[0]); } }
+          if (!(scope && scope.phrase)) al.etat = j === 0 && nouv.length ? "" : "supprime";
+        });
+        if (!(scope && scope.phrase) && nouv.length > 1) {
+          var der = cs[cs.length - 1], k = A.indexOf(der);
+          nouv.slice(1).forEach(function (t, j) { A.splice(k + 1 + j, 0, { num: "", segs: [{ t: t, k: "+" }], etat: "nouveau" }); });
+        }
+      }
+      function insererApres(num, nouv, avant) {
+        var k = idx(num); if (k < 0) { erreur("alinéa " + num + " introuvable"); return; }
+        var at = avant ? k : k + 1;
+        nouv.forEach(function (t, j) { A.splice(at + j, 0, { num: "", segs: [{ t: t, k: "+" }], etat: "nouveau" }); });
+      }
+      while (i < P.length) {
+        var brut = P[i], q = nu(brut), m; i++;
+        if ((m = q.match(RX.loc))) { scope = { a: +m[1], b: +(m[2] || m[1]), phrase: ordinal(m[3]) }; continue; }
+        if ((m = q.match(RX.locPhrase))) { var ph0 = ordinal(m[1] + " phrase"); if (m[2]) scope = { a: +m[2], b: +m[2], phrase: ph0 }; else if (scope) scope = { a: scope.a, b: scope.b, phrase: ph0 }; else erreur("alinéa non précisé : " + brut); continue; }
+        if ((m = q.match(RX.apresAl))) {
+          var nb = m[3] ? nombre(m[3]) : 0;
+          if (!m[3]) { var q2 = i < P.length ? nu(P[i]) : "", m2 = q2.match(RX.inserAl); if (!m2 && !RX.inserScope.test(q2)) { erreur("instruction non reconnue : " + brut); continue; } i++; nb = m2 ? nombre(m2[1]) : 0; }
+          insererApres(+m[2], suivants(nb), /^avant/i.test(m[1])); continue;
+        }
+        if ((m = q.match(RX.apresCet))) { if (!scope) { erreur("alinéa non précisé : " + brut); continue; } insererApres(/^avant/i.test(m[1]) ? scope.a : scope.b, suivants(nombre(m[2])), /^avant/i.test(m[1])); continue; }
+        if (RX.supArt.test(q)) { A.forEach(function (al) { supprimer(al, 0, texteNeuf(al).length); al.etat = "supprime"; }); R.type = "suppression"; continue; }
+        if (RX.redArt.test(q)) { A.forEach(function (al) { supprimer(al, 0, texteNeuf(al).length); al.etat = "supprime"; }); suivants(0).forEach(function (t) { A.push({ num: "", segs: [{ t: t, k: "+" }], etat: "nouveau" }); }); continue; }
+        if (RX.apresArt.test(q) && i < P.length && RX.artAdd.test(nu(P[i]))) { i++; R.type = "additionnel"; R.alineas = A = P.slice(i).map(function (t) { return { num: "", segs: [{ t: t, k: "+" }], etat: "nouveau" }; }); i = P.length; continue; }
+        if (RX.credits.test(q)) { R.type = "credits"; i = P.length; continue; }
+        if ((m = q.match(RX.supAls))) { var a0 = +(m[1] || m[3]), b0 = +(m[2] || m[3]); for (var n = a0; n <= b0; n++) { var k0 = idx(n); if (k0 < 0) { erreur("alinéa " + n + " introuvable"); continue; } supprimer(A[k0], 0, texteNeuf(A[k0]).length); A[k0].etat = "supprime"; } continue; }
+        if (RX.supScope.test(q)) {
+          if (!scope) { erreur("alinéa non précisé : " + brut); continue; }
+          if (/phrase/i.test(q)) cibles().forEach(function (al) { var r = plage(al, scope); if (r) supprimer(al, r[0], r[1]); else erreur("phrase introuvable"); });
+          else cibles().forEach(function (al) { supprimer(al, 0, texteNeuf(al).length); al.etat = "supprime"; });
+          continue;
+        }
+        if ((m = q.match(RX.remplScope))) {
+          if (!scope) { erreur("alinéa non précisé : " + brut); continue; }
+          var nbr = nombre(m[2]); remplacerPlage(suivants(/paragraphe/i.test(q) ? 0 : nbr)); continue;
+        }
+        if ((m = q.match(RX.auDebut))) {
+          var q3 = i < P.length ? nu(P[i]) : "";
+          if (RX.inserScope.test(q3) || RX.inserAl.test(q3)) { i++; var nv = suivants(0), debut = /d[ée]but/i.test(m[1]);
+            nv.forEach(function (t, j) { var al = { num: "", segs: [{ t: t, k: "+" }], etat: "nouveau" }; if (debut) A.splice(j, 0, al); else A.push(al); }); continue; }
+          erreur("instruction non reconnue : « " + brut + " »"); continue;
+        }
+        if (RX.inserScope.test(q) && scope) { insererApres(scope.b, suivants(0)); continue; }
+        if ((m = q.match(RX.redScope))) {
+          if (!scope) { erreur("alinéa non précisé : " + brut); continue; }
+          if (/d[ée]but|fin/i.test(m[1])) { erreur("instruction non prise en charge : " + brut); suivants(1); continue; }
+          remplacerPlage(suivants(/ces /i.test(m[1]) ? 0 : 1)); continue;
+        }
+        if ((m = q.match(RX.remplLigne))) { remplacer(m[1], m[2]); continue; }
+        if (RX.rempl.test(q)) {
+          var x = un(), pq = i < P.length ? nu(P[i]) : "";
+          if (!RX.par.test(pq)) { erreur("instruction incomplète : " + brut); continue; }
+          i++; var y = un(); remplacer(x, y);
+          while (i < P.length && RX.et.test(nu(P[i]))) { i++; var x2 = un(); if (i < P.length && RX.par.test(nu(P[i]))) { i++; remplacer(x2, un()); } else erreur("instruction incomplète après « " + x2 + " »"); }
+          continue;
+        }
+        if ((m = q.match(RX.supLigne))) { remplacer(m[1], ""); continue; }
+        if (RX.supMots.test(q)) { remplacer(un(), ""); continue; }
+        if ((m = q.match(RX.avant))) {
+          var ref = un(), iq = i < P.length ? nu(P[i]) : "";
+          if (!RX.inserer.test(iq)) { erreur("instruction incomplète : " + brut); continue; }
+          i++; var ajout = ws(un()), apres = /^apr/i.test(m[1]), faits = 0;
+          cibles().forEach(function (al) {
+            var rng = plage(al, scope); if (!rng) return;
+            var pos = chercher(al, rng, ref, true);
+            for (var k = pos.length - 1; k >= 0; k--) {
+              var at = apres ? pos[k] + ws(ref).length : pos[k];
+              inserer(al, at, apres ? (/^[,.;:)]/.test(ajout) ? "" : " ") + ajout : ajout + " "); faits++;
+            }
+          });
+          if (!faits) erreur("« " + ref + " » introuvable");
+          continue;
+        }
+        if ((m = q.match(RX.completer))) { if (!scope) { erreur("alinéa non précisé : " + brut); continue; } completer(suivants(1)[0] || "", /phrase/i.test(q.split(" par ")[1] || "")); continue; }
+        if ((m = q.match(RX.complArt))) { suivants(0).forEach(function (t) { A.push({ num: "", segs: [{ t: t, k: "+" }], etat: "nouveau" }); }); continue; }
+        erreur("instruction non reconnue : « " + brut + " »");
+      }
+      A.forEach(fusion);
+      R.ok = !R.erreurs.length;
+      return R;
+    }
+    return { consolider: consolider, ws: ws };
+  })();
+
+  // Texte d'un article (texte de séance) : alinéas numérotés [{ num, t }] ; les tableaux sont aplatis (cellules « | »).
+  function docTexte(url) {
+    var base = url.split("#")[0];
+    var pr = TEXTES_ART[base] = TEXTES_ART[base] || fetch(base, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, "text/html"); });
+    pr.catch(function () { delete TEXTES_ART[base]; });
+    return pr;
+  }
+  function elementArticle(doc, ancre) {
+    var an = ancre && doc.getElementById(ancre), art = null, n = an;
+    while (n && n !== doc.body && !art) { var sib = n; while (sib && !art) { sib = sib.nextElementSibling; if (sib && sib.matches && sib.matches("article")) art = sib; else if (sib && sib.querySelector && sib.querySelector(".article_anchor")) sib = null; } n = n.parentElement; }
+    return art;
+  }
+  function alineasArticle(url) {
+    return docTexte(url).then(function (doc) {
+      var art = elementArticle(doc, decodeURIComponent(url.split("#")[1] || ""));
+      if (!art) return null;
+      var els = art.querySelectorAll("[data-pastille]"), out = [];
+      function plat(e) {
+        var tb = e.querySelector("table");
+        if (!tb) return CONS.ws(e.textContent);
+        return Array.prototype.map.call(tb.querySelectorAll("tr"), function (tr) {
+          return Array.prototype.map.call(tr.querySelectorAll("td,th"), function (c) { return CONS.ws(c.textContent); }).filter(Boolean).join(" | ");
+        }).filter(Boolean).join("\n");
+      }
+      if (els.length) Array.prototype.forEach.call(els, function (e) { var t = plat(e); if (t) out.push({ num: e.getAttribute("data-pastille"), t: t }); });
+      else Array.prototype.forEach.call(art.querySelectorAll("p"), function (e) { var t = CONS.ws(e.textContent); if (t) out.push({ num: "", t: t }); });
+      return out;
+    });
+  }
+  // Dispositif d'un amendement : paragraphes + tableau de crédits éventuel
+  var DISPOS = {};
+  function dispositif(u) {
+    var pr = DISPOS[u] = DISPOS[u] || fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
+      var m = t.match(/debut_dispositif\s*-->([\s\S]*?)<!--\s*fin_dispositif/);
+      if (!m) return null;
+      var d = new DOMParser().parseFromString("<div>" + m[1] + "</div>", "text/html").body;
+      var paras = Array.prototype.map.call(d.querySelectorAll("p"), function (p) { return p.closest("table") ? "" : CONS.ws(p.textContent); }).filter(Boolean);
+      var lignes = [];
+      var tb = d.querySelector("table");
+      if (tb) Array.prototype.forEach.call(tb.querySelectorAll("tr"), function (tr) { lignes.push(Array.prototype.map.call(tr.querySelectorAll("td,th"), function (c) { return { t: CONS.ws(c.textContent), cs: +(c.getAttribute("colspan") || 1) }; })); });
+      return { paras: paras, lignes: lignes };
+    });
+    pr.catch(function () { delete DISPOS[u]; });
+    return pr;
+  }
+  function btnConso(a) {
+    if (!a.s || !/^adopt/i.test(a.s)) return null;
+    return h("button", { type: "button", class: "btn-conso", title: "Voir l'article modifié par cet amendement (suppressions en rouge, ajouts en vert)", onclick: function (e) { e.stopPropagation(); ouvrirConso(a); } }, "Article consolidé");
+  }
+  function ouvrirConso(a) {
+    fermerScrutin();
+    var M = S.M, cfg = M && M.cfg, dv = M && M.divs[a.d], u = urlAmdt(a, cfg);
+    var corps = h("div", { class: "cons-corps" }, h("p", { class: "vide" }, "Lecture de l'amendement et du texte de l'article…"));
+    var carte = h("div", { class: "scr-carte cons-carte", role: "dialog", "aria-modal": "true", "aria-label": "Article consolidé", onclick: function (e) { e.stopPropagation(); } },
+      h("button", { type: "button", class: "scr-fermer", "aria-label": "Fermer", onclick: fermerScrutin }, "×"),
+      h("div", { class: "scr-tete" }, h("span", { class: "scr-badge cons-badge" }, "Article consolidé"), h("span", { class: "scr-jour" }, (dv ? dv.libelle : "") + " — amendement n° " + a.n + " (" + a.s + ")")),
+      h("p", { class: "cons-leg" }, h("span", { class: "cons-del" }, "texte supprimé"), h("span", { class: "cons-add" }, "texte ajouté"), h("span", { class: "cons-auteur" }, a.a ? "Auteur : " + a.a + (a.g ? " (" + a.g + ")" : "") : "")),
+      corps);
+    document.body.appendChild(h("div", { class: "modale-scrutin", id: "modale-scrutin", onclick: fermerScrutin }, carte));
+    document.documentElement.classList.add("porte-ouverte"); document.addEventListener("keydown", echapScrutin);
+    if (!u) { vide(corps).appendChild(h("p", { class: "vide" }, "Amendement introuvable sur senat.fr.")); return; }
+    dispositif(u).then(function (D) {
+      if (!D) throw new Error("dispositif");
+      var add = D.paras.some(function (p) { return /^ins[ée]rer un article additionnel/i.test(p); });
+      var cred = D.paras.some(function (p) { return /^modifier ainsi les cr[ée]dits/i.test(p); });
+      if (add || cred || !dv || !dv.lien) return { D: D, A: [] };
+      return alineasArticle(dv.lien).then(function (A) { return { D: D, A: A || [] }; });
+    }).then(function (x) {
+      var D = x.D, R = CONS.consolider(x.A, D.paras);
+      vide(corps);
+      if (R.type === "credits") { corps.appendChild(tableCredits(D.lignes)); }
+      else {
+        if (R.type === "additionnel") corps.appendChild(h("p", { class: "cons-info" }, "Cet amendement crée un article additionnel : tout son texte est nouveau."));
+        if (R.type === "suppression") corps.appendChild(h("p", { class: "cons-info rouge" }, "Cet amendement supprime l'article."));
+        if (!x.A.length && R.type === "article") corps.appendChild(h("p", { class: "vide" }, "Texte de l'article indisponible : seul le dispositif est affiché ci-dessous."));
+        else corps.appendChild(rendreConso(R));
+      }
+      if (R.erreurs.length && R.type !== "credits") corps.appendChild(h("div", { class: "cons-err" }, h("b", null, "Consolidation partielle — à vérifier avec le dispositif :"), h("ul", null, R.erreurs.slice(0, 6).map(function (e) { return h("li", null, e); }))));
+      var det = h("details", { class: "cons-dispo" }, h("summary", null, "Dispositif officiel de l'amendement"), h("div", null, D.paras.map(function (p) { return h("p", null, p); })));
+      if (R.erreurs.length || (!x.A.length && R.type === "article")) det.setAttribute("open", "");
+      corps.appendChild(det);
+      corps.appendChild(h("p", { class: "art-note" }, "Consolidation faite automatiquement à partir du texte de séance et du dispositif de l'amendement ; seule la version publiée par le Sénat fait foi. ",
+        h("a", { href: u, target: "_blank", rel: "noopener" }, "Amendement sur senat.fr ↗")));
+    }).catch(function () { vide(corps).appendChild(h("p", { class: "vide" }, "Impossible de lire l'amendement ou le texte pour le moment. ", h("a", { href: u, target: "_blank", rel: "noopener" }, "Voir l'amendement sur senat.fr ↗"))); });
+  }
+  function rendreConso(R) {
+    var A = R.alineas, touche = A.map(function (al) { return al.etat || al.segs.some(function (s) { return s.k !== "="; }); });
+    var garde = A.map(function (al, k) { return touche[k] || touche[k - 1] || touche[k + 1]; });
+    var box = h("div", { class: "cons-texte" }), tout = false;
+    function dessiner() {
+      vide(box);
+      var cache = 0;
+      function vidage(n) { if (!n) return; box.appendChild(h("button", { type: "button", class: "cons-plie", onclick: function () { tout = true; dessiner(); } }, "… " + n + " alinéa" + (n > 1 ? "s" : "") + " inchangé" + (n > 1 ? "s" : "") + " (afficher l'article entier)")); }
+      A.forEach(function (al, k) {
+        if (!tout && !garde[k]) { cache++; return; }
+        vidage(cache); cache = 0;
+        box.appendChild(h("div", { class: "cons-al" + (al.etat ? " " + al.etat : "") },
+          h("span", { class: "cons-num" }, al.num || (al.etat === "nouveau" ? "+" : "")),
+          h("div", { class: "cons-t" }, al.segs.map(function (sg) { return sg.k === "=" ? document.createTextNode(sg.t) : h(sg.k === "-" ? "del" : "ins", null, sg.t); }))));
+      });
+      vidage(cache);
+    }
+    dessiner();
+    return box;
+  }
+  function tableCredits(L) {
+    var t = h("table", { class: "cons-cred" });
+    // colonnes : programme | AE + | AE − | CP + | CP − (les cellules fusionnées, comme le solde, gardent leur signe)
+    L.forEach(function (r, k) {
+      var tr = h("tr"), col = 0, entete = r.some(function (c) { return /^(programmes?|autorisations|cr[ée]dits|\+|-|−)$/i.test(c.t) || /^(\+|-|−)$/.test(c.t); }) || !r.some(function (c) { return /\d/.test(c.t); });
+      r.forEach(function (c) {
+        var j = col; col += c.cs;
+        var num = /\d/.test(c.t) && !entete, seul = c.cs === 1, plus = seul && (j === 1 || j === 3), moins = seul && (j === 2 || j === 4);
+        var cls = num ? (plus ? "cons-add" : moins ? "cons-del" : /^\s*[-−]/.test(c.t) ? "cons-del" : /^\s*\+/.test(c.t) ? "cons-add" : "") : "";
+        tr.appendChild(h(entete ? "th" : "td", { class: cls, colspan: c.cs > 1 ? String(c.cs) : null }, num && (plus || moins) ? (plus ? "+ " : "− ") + c.t : c.t));
+      });
+      t.appendChild(tr);
+    });
+    return h("div", null, h("p", { class: "cons-info" }, "Amendement de crédits (état B) : les montants ajoutés sont en vert, les montants retirés en rouge (en euros)."), h("div", { class: "cons-cred-box" }, t));
+  }
+
   // Fenêtre « article » : texte de l'article (texte de séance publié par le Sénat) + amendements adoptés en séance dessus.
   var TEXTES_ART = {};
   function ouvrirArticle(dv) {
@@ -3228,8 +3615,8 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
         estProchain && scrutinSur(a) ? pillScrutin() : enDiscussion ? h("span", { class: "pill encours" }, "En discussion") : h("span", { class: "pill aexam" }, "À examiner"),
         null);
     } else if (mode === "cours") {
-      dernier = h("td", null, a.s ? [pillSort(a.s), noteSort(a)].concat(btnScrutin(a) || []) : estProchain && scrutinSur(a) ? pillScrutin() : estProchain ? h("span", { class: "pill encours" }, M.enDirect ? "En discussion" : "Prochain") : h("span", { class: "pill aexam" }, "En attente du vote"));
-    } else dernier = h("td", null, pillSort(a.s), noteSort(a), btnScrutin(a));
+      dernier = h("td", null, a.s ? [pillSort(a.s), noteSort(a)].concat(btnScrutin(a) || []).concat(btnConso(a) || []) : estProchain && scrutinSur(a) ? pillScrutin() : estProchain ? h("span", { class: "pill encours" }, M.enDirect ? "En discussion" : "Prochain") : h("span", { class: "pill aexam" }, "En attente du vote"));
+    } else dernier = h("td", null, pillSort(a.s), noteSort(a), btnScrutin(a), btnConso(a));
     var cls = [estProchain && (mode === "venir" || mode === "cours") ? "cur" : (a.ndc > 1 ? "dcrow" : ""), estSuivi(a) ? "suivi" : ""].join(" ").trim();
     var ligneObjet = a.o ? h("tr", { class: "objet-row" + (S.objets && S.objets[a.n] ? "" : " hidden") }, h("td", { colspan: 7 }, h("span", { class: "objet-box" }, h("span", { class: "objet-lab" }, "Objet du n° " + a.n + " : "), a.o))) : null;
     var bObj = objet(a, ligneObjet); if (bObj) numCell.appendChild(h("span", { class: "obj-sous" }, bObj));
@@ -4106,7 +4493,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     { cible: "#s-orateurs", titre: "Prises de parole", html: "<p>Les orateurs inscrits de l'étape en cours, synchronisés avec le <b>sommaire du direct vidéo</b> :</p><ul><li>ceux qui ont parlé disparaissent ;</li><li>l'orateur <b>à la tribune</b> a une batterie qui se vide avec son temps de parole, puis affiche <b>« CONCLURE »</b> ; elle disparaît après une minute de dépassement.</li></ul>" },
     { cible: "#p-articles", titre: "Articles à venir", html: "<p>Chaque article avec ses amendements et ses heures de passage estimées (sur 2 jours de séance). En italique, les autres points de l'<b>ordre du jour</b> : autres textes, questions d'actualité, réunions de commission.</p><p>Cliquez sur un article pour voir ses amendements.</p>" },
     { cible: "#vitesse", titre: "Compteur de vitesse", html: "<p>Le cadran indique la <b>vitesse d'examen des amendements</b> (amendements réglés par heure) sur les <b>30 dernières minutes</b>. Le Sénat ne datant pas les sorts, la mesure se fait pendant que la page est ouverte : le chiffre s'affiche une fois la demi-heure entière observée, jamais sur une durée plus courte ou plus longue.</p>" },
-    { cible: "#p-derouleur", titre: "Le Dérouleur", html: "<p>Une seule liste qui se déroule : les amendements <b>déjà examinés</b> (bandeau doré), <b>en cours</b> (bandeau rouge) et <b>à venir</b> (bandeau bleu). Elle se recentre sur l'amendement en cours à chaque actualisation, sauf si vous êtes en train de la parcourir.</p><ul><li>« Objet » : une phrase de l'exposé des motifs ;</li><li>« Amdt groupe » : amendement déposé au nom d'un groupe ;</li><li>bouton doré « Scrutin public » sous le sort : résultat détaillé du vote (hémicycle, groupes) ;</li><li>« +N » : les cosignataires ; avis de la commission et du Gouvernement ; sorts en tampons ;</li><li>onglets « Bilan par groupe » et « Bilan par article ».</li></ul>" },
+    { cible: "#p-derouleur", titre: "Le Dérouleur", html: "<p>Une seule liste qui se déroule : les amendements <b>déjà examinés</b> (bandeau doré), <b>en cours</b> (bandeau rouge) et <b>à venir</b> (bandeau bleu). Elle se recentre sur l'amendement en cours à chaque actualisation, sauf si vous êtes en train de la parcourir.</p><ul><li>« Objet » : une phrase de l'exposé des motifs ;</li><li>« Amdt groupe » : amendement déposé au nom d'un groupe ;</li><li>bouton doré « Scrutin public » sous le sort : résultat détaillé du vote (hémicycle, groupes) ;</li><li>bouton vert « Article consolidé » sous un amendement adopté : l'article modifié par l'amendement, texte supprimé en rouge et ajouté en vert ;</li><li>clic sur l'intitulé d'un article : son texte et les amendements adoptés dessus ;</li><li>« +N » : les cosignataires ; avis de la commission et du Gouvernement ; sorts en tampons ;</li><li>onglets « Bilan par groupe » et « Bilan par article ».</li></ul>" },
     { cible: "#s-actus", titre: "Actualités", html: "<p>Les dernières infos de Public Sénat et de LCP sur 24 heures (3 visibles, les autres en dépliant).</p>" },
     { cible: "#titre-outil", titre: "Sur votre téléphone et votre ordinateur", html: "<p>Ajoutez le dérouleur à l'écran d'accueil (iPhone : Partager → « Sur l'écran d'accueil » ; Android et ordinateur : « Installer l'application ») pour l'ouvrir comme une application, avec l'icône « V ».</p><p>La page se met à jour seule, même restée ouverte en arrière-plan.</p>" }
   ];
