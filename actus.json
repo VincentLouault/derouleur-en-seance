@@ -1,5 +1,5 @@
 {
-"maj": 1796743733720,
+"maj": 1796747980341,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: Sébastien Lecornu déclenche un premier 49.3 sur le budget de la Sécurité sociale",
+"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-declenche-un-premier-493-sur-le-budget-de-la-securite",
+"date": 1796744520000,
+"source": "LCP"
+},
+{
 "titre": "\"Je ne suis responsable de rien dans ce drame\": face aux appels à la démission, Raphaël Arnault livre sa version des faits après la mort de Quentin Deranque",
 "lien": "https://lcp.fr/actualites/je-ne-suis-responsable-de-rien-dans-ce-drame-face-aux-appels-a-la-demission-raphael",
 "date": 1796743500000,
@@ -140,12 +146,6 @@
 "titre": "Mort de Quentin Deranque: pour Yaël Braun-Pivet, le député Raphaël Arnault (LFI) \"devrait lui-même démissionner de son mandat\"",
 "lien": "https://lcp.fr/actualites/mort-de-quentin-deranque-pour-yael-braun-pivet-le-depute-raphael-arnault-lfi-devrait-lui",
 "date": 1796646420000,
-"source": "LCP"
-},
-{
-"titre": "\"Il ne faut pas que Jean-Luc Mélenchon dirige la France\": Raphaël Glucksmann met en cause ses positions sur l’Ukraine",
-"lien": "https://lcp.fr/actualites/il-ne-faut-pas-que-jean-luc-melenchon-dirige-la-france-raphael-glucksmann-met-en-cause",
-"date": 1796639700000,
 "source": "LCP"
 }
 ]
