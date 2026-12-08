@@ -1,5 +1,5 @@
 {
-"maj": 1796763209481,
+"maj": 1796766886072,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Après le recours au 49.3, Yaël Braun-Pivet appelle à la \"responsabilité\" pour ne pas censurer le gouvernement afin de doter la France d'un budget",
+"lien": "https://lcp.fr/actualites/apres-le-recours-au-493-yael-braun-pivet-appelle-a-la-responsabilite-pour-ne-pas",
+"date": 1796764500000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: comment le gouvernement a fait de la \"réversibilité\" un argument de la non-censure",
 "lien": "https://lcp.fr/actualites/budget-2027-comment-le-gouvernement-a-fait-de-la-reversibilite-un-argument-de-la-non",
 "date": 1796755740000,
@@ -140,12 +146,6 @@
 "titre": "TikTok devance largement la télévision pour s’informer sur la politique chez les jeunes",
 "lien": "https://lcp.fr/actualites/tiktok-devance-largement-la-television-pour-s-informer-sur-la-politique-chez-les-jeunes",
 "date": 1796663100000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: le premier 49.3 d'une longue série déclenché ce mardi?",
-"lien": "https://lcp.fr/actualites/budget-2027-le-premier-493-d-une-longue-serie-declenche-ce-mardi-446472",
-"date": 1796660460000,
 "source": "LCP"
 }
 ]
