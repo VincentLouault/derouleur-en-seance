@@ -1,5 +1,5 @@
 {
-"maj": 1796739549790,
+"maj": 1796743733720,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "\"Je ne suis responsable de rien dans ce drame\": face aux appels à la démission, Raphaël Arnault livre sa version des faits après la mort de Quentin Deranque",
+"lien": "https://lcp.fr/actualites/je-ne-suis-responsable-de-rien-dans-ce-drame-face-aux-appels-a-la-demission-raphael",
+"date": 1796743500000,
+"source": "LCP"
+},
+{
+"titre": "\"Violentée en tant qu'élue\": l'Assemblée rend hommage à la conseillère municipale agressée à Clichy",
+"lien": "https://lcp.fr/actualites/violentee-en-tant-qu-elue-l-assemblee-rend-hommage-a-la-conseillere-municipale-agressee",
+"date": 1796742300000,
+"source": "LCP"
+},
+{
 "titre": "Courses alimentaires avec les tickets-resto: députés et sénateurs actent la pérennisation du dispositif",
 "lien": "https://lcp.fr/actualites/courses-alimentaires-avec-les-tickets-resto-deputes-et-senateurs-actent-la-perennisation",
 "date": 1796727180000,
@@ -134,18 +146,6 @@
 "titre": "\"Il ne faut pas que Jean-Luc Mélenchon dirige la France\": Raphaël Glucksmann met en cause ses positions sur l’Ukraine",
 "lien": "https://lcp.fr/actualites/il-ne-faut-pas-que-jean-luc-melenchon-dirige-la-france-raphael-glucksmann-met-en-cause",
 "date": 1796639700000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: Raphaël Glucksmann promet la proportionnelle avant de dissoudre l’Assemblée",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l",
-"date": 1796639160000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle: le député et ancien ministre macroniste Guillaume Kasbarian rejoint les rangs de David Lisnard",
-"lien": "https://lcp.fr/actualites/presidentielle-le-depute-et-ancien-ministre-macroniste-guillaume-kasbarian-rejoint-les",
-"date": 1796631360000,
 "source": "LCP"
 }
 ]
