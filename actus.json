@@ -1,5 +1,5 @@
 {
-"maj": 1796766886072,
+"maj": 1796770613874,
 "sources": {
 "Public Sénat": [
 {
@@ -77,8 +77,14 @@
 ],
 "LCP": [
 {
-"titre": "Après le recours au 49.3, Yaël Braun-Pivet appelle à la \"responsabilité\" pour ne pas censurer le gouvernement afin de doter la France d'un budget",
-"lien": "https://lcp.fr/actualites/apres-le-recours-au-493-yael-braun-pivet-appelle-a-la-responsabilite-pour-ne-pas",
+"titre": "Budget 2027: après le recours au 49.3, Marine Le Pen met la pression sur le gouvernement au sujet de l'abattement fiscal des retraités",
+"lien": "https://lcp.fr/actualites/budget-2027-apres-le-recours-au-493-marine-le-pen-met-la-pression-sur-le-gouvernement-au",
+"date": 1796766900000,
+"source": "LCP"
+},
+{
+"titre": "Après le 49.3, Yaël Braun-Pivet appelle à la \"responsabilité\" pour ne pas censurer le gouvernement afin de doter la France d'un budget",
+"lien": "https://lcp.fr/actualites/apres-le-493-yael-braun-pivet-appelle-a-la-responsabilite-pour-ne-pas-censurer-le",
 "date": 1796764500000,
 "source": "LCP"
 },
@@ -140,12 +146,6 @@
 "titre": "Logements sociaux: le gouvernement veut \"sacrifier\" le droit de veto des maires pour faire adopter la loi logement",
 "lien": "https://lcp.fr/actualites/logements-sociaux-le-gouvernement-veut-sacrifier-le-droit-de-veto-des-maires-pour-faire",
 "date": 1796672280000,
-"source": "LCP"
-},
-{
-"titre": "TikTok devance largement la télévision pour s’informer sur la politique chez les jeunes",
-"lien": "https://lcp.fr/actualites/tiktok-devance-largement-la-television-pour-s-informer-sur-la-politique-chez-les-jeunes",
-"date": 1796663100000,
 "source": "LCP"
 }
 ]
