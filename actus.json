@@ -1,7 +1,31 @@
 {
-"maj": 1796708399130,
+"maj": 1796712304928,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Sondage exclusif : David Lisnard donné gagnant au second tour à 53 % des voix contre 47% pour Marine Le Pen",
+"lien": "https://www.publicsenat.fr/actualites/politique/sondage-exclusif-david-lisnard-donne-gagnant-au-second-tour-a-53-des-voix-contre-47-pour-marine-le-pen",
+"date": 1796702400000,
+"source": "Public Sénat"
+},
+{
+"titre": "Sondage : la « fusée Lisnard » bouscule le jeu à droite et fait chuter Édouard Philippe",
+"lien": "https://www.publicsenat.fr/actualites/politique/sondage-la-fusee-lisnard-bouscule-le-jeu-a-droite-et-fait-chuter-edouard-philippe",
+"date": 1796702400000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget 2027 : le Sénat ouvre 20 millions d’euros pour la sécurisation des musées, avec le soutien du gouvernement",
+"lien": "https://www.publicsenat.fr/actualites/culture/budget-2027-le-senat-ouvre-20-millions-deuros-pour-la-securisation-des-musees-avec-le-soutien-du-gouvernement",
+"date": 1796682321000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget 2027 : le Sénat sabre une part importante des crédits du Pass Culture",
+"lien": "https://www.publicsenat.fr/actualites/culture/budget-2027-le-senat-sabre-une-part-importante-des-credits-du-pass-culture",
+"date": 1796681718000,
+"source": "Public Sénat"
+},
 {
 "titre": "« Avoir des parlementaires, ça crédibilise aussi un candidat à la présidentielle » : David Lisnard réunit discrètement ses soutiens ce mardi",
 "lien": "https://www.publicsenat.fr/actualites/politique/avoir-des-parlementaires-ca-credibilise-aussi-un-candidat-a-la-presidentielle-david-lisnard-reunit-discretement-ses-soutiens-ce-mardi",
@@ -48,30 +72,6 @@
 "titre": "Primaire de la droite et du centre : Gabriel Attal dénonce une « situation bloquée »",
 "lien": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-et-du-centre-gabriel-attal-denonce-une-situation-bloquee",
 "date": 1796636765000,
-"source": "Public Sénat"
-},
-{
-"titre": "Budget : le RN pourrait ne pas censurer le gouvernement en cas de « budget réversible »",
-"lien": "https://www.publicsenat.fr/actualites/politique/budget-le-rn-pourrait-ne-pas-censurer-le-gouvernement-en-cas-de-budget-reversible",
-"date": 1796634239000,
-"source": "Public Sénat"
-},
-{
-"titre": "Budget 2027 : le Sénat supprime les avantages des anciens Premiers ministres",
-"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-supprime-les-avantages-des-anciens-premiers-ministres",
-"date": 1796634028000,
-"source": "Public Sénat"
-},
-{
-"titre": "Présidentielle 2027 : ce qu’il faut retenir du grand oral des candidats sur la liberté d’informer",
-"lien": "https://www.publicsenat.fr/actualites/politique/en-direct-suivez-le-grand-oral-des-candidats-a-la-presidentielle-sur-la-liberte-dinformer",
-"date": 1796630778000,
-"source": "Public Sénat"
-},
-{
-"titre": "Adieu camarade — Effondrement 1990-1991 (6/6)",
-"lien": "https://www.publicsenat.fr/emission/adieu-camarade/effondrement-1990-1991-6-6-e6",
-"date": 1796629605000,
 "source": "Public Sénat"
 }
 ],
