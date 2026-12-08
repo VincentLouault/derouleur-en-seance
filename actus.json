@@ -1,5 +1,5 @@
 {
-"maj": 1796755254455,
+"maj": 1796759562970,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: comment le gouvernement a fait de la \"réversibilité\" un argument de la non-censure",
+"lien": "https://lcp.fr/actualites/budget-2027-comment-le-gouvernement-a-fait-de-la-reversibilite-un-argument-de-la-non",
+"date": 1796755740000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: \"passage en force\", \"solution la moins pire\"... Les réactions au 49.3 déclenché par Sébastien Lecornu",
 "lien": "https://lcp.fr/actualites/budget-2027-passage-en-force-solution-la-moins-pire-les-reactions-au-493-declenche-par",
 "date": 1796752500000,
@@ -140,12 +146,6 @@
 "titre": "Budget 2027: le premier 49.3 d'une longue série déclenché ce mardi?",
 "lien": "https://lcp.fr/actualites/budget-2027-le-premier-493-d-une-longue-serie-declenche-ce-mardi-446472",
 "date": 1796660460000,
-"source": "LCP"
-},
-{
-"titre": "100.000 boursiers de plus, 60.000 places supplémentaires dans le supérieur: le plan de Sébastien Lecornu pour répondre à la colère des jeunes",
-"lien": "https://lcp.fr/actualites/100000-boursiers-de-plus-60000-places-supplementaires-dans-le-superieur-le-plan-de",
-"date": 1796660160000,
 "source": "LCP"
 }
 ]
