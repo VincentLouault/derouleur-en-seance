@@ -1,5 +1,5 @@
 {
-"maj": 1796747980341,
+"maj": 1796751610704,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Après le 49.3 sur le budget de la Sécu, le gouvernement devra affronter deux motions de censure de gauche",
+"lien": "https://lcp.fr/actualites/apres-le-493-sur-le-budget-de-la-secu-le-gouvernement-devra-affronter-deux-motions-de",
+"date": 1796750280000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: Sébastien Lecornu déclenche un premier 49.3 sur le budget de la Sécurité sociale",
 "lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-declenche-un-premier-493-sur-le-budget-de-la-securite",
 "date": 1796744520000,
@@ -140,12 +146,6 @@
 "titre": "Presse présidentielle: ce qu'il faut retenir du grand oral des candidats à l'Elysée",
 "lien": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee",
 "date": 1796648520000,
-"source": "LCP"
-},
-{
-"titre": "Mort de Quentin Deranque: pour Yaël Braun-Pivet, le député Raphaël Arnault (LFI) \"devrait lui-même démissionner de son mandat\"",
-"lien": "https://lcp.fr/actualites/mort-de-quentin-deranque-pour-yael-braun-pivet-le-depute-raphael-arnault-lfi-devrait-lui",
-"date": 1796646420000,
 "source": "LCP"
 }
 ]
