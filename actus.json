@@ -1,5 +1,5 @@
 {
-"maj": 1796712304928,
+"maj": 1796717744185,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "\"Nous ne ferons pas le choix du désordre\": Jordan Bardella laisse entendre que le RN ne votera pas la censure du gouvernement",
+"lien": "https://lcp.fr/actualites/nous-ne-ferons-pas-le-choix-du-desordre-jordan-bardella-laisse-entendre-que-le-rn-ne",
+"date": 1796715900000,
+"source": "LCP"
+},
+{
 "titre": "Logements sociaux: le gouvernement veut \"sacrifier\" le droit de veto des maires pour faire adopter la loi logement",
 "lien": "https://lcp.fr/actualites/logements-sociaux-le-gouvernement-veut-sacrifier-le-droit-de-veto-des-maires-pour-faire",
 "date": 1796672280000,
@@ -140,12 +146,6 @@
 "titre": "\"On a perdu le contrôle\": pourquoi la multiplication des datacenters provoque la colère en Europe",
 "lien": "https://lcp.fr/actualites/on-a-perdu-le-controle-pourquoi-la-multiplication-des-datacenters-provoque-la-colere-en",
 "date": 1796493780000,
-"source": "LCP"
-},
-{
-"titre": "En meeting au Havre, Jean-Luc Mélenchon défie Édouard Philippe mais LFI a déjà un autre adversaire en ligne de mire",
-"lien": "https://lcp.fr/actualites/en-meeting-au-havre-jean-luc-melenchon-defie-edouard-philippe-mais-lfi-a-deja-un-autre",
-"date": 1796455200000,
 "source": "LCP"
 }
 ]
