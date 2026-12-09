@@ -1,5 +1,5 @@
 {
-"maj": 1796834887356,
+"maj": 1796839714336,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Protection de l'enfance: ce que prévoit le projet de loi en passe d'être définitivement adopté après le vote des députés",
+"lien": "https://lcp.fr/actualites/protection-de-l-enfance-ce-que-prevoit-le-projet-de-loi-en-passe-d-etre-definitivement",
+"date": 1796839140000,
+"source": "LCP"
+},
+{
+"titre": "Affaire libyenne: le policier qui révèle les coulisses de l'enquête sur Nicolas Sarkozy visé par une enquête administrative",
+"lien": "https://lcp.fr/actualites/affaire-libyenne-le-policier-qui-revele-les-coulisses-de-l-enquete-sur-nicolas-sarkozy",
+"date": 1796838360000,
+"source": "LCP"
+},
+{
 "titre": "Motions de censure sur le budget de la Sécu: date d'examen, conditions pour renverser le gouvernement, scénarios possibles... LCP vous dit tout",
 "lien": "https://lcp.fr/actualites/motions-de-censure-sur-le-budget-de-la-secu-date-d-examen-conditions-pour-renverser-le",
 "date": 1796831820000,
@@ -134,18 +146,6 @@
 "titre": "Après le 49.3 sur le budget de la Sécu, le gouvernement devra affronter deux motions de censure de gauche",
 "lien": "https://lcp.fr/actualites/apres-le-493-sur-le-budget-de-la-secu-le-gouvernement-devra-affronter-deux-motions-de",
 "date": 1796750280000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: Sébastien Lecornu déclenche un premier 49.3 sur le budget de la Sécurité sociale",
-"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-declenche-un-premier-493-sur-le-budget-de-la-securite",
-"date": 1796744520000,
-"source": "LCP"
-},
-{
-"titre": "\"Je ne suis responsable de rien dans ce drame\": face aux appels à la démission, Raphaël Arnault livre sa version des faits après la mort de Quentin Deranque",
-"lien": "https://lcp.fr/actualites/je-ne-suis-responsable-de-rien-dans-ce-drame-face-aux-appels-a-la-demission-raphael",
-"date": 1796743500000,
 "source": "LCP"
 }
 ]
