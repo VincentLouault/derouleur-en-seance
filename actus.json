@@ -1,7 +1,19 @@
 {
-"maj": 1796795102753,
+"maj": 1796800948670,
 "sources": {
 "Public Sénat": [
+{
+"titre": "« On est dans une crise de croissance » : en rassemblant ses parlementaires, David Lisnard veut professionnaliser sa campagne",
+"lien": "https://www.publicsenat.fr/actualites/politique/on-est-dans-une-crise-de-croissance-en-rassemblant-ses-parlementaires-david-lisnard-veut-professionnaliser-sa-campagne",
+"date": 1796778953000,
+"source": "Public Sénat"
+},
+{
+"titre": "Audiovisuel public : la majorité sénatoriale valide une baisse de 47 millions d’euros pour le budget de France TV, la gauche dénonce une « asphyxie »",
+"lien": "https://www.publicsenat.fr/actualites/culture/audiovisuel-public-la-majorite-senatoriale-valide-une-baisse-de-47-millions-deuros-pour-le-budget-de-france-tv-la-gauche-denonce-une-asphyxie",
+"date": 1796763281000,
+"source": "Public Sénat"
+},
 {
 "titre": "« Je ne comprends pas les zigzags du gouvernement » : le Sénat adopte le budget de l’enseignement supérieur, mais dénonce l’absence de traduction dans le texte des dernières annonces de Sébastien Lecornu",
 "lien": "https://www.publicsenat.fr/actualites/politique/je-ne-comprends-pas-les-zigzags-du-gouvernement-le-senat-adopte-le-budget-de-lenseignement-superieur-mais-denonce-labsence-de-traduction-dans-le-texte-des-derni",
@@ -60,18 +72,6 @@
 "titre": "Bonjour chez vous ! — BONJOUR CHEZ VOUS 26/12/17 Je P1",
 "lien": "https://www.publicsenat.fr/emission/bonjour-chez-vous/bonjour-chez-vous-26-12-17-je-p1-e0",
 "date": 1796745646000,
-"source": "Public Sénat"
-},
-{
-"titre": "Budget de la Sécurité sociale : Sébastien Lecornu active le 49.3 une première fois",
-"lien": "https://www.publicsenat.fr/actualites/politique/budget-de-la-securite-sociale-sebastien-lecornu-active-le-49-3-une-premiere-fois",
-"date": 1796745080000,
-"source": "Public Sénat"
-},
-{
-"titre": "Bonjour chez vous ! — BONJOUR CHEZ VOUS 26/12/16 Me P1",
-"lien": "https://www.publicsenat.fr/emission/bonjour-chez-vous/bonjour-chez-vous-26-12-16-me-p1-e0",
-"date": 1796745045000,
 "source": "Public Sénat"
 }
 ],
