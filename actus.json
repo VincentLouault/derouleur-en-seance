@@ -1,5 +1,5 @@
 {
-"maj": 1796828319991,
+"maj": 1796834887356,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Motions de censure sur le budget de la Sécu: date d'examen, conditions pour renverser le gouvernement, scénarios possibles... LCP vous dit tout",
+"lien": "https://lcp.fr/actualites/motions-de-censure-sur-le-budget-de-la-secu-date-d-examen-conditions-pour-renverser-le",
+"date": 1796831820000,
+"source": "LCP"
+},
+{
+"titre": "Aides publiques aux entreprises: deux députés pointent un manque de transparence et une efficacité mitigée malgré un coût important",
+"lien": "https://lcp.fr/actualites/aides-publiques-aux-entreprises-deux-deputes-pointent-un-manque-de-transparence-et-une",
+"date": 1796828580000,
+"source": "LCP"
+},
+{
 "titre": "En quoi consiste la motion de censure \"constructive\" que vont défendre Les Démocrates ce jeudi?",
 "lien": "https://lcp.fr/actualites/en-quoi-consiste-la-motion-de-censure-constructive-que-vont-defendre-les-democrates-ce",
 "date": 1796817360000,
@@ -134,18 +146,6 @@
 "titre": "\"Je ne suis responsable de rien dans ce drame\": face aux appels à la démission, Raphaël Arnault livre sa version des faits après la mort de Quentin Deranque",
 "lien": "https://lcp.fr/actualites/je-ne-suis-responsable-de-rien-dans-ce-drame-face-aux-appels-a-la-demission-raphael",
 "date": 1796743500000,
-"source": "LCP"
-},
-{
-"titre": "\"Violentée en tant qu'élue\": l'Assemblée rend hommage à la conseillère municipale agressée à Clichy",
-"lien": "https://lcp.fr/actualites/violentee-en-tant-qu-elue-l-assemblee-rend-hommage-a-la-conseillere-municipale-agressee",
-"date": 1796742300000,
-"source": "LCP"
-},
-{
-"titre": "Courses alimentaires avec les tickets-resto: députés et sénateurs actent la pérennisation du dispositif",
-"lien": "https://lcp.fr/actualites/courses-alimentaires-avec-les-tickets-resto-deputes-et-senateurs-actent-la-perennisation",
-"date": 1796727180000,
 "source": "LCP"
 }
 ]
