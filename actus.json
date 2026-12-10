@@ -1,5 +1,5 @@
 {
-"maj": 1796911194767,
+"maj": 1796917641318,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Cybersécurité: vers l'adoption définitive du projet de loi \"cyber résilience\"",
+"lien": "https://lcp.fr/actualites/cybersecurite-vers-l-adoption-definitive-du-projet-de-loi-cyber-resilience-446624",
+"date": 1796917320000,
+"source": "LCP"
+},
+{
 "titre": "Cinéma: l'aide du CNC pourra être retirée automatiquement si des violences sexuelles ont eu lieu sur le tournage",
 "lien": "https://lcp.fr/actualites/cinema-l-aide-du-cnc-pourra-etre-retiree-automatiquement-si-des-violences-sexuelles-ont",
 "date": 1796908800000,
@@ -140,12 +146,6 @@
 "titre": "Aides publiques aux entreprises: deux députés pointent un manque de transparence et une efficacité mitigée malgré un coût important",
 "lien": "https://lcp.fr/actualites/aides-publiques-aux-entreprises-deux-deputes-pointent-un-manque-de-transparence-et-une",
 "date": 1796828580000,
-"source": "LCP"
-},
-{
-"titre": "En quoi consiste la motion de censure \"constructive\" que vont défendre Les Démocrates ce jeudi?",
-"lien": "https://lcp.fr/actualites/en-quoi-consiste-la-motion-de-censure-constructive-que-vont-defendre-les-democrates-ce",
-"date": 1796817360000,
 "source": "LCP"
 }
 ]
