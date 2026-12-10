@@ -1,7 +1,25 @@
 {
-"maj": 1796890292343,
+"maj": 1796898130357,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Ginette Kolinka, survivante d’Auschwitz-Birkenau, est morte à 101 ans",
+"lien": "https://www.publicsenat.fr/actualites/societe/ginette-kolinka-survivante-dauschwitz-birkenau-est-morte-a-101-ans",
+"date": 1796889992000,
+"source": "Public Sénat"
+},
+{
+"titre": "« À l’EHPAD ! » : « Comment peut-on être communiste aujourd’hui ? », Fabien Roussel face aux questions des résidents",
+"lien": "https://www.publicsenat.fr/actualites/politique/a-lehpad-comment-peut-on-etre-communiste-aujourdhui-fabien-roussel-face-aux-questions-des-residents",
+"date": 1796882400000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget 2027 : pas d’accord entre députés et sénateurs, un nouveau 49.3 se profile à l’Assemblée",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-pas-daccord-entre-deputes-et-senateurs-un-nouveau-49-3-se-profile-a-lassemblee",
+"date": 1796851844000,
+"source": "Public Sénat"
+},
 {
 "titre": "APL, retraites, fonctionnaires… Que contient le budget adopté par le Sénat pour 2027 ?",
 "lien": "https://www.publicsenat.fr/actualites/parlementaire/apl-retraites-fonctionnaires-que-contient-le-budget-adopte-par-le-senat-pour-2027",
@@ -55,27 +73,21 @@
 "lien": "https://www.publicsenat.fr/emission/documentaire/celui-qui-voulait-devenir-le-meilleur-berger-du-monde-e0",
 "date": 1796830865000,
 "source": "Public Sénat"
-},
-{
-"titre": "Budget 2027 : « Quoi qu’il m’arrive, merci »… Sébastien Lecornu laisse planer le suspense sur son avenir à Matignon",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/budget-2027-quoi-quil-marrive-merci-sebastien-lecornu-laisse-planer-le-suspense-sur-son-avenir-a-matignon",
-"date": 1796828897000,
-"source": "Public Sénat"
-},
-{
-"titre": "En cas de guerre, « comment nos concitoyens s’organiseraient et survivraient ? » : un rapport choc du Sénat alerte sur les « nombreuses défaillances » de la résilience du pays",
-"lien": "https://www.publicsenat.fr/actualites/international/en-cas-de-guerre-comment-nos-concitoyens-sorganiseraient-et-survivraient-un-rapport-choc-du-senat-alerte-sur-les-nombreuses-defaillances",
-"date": 1796827747000,
-"source": "Public Sénat"
-},
-{
-"titre": "« Pas de diplôme au rabais, pas d’étudiant abandonné » : France Universités fixe sa ligne pour sortir de la crise étudiante",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/pas-de-diplome-au-rabais-pas-detudiant-abandonne-france-universites-fixe-sa-ligne-pour-sortir-de-la-crise-etudiante",
-"date": 1796823174000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "Présidentielle 2027: Les Écologistes votent jusqu'à dimanche pour valider l'accord avec La France insoumise",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-votent-jusqu-a-dimanche-pour-valider-l-accord-avec",
+"date": 1796893200000,
+"source": "LCP"
+},
+{
+"titre": "Mediapart accuse les comptes Facebook de Jean-Luc Mélenchon d'avoir partagé des publications antisémites",
+"lien": "https://lcp.fr/actualites/mediapart-accuse-les-comptes-facebook-de-jean-luc-melenchon-d-avoir-partage-des",
+"date": 1796890800000,
+"source": "LCP"
+},
 {
 "titre": "Présidentielle 2027: David Lisnard veut-il, ou non, privatiser la Sécurité sociale?",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-david-lisnard-veut-il-ou-non-privatiser-la-securite-sociale-446580",
@@ -89,8 +101,8 @@
 "source": "LCP"
 },
 {
-"titre": "Violences sexuelles: vers l'adoption définitive d'une loi pour avertir les victimes avant la sortie de prison de leur agresseur",
-"lien": "https://lcp.fr/actualites/violences-sexuelles-vers-l-adoption-definitive-d-une-loi-pour-avertir-les-victimes-avant",
+"titre": "Violences sexistes et sexuelles: vers l'adoption définitive d'une loi pour avertir les victimes avant la sortie de prison de leur agresseur",
+"lien": "https://lcp.fr/actualites/violences-sexistes-et-sexuelles-vers-l-adoption-definitive-d-une-loi-pour-avertir-les",
 "date": 1796844600000,
 "source": "LCP"
 },
@@ -134,18 +146,6 @@
 "titre": "Lycéens, retraités, agriculteurs… qui bénéficie des derniers ajustements du budget du gouvernement?",
 "lien": "https://lcp.fr/actualites/lyceens-retraites-agriculteurs-qui-beneficie-des-derniers-ajustements-du-budget-du",
 "date": 1796806680000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: après le recours au 49.3, Marine Le Pen met la pression sur le gouvernement au sujet de l'abattement fiscal des retraités",
-"lien": "https://lcp.fr/actualites/budget-2027-apres-le-recours-au-493-marine-le-pen-met-la-pression-sur-le-gouvernement-au",
-"date": 1796766900000,
-"source": "LCP"
-},
-{
-"titre": "Après le 49.3, Yaël Braun-Pivet appelle à la \"responsabilité\" pour ne pas censurer le gouvernement afin de doter la France d'un budget",
-"lien": "https://lcp.fr/actualites/apres-le-493-yael-braun-pivet-appelle-a-la-responsabilite-pour-ne-pas-censurer-le",
-"date": 1796764500000,
 "source": "LCP"
 }
 ]
