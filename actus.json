@@ -1,7 +1,25 @@
 {
-"maj": 1796898130357,
+"maj": 1796904432935,
 "sources": {
 "Public Sénat": [
+{
+"titre": "« Mamans solos » : le Sénat adopte un allègement fiscal sur les pensions alimentaires",
+"lien": "https://www.publicsenat.fr/actualites/societe/mamans-solos-le-senat-adopte-un-allegement-fiscal-sur-les-pensions-alimentaires",
+"date": 1796900508000,
+"source": "Public Sénat"
+},
+{
+"titre": "Posts antisémites relayés par le compte Facebook de Jean-Luc Mélenchon : Eric Coquerel affirme qu’il s’agit « d’erreurs »",
+"lien": "https://www.publicsenat.fr/actualites/politique/posts-antisemites-relayes-par-le-compte-facebook-de-jean-luc-melenchon-eric-coquerel-affirme-quil-sagit-derreurs",
+"date": 1796894985000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget : « Si le gouvernement tombe au cours de l’examen du budget, vous verrez qu’il y aura les ordonnances le 18 décembre », prédit Eric Coquerel",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-si-le-gouvernement-tombe-au-cours-de-lexamen-du-budget-vous-verrez-quil-y-aura-les-ordonnances-le-18-decembre-predit-eric-coquerel",
+"date": 1796893248000,
+"source": "Public Sénat"
+},
 {
 "titre": "Ginette Kolinka, survivante d’Auschwitz-Birkenau, est morte à 101 ans",
 "lien": "https://www.publicsenat.fr/actualites/societe/ginette-kolinka-survivante-dauschwitz-birkenau-est-morte-a-101-ans",
@@ -55,27 +73,15 @@
 "lien": "https://www.publicsenat.fr/actualites/economie/negociations-commerciales-entre-distributeurs-et-industriels-on-est-un-amortisseur-de-linflation-en-france-assure-thierry-cotillard-le-president-du-groupement-les-mousquetair",
 "date": 1796832924000,
 "source": "Public Sénat"
-},
-{
-"titre": "Mouvement lycéen et étudiant : « Pourquoi aura-t-il fallu une crise et la menace d’une censure pour que le gouvernement agisse ? »",
-"lien": "https://www.publicsenat.fr/actualites/politique/mouvement-lyceen-et-etudiant-pourquoi-aura-t-il-fallu-une-crise-et-la-menace-dune-censure-pour-que-le-gouvernement-agisse-interroge-colombe-brossel",
-"date": 1796832710000,
-"source": "Public Sénat"
-},
-{
-"titre": "Documentaire — Le Goncourt des détenus",
-"lien": "https://www.publicsenat.fr/emission/documentaire/le-goncourt-des-detenus-e0",
-"date": 1796830866000,
-"source": "Public Sénat"
-},
-{
-"titre": "Documentaire — Celui qui voulait devenir le meilleur berger du monde",
-"lien": "https://www.publicsenat.fr/emission/documentaire/celui-qui-voulait-devenir-le-meilleur-berger-du-monde-e0",
-"date": 1796830865000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "Présidentielle 2027: jusqu'à quand les dates de l'élection peuvent-elles être modifiées?",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-jusqu-a-quand-les-dates-de-l-election-peuvent-elles-etre-modifiees",
+"date": 1796899080000,
+"source": "LCP"
+},
 {
 "titre": "Présidentielle 2027: Les Écologistes votent jusqu'à dimanche pour valider l'accord avec La France insoumise",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-votent-jusqu-a-dimanche-pour-valider-l-accord-avec",
@@ -140,12 +146,6 @@
 "titre": "Emmanuel Macron demande de \"nouvelles consultations\" sur les dates de l'élection présidentielle",
 "lien": "https://lcp.fr/actualites/emmanuel-macron-demande-de-nouvelles-consultations-sur-les-dates-de-l-election",
 "date": 1796812800000,
-"source": "LCP"
-},
-{
-"titre": "Lycéens, retraités, agriculteurs… qui bénéficie des derniers ajustements du budget du gouvernement?",
-"lien": "https://lcp.fr/actualites/lyceens-retraites-agriculteurs-qui-beneficie-des-derniers-ajustements-du-budget-du",
-"date": 1796806680000,
 "source": "LCP"
 }
 ]
