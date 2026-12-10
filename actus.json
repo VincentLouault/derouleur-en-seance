@@ -1,5 +1,5 @@
 {
-"maj": 1796876015763,
+"maj": 1796882875091,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Présidentielle 2027: David Lisnard veut-il, ou non, privatiser la Sécurité sociale?",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-david-lisnard-veut-il-ou-non-privatiser-la-securite-sociale-446580",
+"date": 1796880900000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: vers un nouveau 49.3 après l'échec des négociations entre députés et sénateurs sur le budget de l'État",
 "lien": "https://lcp.fr/actualites/budget-2027-vers-un-nouveau-493-apres-l-echec-des-negociations-entre-deputes-et",
 "date": 1796855700000,
@@ -140,12 +146,6 @@
 "titre": "Après le 49.3, Yaël Braun-Pivet appelle à la \"responsabilité\" pour ne pas censurer le gouvernement afin de doter la France d'un budget",
 "lien": "https://lcp.fr/actualites/apres-le-493-yael-braun-pivet-appelle-a-la-responsabilite-pour-ne-pas-censurer-le",
 "date": 1796764500000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: comment le gouvernement a fait de la \"réversibilité\" un argument de la non-censure",
-"lien": "https://lcp.fr/actualites/budget-2027-comment-le-gouvernement-a-fait-de-la-reversibilite-un-argument-de-la-non",
-"date": 1796755740000,
 "source": "LCP"
 }
 ]
