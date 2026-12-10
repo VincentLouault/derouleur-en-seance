@@ -1,5 +1,5 @@
 {
-"maj": 1796922996739,
+"maj": 1796928445073,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: abattement fiscal de 10% en faveur des retraités, de quoi parle-t-on?",
+"lien": "https://lcp.fr/actualites/budget-2027-abattement-fiscal-de-10-en-faveur-des-retraites-de-quoi-parle-t-on-446631",
+"date": 1796925720000,
+"source": "LCP"
+},
+{
+"titre": "Rénovation énergétique des logements: les députés approuvent un texte visant à faciliter le financement des travaux",
+"lien": "https://lcp.fr/actualites/renovation-energetique-des-logements-les-deputes-approuvent-un-texte-visant-a-faciliter",
+"date": 1796923020000,
+"source": "LCP"
+},
+{
 "titre": "Cybersécurité: vers l'adoption définitive du projet de loi \"cyber résilience\"",
 "lien": "https://lcp.fr/actualites/cybersecurite-vers-l-adoption-definitive-du-projet-de-loi-cyber-resilience-446624",
 "date": 1796917320000,
@@ -134,18 +146,6 @@
 "titre": "Affaire libyenne: le policier qui révèle les coulisses de l'enquête sur Nicolas Sarkozy visé par une enquête administrative",
 "lien": "https://lcp.fr/actualites/affaire-libyenne-le-policier-qui-revele-les-coulisses-de-l-enquete-sur-nicolas-sarkozy",
 "date": 1796838360000,
-"source": "LCP"
-},
-{
-"titre": "Motions de censure sur le budget de la Sécu: date d'examen, conditions pour renverser le gouvernement, scénarios possibles... LCP vous dit tout",
-"lien": "https://lcp.fr/actualites/motions-de-censure-sur-le-budget-de-la-secu-date-d-examen-conditions-pour-renverser-le",
-"date": 1796831820000,
-"source": "LCP"
-},
-{
-"titre": "Aides publiques aux entreprises: deux députés pointent un manque de transparence et une efficacité mitigée malgré un coût important",
-"lien": "https://lcp.fr/actualites/aides-publiques-aux-entreprises-deux-deputes-pointent-un-manque-de-transparence-et-une",
-"date": 1796828580000,
 "source": "LCP"
 }
 ]
