@@ -1,5 +1,5 @@
 {
-"maj": 1796904432935,
+"maj": 1796911194767,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Cinéma: l'aide du CNC pourra être retirée automatiquement si des violences sexuelles ont eu lieu sur le tournage",
+"lien": "https://lcp.fr/actualites/cinema-l-aide-du-cnc-pourra-etre-retiree-automatiquement-si-des-violences-sexuelles-ont",
+"date": 1796908800000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle 2027: jusqu'à quand les dates de l'élection peuvent-elles être modifiées?",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-jusqu-a-quand-les-dates-de-l-election-peuvent-elles-etre-modifiees",
 "date": 1796899080000,
@@ -140,12 +146,6 @@
 "titre": "En quoi consiste la motion de censure \"constructive\" que vont défendre Les Démocrates ce jeudi?",
 "lien": "https://lcp.fr/actualites/en-quoi-consiste-la-motion-de-censure-constructive-que-vont-defendre-les-democrates-ce",
 "date": 1796817360000,
-"source": "LCP"
-},
-{
-"titre": "Emmanuel Macron demande de \"nouvelles consultations\" sur les dates de l'élection présidentielle",
-"lien": "https://lcp.fr/actualites/emmanuel-macron-demande-de-nouvelles-consultations-sur-les-dates-de-l-election",
-"date": 1796812800000,
 "source": "LCP"
 }
 ]
