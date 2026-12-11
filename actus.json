@@ -1,5 +1,5 @@
 {
-"maj": 1796980660110,
+"maj": 1796986885391,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Budget de la Sécurité sociale: une première motion de censure de gauche rejetée par l'Assemblée nationale",
+"lien": "https://lcp.fr/actualites/budget-de-la-securite-sociale-une-premiere-motion-de-censure-de-gauche-rejetee-par-l",
+"date": 1796985360000,
+"source": "LCP"
+},
+{
+"titre": "Pourquoi la gauche a-t-elle déposé deux motions de censure plutôt qu'une seule?",
+"lien": "https://lcp.fr/actualites/pourquoi-la-gauche-a-t-elle-depose-deux-motions-de-censure-plutot-qu-une-seule-446656",
+"date": 1796983260000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: Sébastien Lecornu prévoit un effort supplémentaire de quatre milliards d'euros d'économies",
 "lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-prevoit-un-effort-supplementaire-de-quatre-milliards-d",
 "date": 1796977980000,
@@ -134,18 +146,6 @@
 "titre": "Présidentielle 2027: jusqu'à quand les dates de l'élection peuvent-elles être modifiées?",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-jusqu-a-quand-les-dates-de-l-election-peuvent-elles-etre-modifiees",
 "date": 1796899080000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: Les Écologistes votent jusqu'à dimanche pour valider l'accord avec La France insoumise",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-votent-jusqu-a-dimanche-pour-valider-l-accord-avec",
-"date": 1796893200000,
-"source": "LCP"
-},
-{
-"titre": "Mediapart accuse les comptes Facebook de Jean-Luc Mélenchon d'avoir partagé des publications antisémites",
-"lien": "https://lcp.fr/actualites/mediapart-accuse-les-comptes-facebook-de-jean-luc-melenchon-d-avoir-partage-des",
-"date": 1796890800000,
 "source": "LCP"
 }
 ]
