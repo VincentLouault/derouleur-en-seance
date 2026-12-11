@@ -1,5 +1,5 @@
 {
-"maj": 1796992455435,
+"maj": 1796999359017,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "Amendement déposé puis retiré du RN sur les retraités: qu'est-ce qu'un \"amendement de repli\"?",
+"lien": "https://lcp.fr/actualites/amendement-depose-puis-retire-du-rn-sur-les-retraites-qu-est-ce-qu-un-amendement-de",
+"date": 1796997780000,
+"source": "LCP"
+},
+{
+"titre": "Budget de la Sécu: la gauche dépose deux nouvelles motions de censure, en réponse au déclenchement d'un nouveau 49.3",
+"lien": "https://lcp.fr/actualites/budget-de-la-secu-la-gauche-depose-deux-nouvelles-motions-de-censure-en-reponse-au",
+"date": 1796997240000,
+"source": "LCP"
+},
+{
+"titre": "Le député LFI Sébastien Delogu condamné à deux ans de prison avec sursis",
+"lien": "https://lcp.fr/actualites/le-depute-lfi-sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-446687",
+"date": 1796997060000,
+"source": "LCP"
+},
+{
 "titre": "Budget de la Sécu: qui a voté, ou pas, les motions de censure de la gauche, rejetées par l'Assemblée nationale?",
 "lien": "https://lcp.fr/actualites/budget-de-la-secu-qui-a-vote-ou-pas-les-motions-de-censure-de-la-gauche-rejetees-par-l",
 "date": 1796990340000,
@@ -128,24 +146,6 @@
 "titre": "Budget 2027: abattement fiscal de 10% en faveur des retraités, de quoi parle-t-on?",
 "lien": "https://lcp.fr/actualites/budget-2027-abattement-fiscal-de-10-en-faveur-des-retraites-de-quoi-parle-t-on-446631",
 "date": 1796925720000,
-"source": "LCP"
-},
-{
-"titre": "Rénovation énergétique des logements: les députés approuvent un texte visant à faciliter le financement des travaux",
-"lien": "https://lcp.fr/actualites/renovation-energetique-des-logements-les-deputes-approuvent-un-texte-visant-a-faciliter",
-"date": 1796923020000,
-"source": "LCP"
-},
-{
-"titre": "Cybersécurité: vers l'adoption définitive du projet de loi \"cyber résilience\"",
-"lien": "https://lcp.fr/actualites/cybersecurite-vers-l-adoption-definitive-du-projet-de-loi-cyber-resilience-446624",
-"date": 1796917320000,
-"source": "LCP"
-},
-{
-"titre": "Cinéma: l'aide du CNC pourra être retirée automatiquement si des violences sexuelles ont eu lieu sur le tournage",
-"lien": "https://lcp.fr/actualites/cinema-l-aide-du-cnc-pourra-etre-retiree-automatiquement-si-des-violences-sexuelles-ont",
-"date": 1796908800000,
 "source": "LCP"
 }
 ]
