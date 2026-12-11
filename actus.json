@@ -1,5 +1,5 @@
 {
-"maj": 1796973353785,
+"maj": 1796980660110,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: Sébastien Lecornu prévoit un effort supplémentaire de quatre milliards d'euros d'économies",
+"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-prevoit-un-effort-supplementaire-de-quatre-milliards-d",
+"date": 1796977980000,
+"source": "LCP"
+},
+{
+"titre": "Procès du RN: Marine Le Pen pourrait être fixée sur son pourvoi début avril, selon la Cour de cassation",
+"lien": "https://lcp.fr/actualites/proces-du-rn-marine-le-pen-pourrait-etre-fixee-sur-son-pourvoi-debut-avril-selon-la-cour",
+"date": 1796975520000,
+"source": "LCP"
+},
+{
+"titre": "Budget 2027: horaires, motions de censure, 49.3… Le programme d'une journée décisive à l'Assemblée nationale",
+"lien": "https://lcp.fr/actualites/budget-2027-horaires-motions-de-censure-493-le-programme-d-une-journee-decisive-a-l",
+"date": 1796974560000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle 2027: Edouard Philippe veut des \"votations annuelles\" pour consulter les Français",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-veut-des-votations-annuelles-pour-consulter-les",
 "date": 1796969100000,
@@ -128,24 +146,6 @@
 "titre": "Mediapart accuse les comptes Facebook de Jean-Luc Mélenchon d'avoir partagé des publications antisémites",
 "lien": "https://lcp.fr/actualites/mediapart-accuse-les-comptes-facebook-de-jean-luc-melenchon-d-avoir-partage-des",
 "date": 1796890800000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: David Lisnard veut-il, ou non, privatiser la Sécurité sociale?",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-david-lisnard-veut-il-ou-non-privatiser-la-securite-sociale-446580",
-"date": 1796880900000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: vers un nouveau 49.3 après l'échec des négociations entre députés et sénateurs sur le budget de l'État",
-"lien": "https://lcp.fr/actualites/budget-2027-vers-un-nouveau-493-apres-l-echec-des-negociations-entre-deputes-et",
-"date": 1796855700000,
-"source": "LCP"
-},
-{
-"titre": "Violences sexistes et sexuelles: vers l'adoption définitive d'une loi pour avertir les victimes avant la sortie de prison de leur agresseur",
-"lien": "https://lcp.fr/actualites/violences-sexistes-et-sexuelles-vers-l-adoption-definitive-d-une-loi-pour-avertir-les",
-"date": 1796844600000,
 "source": "LCP"
 }
 ]
