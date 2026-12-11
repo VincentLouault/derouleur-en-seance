@@ -1,5 +1,5 @@
 {
-"maj": 1796967302513,
+"maj": 1796973353785,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Présidentielle 2027: Edouard Philippe veut des \"votations annuelles\" pour consulter les Français",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-veut-des-votations-annuelles-pour-consulter-les",
+"date": 1796969100000,
+"source": "LCP"
+},
+{
+"titre": "Proportionnelle pour les législatives: comment la proposition de Raphaël Glucksmann pourrait-elle être mise en œuvre?",
+"lien": "https://lcp.fr/actualites/proportionnelle-pour-les-legislatives-comment-la-proposition-de-raphael-glucksmann",
+"date": 1796967900000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: abattement fiscal de 10% en faveur des retraités, de quoi parle-t-on?",
 "lien": "https://lcp.fr/actualites/budget-2027-abattement-fiscal-de-10-en-faveur-des-retraites-de-quoi-parle-t-on-446631",
 "date": 1796925720000,
@@ -134,18 +146,6 @@
 "titre": "Violences sexistes et sexuelles: vers l'adoption définitive d'une loi pour avertir les victimes avant la sortie de prison de leur agresseur",
 "lien": "https://lcp.fr/actualites/violences-sexistes-et-sexuelles-vers-l-adoption-definitive-d-une-loi-pour-avertir-les",
 "date": 1796844600000,
-"source": "LCP"
-},
-{
-"titre": "Protection de l'enfance: ce que prévoit le projet de loi en passe d'être définitivement adopté après le vote des députés",
-"lien": "https://lcp.fr/actualites/protection-de-l-enfance-ce-que-prevoit-le-projet-de-loi-en-passe-d-etre-definitivement",
-"date": 1796839140000,
-"source": "LCP"
-},
-{
-"titre": "Affaire libyenne: le policier qui révèle les coulisses de l'enquête sur Nicolas Sarkozy visé par une enquête administrative",
-"lien": "https://lcp.fr/actualites/affaire-libyenne-le-policier-qui-revele-les-coulisses-de-l-enquete-sur-nicolas-sarkozy",
-"date": 1796838360000,
 "source": "LCP"
 }
 ]
