@@ -1,5 +1,5 @@
 {
-"maj": 1796986885391,
+"maj": 1796992455435,
 "sources": {
 "Public Sénat": [
 {
@@ -77,8 +77,14 @@
 ],
 "LCP": [
 {
-"titre": "Budget de la Sécurité sociale: une première motion de censure de gauche rejetée par l'Assemblée nationale",
-"lien": "https://lcp.fr/actualites/budget-de-la-securite-sociale-une-premiere-motion-de-censure-de-gauche-rejetee-par-l",
+"titre": "Budget de la Sécu: qui a voté, ou pas, les motions de censure de la gauche, rejetées par l'Assemblée nationale?",
+"lien": "https://lcp.fr/actualites/budget-de-la-secu-qui-a-vote-ou-pas-les-motions-de-censure-de-la-gauche-rejetees-par-l",
+"date": 1796990340000,
+"source": "LCP"
+},
+{
+"titre": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
+"lien": "https://lcp.fr/actualites/budget-de-la-secu-les-motions-de-censure-de-gauche-rejetees-par-l-assemblee-sebastien",
 "date": 1796985360000,
 "source": "LCP"
 },
@@ -140,12 +146,6 @@
 "titre": "Cinéma: l'aide du CNC pourra être retirée automatiquement si des violences sexuelles ont eu lieu sur le tournage",
 "lien": "https://lcp.fr/actualites/cinema-l-aide-du-cnc-pourra-etre-retiree-automatiquement-si-des-violences-sexuelles-ont",
 "date": 1796908800000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: jusqu'à quand les dates de l'élection peuvent-elles être modifiées?",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-jusqu-a-quand-les-dates-de-l-election-peuvent-elles-etre-modifiees",
-"date": 1796899080000,
 "source": "LCP"
 }
 ]
