@@ -1,5 +1,5 @@
 {
-"maj": 1797010869110,
+"maj": 1797015361487,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: \"la perspective d'une crise financière est à cette heure écartée\", se félicite Sébastien Lecornu, après la non-censure annoncée du RN",
+"lien": "https://lcp.fr/actualites/budget-2027-la-perspective-d-une-crise-financiere-est-a-cette-heure-ecartee-se-felicite",
+"date": 1797009840000,
+"source": "LCP"
+},
+{
 "titre": "Budget de l'État: \"pas de raison de censurer\", annonce le député Jean-Philippe Tanguy (RN)",
 "lien": "https://lcp.fr/actualites/budget-de-l-etat-pas-de-raison-de-censurer-annonce-le-depute-jean-philippe-tanguy-rn",
 "date": 1797006000000,
@@ -140,12 +146,6 @@
 "titre": "Présidentielle 2027: Edouard Philippe veut des \"votations annuelles\" pour consulter les Français",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-veut-des-votations-annuelles-pour-consulter-les",
 "date": 1796969100000,
-"source": "LCP"
-},
-{
-"titre": "Proportionnelle pour les législatives: comment la proposition de Raphaël Glucksmann pourrait-elle être mise en œuvre?",
-"lien": "https://lcp.fr/actualites/proportionnelle-pour-les-legislatives-comment-la-proposition-de-raphael-glucksmann",
-"date": 1796967900000,
 "source": "LCP"
 }
 ]
