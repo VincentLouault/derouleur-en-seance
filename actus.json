@@ -1,5 +1,5 @@
 {
-"maj": 1797056096727,
+"maj": 1797062608893,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budget européen: pourquoi les 27 pays de l'Union européenne peinent à s'accorder",
+"lien": "https://lcp.fr/actualites/budget-europeen-pourquoi-les-27-pays-de-l-union-europeenne-peinent-a-s-accorder-446705",
+"date": 1797059100000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: \"la perspective d'une crise financière est à cette heure écartée\", se félicite Sébastien Lecornu, après la non-censure annoncée du RN",
 "lien": "https://lcp.fr/actualites/budget-2027-la-perspective-d-une-crise-financiere-est-a-cette-heure-ecartee-se-felicite",
 "date": 1797009840000,
@@ -140,12 +146,6 @@
 "titre": "Budget 2027: horaires, motions de censure, 49.3… Le programme d'une journée décisive à l'Assemblée nationale",
 "lien": "https://lcp.fr/actualites/budget-2027-horaires-motions-de-censure-493-le-programme-d-une-journee-decisive-a-l",
 "date": 1796974560000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: Edouard Philippe veut des \"votations annuelles\" pour consulter les Français",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-veut-des-votations-annuelles-pour-consulter-les",
-"date": 1796969100000,
 "source": "LCP"
 }
 ]
