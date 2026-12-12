@@ -1,7 +1,13 @@
 {
-"maj": 1797044823476,
+"maj": 1797050517522,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Sens Public — Sens Public",
+"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-e83",
+"date": 1797011543000,
+"source": "Public Sénat"
+},
 {
 "titre": "David Lisnard veut étendre la déchéance de nationalité à certains actes de délinquance : « Une rupture conceptuelle majeure », alerte le juriste Nicolas Hervieu",
 "lien": "https://www.publicsenat.fr/actualites/politique/david-lisnard-veut-etendre-la-decheance-de-nationalite-a-certains-actes-de-delinquance-une-rupture-conceptuelle-majeure-alerte-le-juriste-nicolas-hervieu",
@@ -66,12 +72,6 @@
 "titre": "Budget 2027 : le RN, nouveau « faiseur de roi » budgétaire de Sébastien Lecornu ?",
 "lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-rn-nouveau-faiseur-de-roi-budgetaire-de-sebastien-lecornu",
 "date": 1796921907000,
-"source": "Public Sénat"
-},
-{
-"titre": "Affaire Lyhanna : « Ce qui est inacceptable, c’est que le parquet était à 100 % de ses effectifs », explique Gérald Darmanin",
-"lien": "https://www.publicsenat.fr/actualites/institutions/affaire-lyhanna-ce-qui-est-inacceptable-cest-que-le-parquet-etait-a-100-de-ses-effectifs-explique-gerald-darmanin",
-"date": 1796918992000,
 "source": "Public Sénat"
 }
 ],
