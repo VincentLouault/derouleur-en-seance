@@ -1,5 +1,5 @@
 {
-"maj": 1797193486682,
+"maj": 1797197629677,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "A Lyon, David Lisnard fait le plein et veut faire \"voler en éclats\" le scénario d'un duel Le Pen-Mélenchon",
+"lien": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
+"date": 1797194460000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle 2027: les Écologistes approuvent leur accord de coalition avec La France insoumise à 67%",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-approuvent-leur-accord-de-coalition-avec-la-france",
 "date": 1797152940000,
@@ -140,12 +146,6 @@
 "titre": "Budget 2027: Sébastien Lecornu prévoit un effort supplémentaire de quatre milliards d'euros d'économies",
 "lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-prevoit-un-effort-supplementaire-de-quatre-milliards-d",
 "date": 1796977980000,
-"source": "LCP"
-},
-{
-"titre": "Procès du RN: Marine Le Pen pourrait être fixée sur son pourvoi début avril, selon la Cour de cassation",
-"lien": "https://lcp.fr/actualites/proces-du-rn-marine-le-pen-pourrait-etre-fixee-sur-son-pourvoi-debut-avril-selon-la-cour",
-"date": 1796975520000,
 "source": "LCP"
 }
 ]
