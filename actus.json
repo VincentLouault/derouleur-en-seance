@@ -1,5 +1,5 @@
 {
-"maj": 1797152223787,
+"maj": 1797157704796,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Présidentielle 2027: les Écologistes approuvent leur accord de coalition avec La France insoumise à 67%",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-approuvent-leur-accord-de-coalition-avec-la-france",
+"date": 1797152940000,
+"source": "LCP"
+},
+{
 "titre": "Budget européen: pourquoi les 27 pays de l'Union européenne peinent à s'accorder",
 "lien": "https://lcp.fr/actualites/budget-europeen-pourquoi-les-27-pays-de-l-union-europeenne-peinent-a-s-accorder-446705",
 "date": 1797059100000,
@@ -140,12 +146,6 @@
 "titre": "Procès du RN: Marine Le Pen pourrait être fixée sur son pourvoi début avril, selon la Cour de cassation",
 "lien": "https://lcp.fr/actualites/proces-du-rn-marine-le-pen-pourrait-etre-fixee-sur-son-pourvoi-debut-avril-selon-la-cour",
 "date": 1796975520000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: horaires, motions de censure, 49.3… Le programme d'une journée décisive à l'Assemblée nationale",
-"lien": "https://lcp.fr/actualites/budget-2027-horaires-motions-de-censure-493-le-programme-d-une-journee-decisive-a-l",
-"date": 1796974560000,
 "source": "LCP"
 }
 ]
