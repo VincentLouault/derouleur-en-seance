@@ -1,7 +1,13 @@
 {
-"maj": 1797223756197,
+"maj": 1797231315072,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Un tiers seulement des établissements scolaires réalisent l’ensemble des séances d’éducation à la vie affective et relationnelle, imposées par la loi de 2001",
+"lien": "https://www.publicsenat.fr/actualites/education/un-tiers-seulement-des-etablissements-scolaires-realisent-lensemble-des-seances-deducation-a-la-vie-affective-et-relationnelle-imposees-par-la-loi-de-2001",
+"date": 1797228000000,
+"source": "Public Sénat"
+},
 {
 "titre": "Pourvu que ça dure — Pourvu que ça dure",
 "lien": "https://www.publicsenat.fr/emission/pourvu-que-ca-dure/pourvu-que-ca-dure-e8",
@@ -66,12 +72,6 @@
 "titre": "Présidentielle 2027 : le calendrier judiciaire de Marine Le Pen laisse au Conseil constitutionnel le soin de trancher la question de son inéligibilité",
 "lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pen-laisse-au-conseil-constitutionnel-le-soin-de-trancher-la-question-de-son-ineligibilite",
 "date": 1797002649000,
-"source": "Public Sénat"
-},
-{
-"titre": "Bonjour chez vous ! — BONJOUR CHEZ VOUS 26/12/14 Lu P3",
-"lien": "https://www.publicsenat.fr/emission/bonjour-chez-vous/bonjour-chez-vous-26-12-14-lu-p3-e0",
-"date": 1796990451000,
 "source": "Public Sénat"
 }
 ],
