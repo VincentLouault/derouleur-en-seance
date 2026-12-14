@@ -1,5 +1,5 @@
 {
-"maj": 1797241025200,
+"maj": 1797248313726,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "Budget de la Sécu: les deux motions de censure de gauche repoussées, un nouveau 49.3 déclenché par le gouvernement",
+"lien": "https://lcp.fr/actualites/budget-de-la-secu-les-deux-motions-de-censure-de-gauche-repoussees-un-nouveau-493",
+"date": 1797245640000,
+"source": "LCP"
+},
+{
+"titre": "Budget 2027: entre 49.3 et motions de censure, quel calendrier pour la fin de la séquence budgétaire?",
+"lien": "https://lcp.fr/actualites/budget-2027-entre-493-et-motions-de-censure-quel-calendrier-pour-la-fin-de-la-sequence",
+"date": 1797241140000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle 2027: vers un scrutin avancé d'une semaine? Le gouvernement relance les consultations",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-vers-un-scrutin-avance-d-une-semaine-le-gouvernement-relance-les",
 "date": 1797234600000,
@@ -134,18 +146,6 @@
 "titre": "Budget de la Sécu: qui a voté, ou pas, les motions de censure de la gauche, rejetées par l'Assemblée nationale?",
 "lien": "https://lcp.fr/actualites/budget-de-la-secu-qui-a-vote-ou-pas-les-motions-de-censure-de-la-gauche-rejetees-par-l",
 "date": 1796990340000,
-"source": "LCP"
-},
-{
-"titre": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
-"lien": "https://lcp.fr/actualites/budget-de-la-secu-les-motions-de-censure-de-gauche-rejetees-par-l-assemblee-sebastien",
-"date": 1796985360000,
-"source": "LCP"
-},
-{
-"titre": "Pourquoi la gauche a-t-elle déposé deux motions de censure plutôt qu'une seule?",
-"lien": "https://lcp.fr/actualites/pourquoi-la-gauche-a-t-elle-depose-deux-motions-de-censure-plutot-qu-une-seule-446656",
-"date": 1796983260000,
 "source": "LCP"
 }
 ]
