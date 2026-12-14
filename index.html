@@ -1531,7 +1531,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
 })(typeof window !== "undefined" ? window : this);
 
 </script>
-<script>window.DEROULEUR_BUILD = "20261207113445";</script>
+<script>window.DEROULEUR_BUILD = "20261214151346";</script>
 <script>
 /* Version « suit En séance » : lit chaque jour l'accueil de l'application « En séance »
    (senat.fr/enseance/textes/AAAAMMJJ.html), repère les textes du jour et affiche
@@ -2229,6 +2229,165 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     // (particule : « M. Albéric de MONTGOLFIER » dans la liste, « M. Albéric DE MONTGOLFIER » au sommaire du direct)
     return m.length ? m[0].replace(/[’']/g, "'").replace(/^(?:DE|DU|DES|D')\s*(?=\S)/, "") : "";
   }
+
+  /* ---------- Dérouleurs de la Direction de la Séance (RTF / DOCX) : orateurs inscrits ----------
+     https://www.senat.fr/travaux-parlementaires/seance-publique/derouleurs.html — sert à compléter les prises de
+     parole absentes de « En séance » (ex. commissions mixtes paritaires). */
+  // RTF -> texte (lignes) : groupes de destination ignorés, \par/\line/\cell/\row -> sauts, \'hh en cp1252, \uN
+  function rtfTexte(src) {
+    var CP = { 128: "€", 130: "‚", 131: "ƒ", 132: "„", 133: "…", 134: "†", 135: "‡", 136: "ˆ", 137: "‰", 138: "Š", 139: "‹", 140: "Œ", 142: "Ž", 145: "‘", 146: "’", 147: "“", 148: "”", 149: "•", 150: "–", 151: "—", 152: "˜", 153: "™", 154: "š", 155: "›", 156: "œ", 158: "ž", 159: "Ÿ" };
+    var out = [], pile = [], ignore = false, uc = 1, sauter = 0, i = 0, n = src.length;
+    var IGN = /^(fonttbl|colortbl|stylesheet|info|listtable|listoverridetable|rsidtbl|generator|xmlnstbl|mmathPr|themedata|colorschememapping|datastore|latentstyles|pgdsctbl|filetbl|revtbl|header|footer|headerl|headerr|footerl|footerr|pict|object|fldinst|nonshppict|shp|shpinst|sp|sv|sn|bkmkstart|bkmkend|wgrffmtfilter|defchp|defpap|pnseclvl|listtext|pntext|pntxtb|pntxta|xe|tc|tcn|fldrslt__)$/;
+    while (i < n) {
+      var c = src[i];
+      if (c === "{") { pile.push({ ignore: ignore, uc: uc }); i++; if (src.substr(i, 2) === "\\*") ignore = true; continue; }
+      if (c === "}") { var p = pile.pop() || { ignore: false, uc: 1 }; ignore = p.ignore; uc = p.uc; i++; continue; }
+      if (c === "\\") {
+        var d = src[i + 1];
+        if (d === "'") { var code = parseInt(src.substr(i + 2, 2), 16); i += 4; if (sauter) { sauter--; continue; } if (!ignore) out.push(CP[code] || String.fromCharCode(code)); continue; }
+        if (d === "\\" || d === "{" || d === "}") { if (!ignore && !sauter) out.push(d); if (sauter) sauter--; i += 2; continue; }
+        if (d === "~") { if (!ignore) out.push(" "); i += 2; continue; }
+        if (d === "-" || d === "_") { i += 2; continue; }
+        if (d === "\n" || d === "\r") { if (!ignore) out.push("\n"); i += 2; continue; }
+        var m = /^\\([a-zA-Z]+)(-?\d+)? ?/.exec(src.substr(i, 40));
+        if (!m) { i++; continue; }
+        i += m[0].length;
+        var w = m[1], arg = m[2];
+        if (IGN.test(w)) { ignore = true; continue; }
+        if (ignore) continue;
+        if (w === "uc") { uc = +arg; continue; }
+        if (w === "u") { var v = +arg; if (v < 0) v += 65536; out.push(String.fromCharCode(v)); sauter = uc; continue; }
+        if (w === "par" || w === "line" || w === "row" || w === "sect" || w === "page") { out.push("\n"); continue; }
+        if (w === "cell") { out.push(" | "); continue; }
+        if (w === "tab") { out.push("\t"); continue; }
+        if (w === "emdash") { out.push("—"); continue; } if (w === "endash") { out.push("–"); continue; }
+        if (w === "lquote") { out.push("‘"); continue; } if (w === "rquote") { out.push("’"); continue; }
+        if (w === "ldblquote") { out.push("“"); continue; } if (w === "rdblquote") { out.push("”"); continue; }
+        continue;
+      }
+      if (c === "\r" || c === "\n") { i++; continue; }
+      if (sauter) { sauter--; i++; continue; }
+      if (!ignore) out.push(c);
+      i++;
+    }
+    return out.join("").split("\n").map(function (l) { return l.replace(/[ \t ]+/g, " ").trim(); }).filter(function (l) { return l && l !== "|"; });
+  }
+
+  // DOCX : lecture de word/document.xml (archive zip, méthode « deflate » décompressée par le navigateur)
+  function docxTexte(buf) {
+    var u8 = new Uint8Array(buf), dv = new DataView(buf), i = u8.length - 22;
+    while (i >= 0 && dv.getUint32(i, true) !== 0x06054b50) i--;
+    if (i < 0) return Promise.reject(new Error("zip"));
+    var nb = dv.getUint16(i + 10, true), off = dv.getUint32(i + 16, true);
+    for (var k = 0; k < nb; k++) {
+      var nl = dv.getUint16(off + 28, true), el = dv.getUint16(off + 30, true), cl = dv.getUint16(off + 32, true);
+      var nom = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nl));
+      if (nom === "word/document.xml") {
+        var meth = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true), loc = dv.getUint32(off + 42, true);
+        var deb = loc + 30 + dv.getUint16(loc + 26, true) + dv.getUint16(loc + 28, true), data = u8.subarray(deb, deb + csize);
+        var flux = meth === 0 ? new Response(data).body : new Response(data).body.pipeThrough(new DecompressionStream("deflate-raw"));
+        return new Response(flux).text().then(function (x) {
+          return x.split(/<\/w:p>/).map(function (pp) {
+            return pp.replace(/<w:tab\/>/g, "\t").replace(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>|<[^>]+>/g, function (m0, t) { return t || (m0 === "\t" ? "\t" : ""); })
+              .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/[ \t ]+/g, " ").trim();
+          }).filter(Boolean);
+        });
+      }
+      off += 46 + nl + el + cl;
+    }
+    return Promise.reject(new Error("document.xml"));
+  }
+  // Lignes d'un dérouleur → { numeros, maj, blocs: [{ titre, lignes: [{ nom, groupe, role, temps }], total }] }
+  function lireFicheDerouleur(lignes) {
+    var R = { numeros: [], maj: null, blocs: [], titre: "" }, bloc = null, dernier = null, finBloc = false, m, dansTitre = false, titreL = [];
+    var SECTION = /^(?:[IVX]+\.?\s*[–-]\s*)?(orateurs inscrits|discussion g[ée]n[ée]rale|explications? de vote(?: sur l'ensemble)?|motion[^0-9]*|questions orales|questions d'actualit[ée]|d[ée]bat\b.*|discussion des articles|vote sur .*|d[ée]claration du gouvernement.*)$/i;
+    lignes.forEach(function (l0) {
+      var l = l0.replace(/\s*\|\s*/g, " ").trim(); if (!l) return;
+      if (/^Direction de la S[ée]ance/i.test(l)) { dansTitre = true; return; }
+      if (!R.numeros.length && (m = l.match(/^\(n[°o]s?\s*([\d\s,]+(?:rapp\.\s*\d+)?)/i))) { R.numeros = (m[1].match(/\d+/g) || []).map(Number); dansTitre = false; R.titre = titreL.join(" ").replace(/\(PROC[ÉE]DURE ACC[ÉE]L[ÉE]R[ÉE]E\)/i, "").replace(/\s+/g, " ").trim(); return; }
+      if (dansTitre && !/^\d{1,2} \w+ \d{4}$/.test(l)) { titreL.push(l); return; }
+      if ((m = l.match(/Derni[èe]re mise [àa] jour\s*:\s*(.+)$/i))) { R.maj = m[1].trim(); return; }
+      if ((m = l.match(SECTION))) {
+        var t = m[1].replace(/\s+/g, " ");
+        if (/^orateurs inscrits$/i.test(t)) t = "Discussion générale";
+        t = t.charAt(0).toUpperCase() + t.slice(1).toLowerCase().replace(/gouvernement/g, "Gouvernement").replace(/sénat/g, "Sénat");
+        bloc = { titre: t, lignes: [], total: null }; R.blocs.push(bloc); dernier = null; finBloc = false; return;
+      }
+      if (!bloc) return;
+      if (/^_{3,}/.test(l)) { finBloc = true; dernier = null; return; }
+      if (finBloc) { if (/^\d+\s*[’']$/.test(l)) bloc.total = l.replace(/[’']/, "'"); return; }
+      if ((m = l.match(/^[-–•]?\s*((?:M\.|Mme|MM\.|Mmes)\s.+)$/))) {
+        var x = m[1], temps = "", grp = null, role = "";
+        var mt = x.match(/\s(\d+)\s*[’']\s*$/); if (mt) { temps = mt[1] + "'"; x = x.slice(0, mt.index).trim(); }
+        var mg = x.match(/\s*\(([^)]+)\)\s*$/); if (mg) { grp = mg[1].trim(); x = x.slice(0, mg.index).trim(); }
+        var c = x.indexOf(","); if (c > 0) { role = x.slice(c + 1).trim(); x = x.slice(0, c).trim(); }
+        dernier = { ordre: null, nom: x, groupe: grp ? acronyme(grp) : null, role: role, temps: temps };
+        bloc.lignes.push(dernier); return;
+      }
+      // suite du rôle sur la ligne suivante (« … du tourisme et du pouvoir d'achat »), avec un temps éventuel
+      if (dernier && dernier.role && !/^n°/i.test(l)) {
+        var mt2 = l.match(/\s?(\d+)\s*[’']\s*$/); if (mt2) { dernier.temps = mt2[1] + "'"; l = l.slice(0, mt2.index).trim(); }
+        dernier.role = (dernier.role + " " + l).trim();
+      }
+    });
+    R.blocs = R.blocs.filter(function (b) { return b.lignes.length; });
+    return R;
+  }
+  var FICHES = { lu: 0, p: null, docs: {} };
+  function fichesDerouleurs() {
+    if (FICHES.p && Date.now() - FICHES.lu < 4 * 60000) return FICHES.p;
+    FICHES.lu = Date.now();
+    // (sans paramètre d'URL : la page servie avec « ?t=… » ne contient pas la liste des dérouleurs)
+    FICHES.p = fetch(SENAT + "/travaux-parlementaires/seance-publique/derouleurs.html", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (page) {
+      var doc = new DOMParser().parseFromString(page, "text/html"), liens = [];
+      doc.querySelectorAll("a[href*='/Seance/Derouleurs/']").forEach(function (a) {
+        var h = a.getAttribute("href"); if (!/\.(rtf|docx)$/i.test(h)) return;
+        var lib = txt(a); if (/discussion des articles|questions orales/i.test(lib) || /_DA_|_QO_/i.test(h)) return; // (amendements / questions : pas d'orateurs de texte)
+        liens.push(new URL(h, SENAT + "/").href);
+      });
+      return Promise.all(liens.map(function (u) {
+        var c = FICHES.docs[u]; if (c && Date.now() - c.lu < 4 * 60000) return c.p;
+        var p = fetch(u, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+          if (/\.docx$/i.test(u) && new Uint8Array(buf)[0] === 0x50) return docxTexte(buf);
+          var s = ""; var b8 = new Uint8Array(buf); for (var k = 0; k < b8.length; k += 8192) s += String.fromCharCode.apply(null, b8.subarray(k, k + 8192));
+          return rtfTexte(s);
+        }).then(function (ls) { var f = lireFicheDerouleur(ls); f.url = u; return f; }).catch(function (e) { if (window.console) console.warn("fiche dérouleur", u, e); return null; });
+        FICHES.docs[u] = { lu: Date.now(), p: p };
+        return p;
+      })).then(function (l) { return l.filter(function (f) { return f && f.blocs.length && f.numeros.length; }); });
+    }, function () { return []; });
+    return FICHES.p;
+  }
+  // Texte en discussion d'après le sommaire du direct qui n'a pas de dérouleur « En séance » (ex. CMP) : sa fiche.
+  function ficheEnDirect(fiches) {
+    var V = VIDEO.data; if (!V || !V.direct || !V.seq || !fiches.length) return null;
+    var mots = function (x) { return sansAccent(x).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3 && !/^(projet|proposition|mission|compte|special|commission|mixte|paritaire|texte|elabore|conclusions)$/.test(w); }); };
+    var nums = JOUR.textes.map(function (t) { return +t.numero; });
+    var cands = fiches.filter(function (f) { return f.titre && !f.numeros.some(function (n) { return nums.indexOf(n) >= 0; }); });
+    if (!cands.length) return null;
+    function score(lab, x) { var m = mots(x); if (!m.length) return 0; var L = sansAccent(lab); return m.filter(function (w) { return L.indexOf(w) >= 0; }).length / m.length; }
+    for (var k = V.seq.length - 1; k >= 0; k--) {
+      var e = V.seq[k]; if (e.type !== "TI") continue;
+      var lab = e.label || "";
+      var f = cands.filter(function (c) { return score(lab, c.titre) >= 0.6; })[0];
+      if (f) return f;
+      if (JOUR.textes.some(function (t) { return score(lab, t.mission || t.court) >= 0.8; })) return null;
+    }
+    return null;
+  }
+  // Complète les prises de parole d'un texte avec la fiche de la Direction de la Séance (blocs manquants ou plus courts)
+  function completerOrateurs(orateurs, fiches, t) {
+    var num = +t.numero; if (!num) return;
+    var f = fiches.filter(function (x) { return x.numeros.indexOf(num) >= 0; });
+    f.forEach(function (fi) {
+      fi.blocs.forEach(function (b) {
+        var cle = normTitre(b.titre), ex = orateurs.filter(function (o) { var k = normTitre(o.titre); return k === cle || k.indexOf(cle) === 0; })[0];
+        var lignes = b.lignes.map(function (l) { return { ordre: l.ordre, nom: l.nom, groupe: l.groupe, role: l.role, temps: l.temps }; });
+        if (!ex) orateurs.push({ titre: b.titre, sous: null, lignes: lignes, total: b.total, source: "derouleur" });
+        else if (ex.lignes.length < lignes.length) { ex.lignes = lignes; ex.total = ex.total || b.total; ex.source = "derouleur"; }
+      });
+    });
+  }
   function normTitre(s) { return sansAccent(s).replace(/[^a-z0-9]+/g, " ").trim(); }
   function analyserVideo(xml, page, titre) {
     var doc = new DOMParser().parseFromString(xml, "text/xml"), seq = [];
@@ -2385,14 +2544,24 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
       if (!actif) throw new Error("aucun texte");
       var pageP = actif._page ? Promise.resolve(actif._page) : lire(actif.url);
       delete actif._page;
-      return Promise.all([pageP, majOdj(), verifierAutres(actif), majProchain(), majActus(), majVideo(), majScrutins(actif)]);
+      var fichesP = Promise.race([fichesDerouleurs(), new Promise(function (ok) { setTimeout(function () { ok([]); }, 8000); })]);
+      return Promise.all([pageP, majOdj(), verifierAutres(actif), majProchain(), majActus(), majVideo(), majScrutins(actif), fichesP]);
     }).then(function (r) {
       res = analyser(r[0]);
+      try { completerOrateurs(res.orateurs, r[7] || [], actif); } catch (e) { if (window.console) console.warn("fiches dérouleur", e); }
+      var hors = null; try { hors = ficheEnDirect(r[7] || []); } catch (e) {}
+      if (hors) {
+        // Prises de parole du texte réellement en discussion (sans dérouleur d'amendements « En séance »)
+        var court = hors.titre.replace(/^(Projet|Proposition) de loi( organique)?\s*/i, "").replace(/\(commission mixte paritaire\)/i, "(CMP)").trim();
+        res.orateurs = hors.blocs.map(function (b) { return { titre: b.titre + " – " + court, sous: null, total: b.total, source: "derouleur", lignes: b.lignes.map(function (l) { return { ordre: l.ordre, nom: l.nom, groupe: l.groupe, role: l.role, temps: l.temps }; }) }; });
+        res.orateursHors = court;
+        try { appliquerVideo(res.orateurs, VIDEO.data, { titre: hors.titre }); } catch (e) {}
+      } else
       try { appliquerVideo(res.orateurs, VIDEO.data, actif); } catch (e) { if (window.console) console.warn("appliquerVideo", e); }
       // Discussions générales : préciser le texte étudié.
       var preciser = function (lib) { return /^Discussion g[ée]n[ée]rale/i.test(lib || "") && lib.indexOf(actif.court) < 0 ? lib + " – " + actif.court : lib; };
       res.divisions.forEach(function (d) { d.libelle = preciser(d.libelle); });
-      res.orateurs.forEach(function (b) { b.titre = preciser(b.titre); });
+      if (!res.orateursHors) res.orateurs.forEach(function (b) { b.titre = preciser(b.titre); });
       actif.verifie = Date.now();
       var base = actif.url.replace(/\/[^\/]*$/, "");
       var pc = res.idtxt ? lire(base + "/modifs/amd_courant_" + res.idtxt + ".txt").then(function (t) { t = t.replace(/\s+/g, ""); return /^[0-9A-Za-z .-]{1,30}$/.test(t) ? t : null; }, function () { return null; }) : Promise.resolve(null);
@@ -2459,7 +2628,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
       dernier = {
         config: config, releve: new Date().toISOString(), source: "lecture directe de senat.fr",
         donnees: { schema: 1, titre: res.titre || actif.titre, lecture: res.lecture || actif.lecture, deposes: res.deposes, a_examiner_senat: res.a_examiner_senat, courant: courantPub,
-          divisions: res.divisions.map(function (d) { return { libelle: d.libelle, type: d.type, sort: d.sort, lien: d.lien || null }; }), amendements: res.amendements, stats_groupes: { fiche: 1 }, orateurs: res.orateurs,
+          divisions: res.divisions.map(function (d) { return { libelle: d.libelle, type: d.type, sort: d.sort, lien: d.lien || null }; }), amendements: res.amendements, stats_groupes: { fiche: 1 }, orateurs: res.orateurs, orateursHors: res.orateursHors || null,
           etape: et.idx >= 0 ? { idx: et.idx, libelle: et.libelle, type: et.type, odj: !!et.odj } : null, divs_a_venir: et.aVenir, statut_texte: et.statut,
           priorites: (function () { try { return prioritesOdj(ODJ.page, actif.numero, actif.session, res.divisions); } catch (e) { return []; } })() }
       };
@@ -2483,6 +2652,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     choix: function () { return CHOIX; },
     passes: majPasses,
     textesPasses: function () { return PASSES.textes; },
+    fiches: function () { return fichesDerouleurs(); },
     // Nombre d'amendements d'un texte (relu sur son dérouleur, gardé 2 minutes) : { total, restants }
     compteAmdts: function (url) {
       var c = COMPTES[url];
@@ -4131,6 +4301,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     }
   }
   function texteAVenir() {
+    if (S.base && S.base.donnees && S.base.donnees.orateursHors) return false;
     var M = S.M, L = window.DEROULEUR_LIVE, J = L && L.jour ? L.jour() : null, now = Date.now();
     if (J && J.decal > 0) return true; // dérouleur d'un jour de séance à venir
     if (!M || !M.plages || !M.plages.length) return false; // ordre du jour inconnu : on garde « En cours »
@@ -4143,13 +4314,15 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     var blocs = ((D && D.orateurs) || []).slice(), sec = $("s-orateurs"), box = vide($("orateurs"));
     var lib = D && D.etape ? D.etape.libelle : null;
     // Seules les prises de parole des étapes en cours ou à venir sont gardées : celles déjà passées ne sont plus affichées.
-    if (D && D.divs_a_venir) {
+    if (D && D.divs_a_venir && !D.orateursHors) {
       blocs = blocs.filter(function (b) {
         for (var k = 0; k < D.divisions.length; k++) if (D.divisions[k].libelle === b.titre) return D.divs_a_venir.indexOf(k) >= 0;
         return false;
       });
     }
     blocs.forEach(function (b) { b.enCours = !!lib && b.titre === lib; });
+    // Texte en discussion sans dérouleur « En séance » (CMP…) : le bloc suivi par le sommaire du direct est en cours.
+    if (D && D.orateursHors) { var bd = blocs.filter(function (b) { return b.direct; })[0] || blocs[0]; blocs.forEach(function (b) { b.enCours = b === bd; }); }
     // Texte pas encore en discussion d'après l'ordre du jour (ex. prévu à 14 h 30, il est 11 h) : « À venir » au lieu de « En cours ».
     var aVenir = texteAVenir();
     blocs.sort(function (x, y) { return (y.enCours ? 1 : 0) - (x.enCours ? 1 : 0); });
@@ -4164,7 +4337,7 @@ button.cal-j.affiche{box-shadow:0 0 0 2px #fff,0 0 0 4px #d8b676}
     var trib = null; blocs.some(function (b) { return b.lignes.some(function (l) { if (l.tribune) { trib = l; return true; } return false; }); });
     if (aVenir) trib = null;
     var ot = vide($("orat-tribune")); ot.classList.toggle("hidden", !trib);
-    if (trib) ot.append(h("span", { class: "ot-tag" }, "🎙 À la tribune"), h("b", null, trib.nom), trib.groupe ? h("span", { class: "grp" }, trib.groupe) : (trib.role ? h("span", { class: "ot-role" }, trib.role) : null), batterie(trib));
+    if (trib) [h("span", { class: "ot-tag" }, "🎙 À la tribune"), h("b", null, trib.nom), trib.groupe ? h("span", { class: "grp" }, trib.groupe) : (trib.role ? h("span", { class: "ot-role" }, trib.role) : null), batterie(trib)].forEach(function (x) { if (x) ot.appendChild(x); });
     $("orat-cnt").textContent = blocs.length ? (blocs[0].enCours ? (aVenir ? "à venir : " : "en cours : ") + blocs[0].titre + " · " : "") + nb(nOrat) + " orateur" + (nOrat > 1 ? "s" : "") + (blocs.length > 1 ? " sur " + nb(blocs.length) + " étapes" : "") : "";
     blocs.forEach(function (b, i) {
       var minutes = 0;
