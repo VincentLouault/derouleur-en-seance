@@ -1,5 +1,5 @@
 {
-"maj": 1797254640852,
+"maj": 1797262202385,
 "sources": {
 "Public Sénat": [
 {
@@ -77,8 +77,26 @@
 ],
 "LCP": [
 {
-"titre": "Budget de la Sécu: les deux motions de censure de gauche repoussées, un nouveau 49.3 déclenché par le gouvernement",
-"lien": "https://lcp.fr/actualites/budget-de-la-secu-les-deux-motions-de-censure-de-gauche-repoussees-un-nouveau-493",
+"titre": "Présidentielle 2027: François Bayrou espère de \"nouveaux candidats\" au centre en janvier",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-francois-bayrou-espere-de-nouveaux-candidats-au-centre-en-janvier",
+"date": 1797261480000,
+"source": "LCP"
+},
+{
+"titre": "Antisémitisme: Marine Tondelier appelle Jean-Luc Mélenchon à avoir \"des mots forts, justes et sincères\"",
+"lien": "https://lcp.fr/actualites/antisemitisme-marine-tondelier-appelle-jean-luc-melenchon-a-avoir-des-mots-forts-justes",
+"date": 1797256740000,
+"source": "LCP"
+},
+{
+"titre": "Présidentielle 2027: retraites, immigration, santé… Que propose David Lisnard?",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
+"date": 1797256380000,
+"source": "LCP"
+},
+{
+"titre": "Budget 2027: les quatre motions de censure de gauche repoussées, deux nouveaux 49.3 déclenchés par le gouvernement",
+"lien": "https://lcp.fr/actualites/budget-2027-les-quatre-motions-de-censure-de-gauche-repoussees-deux-nouveaux-493",
 "date": 1797245640000,
 "source": "LCP"
 },
@@ -128,24 +146,6 @@
 "titre": "Amendement déposé puis retiré du RN sur les retraités: qu'est-ce qu'un \"amendement de repli\"?",
 "lien": "https://lcp.fr/actualites/amendement-depose-puis-retire-du-rn-sur-les-retraites-qu-est-ce-qu-un-amendement-de",
 "date": 1796997780000,
-"source": "LCP"
-},
-{
-"titre": "Budget de la Sécu: la gauche dépose deux nouvelles motions de censure, en réponse au déclenchement d'un nouveau 49.3",
-"lien": "https://lcp.fr/actualites/budget-de-la-secu-la-gauche-depose-deux-nouvelles-motions-de-censure-en-reponse-au",
-"date": 1796997240000,
-"source": "LCP"
-},
-{
-"titre": "Le député LFI Sébastien Delogu condamné à deux ans de prison avec sursis",
-"lien": "https://lcp.fr/actualites/le-depute-lfi-sebastien-delogu-condamne-a-deux-ans-de-prison-avec-sursis-446687",
-"date": 1796997060000,
-"source": "LCP"
-},
-{
-"titre": "Budget de la Sécu: qui a voté, ou pas, les motions de censure de la gauche, rejetées par l'Assemblée nationale?",
-"lien": "https://lcp.fr/actualites/budget-de-la-secu-qui-a-vote-ou-pas-les-motions-de-censure-de-la-gauche-rejetees-par-l",
-"date": 1796990340000,
 "source": "LCP"
 }
 ]
