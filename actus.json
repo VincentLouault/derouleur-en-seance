@@ -1,5 +1,5 @@
 {
-"maj": 1797231315072,
+"maj": 1797241025200,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Présidentielle 2027: vers un scrutin avancé d'une semaine? Le gouvernement relance les consultations",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-vers-un-scrutin-avance-d-une-semaine-le-gouvernement-relance-les",
+"date": 1797234600000,
+"source": "LCP"
+},
+{
 "titre": "A Lyon, David Lisnard fait le plein et veut faire \"voler en éclats\" le scénario d'un duel Le Pen-Mélenchon",
 "lien": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
 "date": 1797194460000,
@@ -140,12 +146,6 @@
 "titre": "Pourquoi la gauche a-t-elle déposé deux motions de censure plutôt qu'une seule?",
 "lien": "https://lcp.fr/actualites/pourquoi-la-gauche-a-t-elle-depose-deux-motions-de-censure-plutot-qu-une-seule-446656",
 "date": 1796983260000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: Sébastien Lecornu prévoit un effort supplémentaire de quatre milliards d'euros d'économies",
-"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-prevoit-un-effort-supplementaire-de-quatre-milliards-d",
-"date": 1796977980000,
 "source": "LCP"
 }
 ]
