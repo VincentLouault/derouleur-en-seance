@@ -1,5 +1,5 @@
 {
-"maj": 1797331585342,
+"maj": 1797336771904,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "\"Vous devez arrêter la guerre\": au sommet du G20, les Européens font bloc face à Poutine",
+"lien": "https://lcp.fr/actualites/vous-devez-arreter-la-guerre-au-sommet-du-g20-les-europeens-font-bloc-face-a-poutine",
+"date": 1797335040000,
+"source": "LCP"
+},
+{
+"titre": "Budget 2027: les indemnités de rupture de contrat de travail versées en 2026 rattrapées par l'impôt au-delà de ​48.060 euros",
+"lien": "https://lcp.fr/actualites/budget-2027-les-indemnites-de-rupture-de-contrat-de-travail-versees-en-2026-rattrapees",
+"date": 1797334020000,
+"source": "LCP"
+},
+{
 "titre": "Hommage national à Ginette Kolinka: malgré l’opposition de la famille, le RN annonce qu’il sera présent",
 "lien": "https://lcp.fr/actualites/hommage-national-a-ginette-kolinka-malgre-l-opposition-de-la-famille-le-rn-annonce-qu-il",
 "date": 1797326820000,
@@ -134,18 +146,6 @@
 "titre": "A Lyon, David Lisnard fait le plein et veut faire \"voler en éclats\" le scénario d'un duel Le Pen-Mélenchon",
 "lien": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
 "date": 1797194460000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: les Écologistes approuvent leur accord de coalition avec La France insoumise à 67%",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-approuvent-leur-accord-de-coalition-avec-la-france",
-"date": 1797152940000,
-"source": "LCP"
-},
-{
-"titre": "Budget européen: pourquoi les 27 pays de l'Union européenne peinent à s'accorder",
-"lien": "https://lcp.fr/actualites/budget-europeen-pourquoi-les-27-pays-de-l-union-europeenne-peinent-a-s-accorder-446705",
-"date": 1797059100000,
 "source": "LCP"
 }
 ]
