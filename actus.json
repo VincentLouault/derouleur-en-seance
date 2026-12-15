@@ -1,5 +1,5 @@
 {
-"maj": 1797336771904,
+"maj": 1797343746613,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Logement: le projet de loi destiné à relancer la construction et le marché locatif de retour ce mardi à l'Assemblée",
+"lien": "https://lcp.fr/actualites/logement-le-projet-de-loi-destine-a-relancer-la-construction-et-le-marche-locatif-de",
+"date": 1797337380000,
+"source": "LCP"
+},
+{
 "titre": "\"Vous devez arrêter la guerre\": au sommet du G20, les Européens font bloc face à Poutine",
 "lien": "https://lcp.fr/actualites/vous-devez-arreter-la-guerre-au-sommet-du-g20-les-europeens-font-bloc-face-a-poutine",
 "date": 1797335040000,
@@ -140,12 +146,6 @@
 "titre": "Présidentielle 2027: vers un scrutin avancé d'une semaine? Le gouvernement relance les consultations",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-vers-un-scrutin-avance-d-une-semaine-le-gouvernement-relance-les",
 "date": 1797234600000,
-"source": "LCP"
-},
-{
-"titre": "A Lyon, David Lisnard fait le plein et veut faire \"voler en éclats\" le scénario d'un duel Le Pen-Mélenchon",
-"lien": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
-"date": 1797194460000,
 "source": "LCP"
 }
 ]
