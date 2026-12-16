@@ -1,5 +1,5 @@
 {
-"maj": 1797447060514,
+"maj": 1797449687203,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: Sébastien Lecornu déclenche les deux derniers 49.3 de la séquence budgétaire",
+"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-declenche-les-deux-derniers-493-de-la-sequence-budgetaire",
+"date": 1797448500000,
+"source": "LCP"
+},
+{
 "titre": "Présidentielle 2027: David Lisnard remet la question de la \"déchéance de nationalité\" sur la table",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-david-lisnard-remet-la-question-de-la-decheance-de-nationalite-sur",
 "date": 1797446820000,
@@ -140,12 +146,6 @@
 "titre": "Interdiction des réseaux sociaux aux moins de 15 ans: feu vert de Bruxelles, Macron veut le faire \"le plus vite possible\"",
 "lien": "https://lcp.fr/actualites/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-feu-vert-de-bruxelles-macron-veut",
 "date": 1797320580000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle: Gabriel Attal prend acte que la primaire n'aura pas lieu et maintient sa candidature",
-"lien": "https://lcp.fr/actualites/presidentielle-gabriel-attal-prend-acte-que-la-primaire-n-aura-pas-lieu-et-maintient-sa",
-"date": 1797270660000,
 "source": "LCP"
 }
 ]
