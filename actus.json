@@ -1,5 +1,5 @@
 {
-"maj": 1797451996090,
+"maj": 1797454743105,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Présidentielle 2027: Marine Le Pen sera fixée sur son sort judiciaire avant l'élection présidentielle",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-marine-le-pen-sera-fixee-sur-son-sort-judiciaire-avant-l-election",
+"date": 1797454200000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: Sébastien Lecornu déclenche les deux derniers 49.3 de la séquence budgétaire",
 "lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-declenche-les-deux-derniers-493-de-la-sequence-budgetaire",
 "date": 1797448500000,
@@ -140,12 +146,6 @@
 "titre": "Hommage national à Ginette Kolinka: malgré l’opposition de la famille, le RN annonce qu’il sera présent",
 "lien": "https://lcp.fr/actualites/hommage-national-a-ginette-kolinka-malgre-l-opposition-de-la-famille-le-rn-annonce-qu-il",
 "date": 1797326820000,
-"source": "LCP"
-},
-{
-"titre": "Interdiction des réseaux sociaux aux moins de 15 ans: feu vert de Bruxelles, Macron veut le faire \"le plus vite possible\"",
-"lien": "https://lcp.fr/actualites/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-feu-vert-de-bruxelles-macron-veut",
-"date": 1797320580000,
 "source": "LCP"
 }
 ]
