@@ -1,7 +1,13 @@
 {
-"maj": 1797400757113,
+"maj": 1797404118412,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Le Sénat adopte à l’unanimité le projet de loi pour renforcer la lutte contre le racisme et l’antisémitisme",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/le-senat-adopte-a-lunanimite-le-projet-de-loi-pour-renforcer-la-lutte-contre-le-racisme-et-lantisemitisme",
+"date": 1797377463000,
+"source": "Public Sénat"
+},
 {
 "titre": "« Déplorable », « ça va chauffer » : en « colère » sur le budget, la droite sénatoriale entend « marquer le coup » face à Sébastien Lecornu",
 "lien": "https://www.publicsenat.fr/actualites/politique/deplorable-ca-va-chauffer-en-colere-sur-le-budget-la-droite-senatoriale-entend-marquer-le-coup",
@@ -65,12 +71,6 @@
 {
 "titre": "Sondage : la cote de popularité de David Lisnard continue de progresser, Édouard Philippe fait le chemin inverse",
 "lien": "https://www.publicsenat.fr/actualites/politique/sondage-la-cote-de-popularite-de-david-lisnard-continue-de-progresser-edouard-philippe-fait-le-chemin-inverse",
-"date": 1797307200000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sondage : l’immigration et la réduction de la dette prennent trop de place dans la campagne présidentielle, selon les Français",
-"lien": "https://www.publicsenat.fr/actualites/politique/sondage-limmigration-et-la-reduction-de-la-dette-prennent-trop-de-place-dans-la-campagne-presidentielle-selon-les-francais",
 "date": 1797307200000,
 "source": "Public Sénat"
 }
