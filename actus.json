@@ -1,5 +1,5 @@
 {
-"maj": 1797420476661,
+"maj": 1797423460482,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: les deux premières motions de censure de la journée rejetées, le budget de la Sécu franchit une nouvelle étape",
+"lien": "https://lcp.fr/actualites/budget-2027-les-deux-premieres-motions-de-censure-de-la-journee-rejetees-le-budget-de-la",
+"date": 1797420720000,
+"source": "LCP"
+},
+{
 "titre": "David Lisnard, Marine Le Pen, Ségolène Royal… Les phrases politiques distinguées comme les plus drôles de 2026",
 "lien": "https://lcp.fr/actualites/david-lisnard-marine-le-pen-segolene-royal-les-phrases-politiques-distinguees-comme-les",
 "date": 1797405780000,
@@ -140,12 +146,6 @@
 "titre": "Antisémitisme: Marine Tondelier appelle Jean-Luc Mélenchon à avoir \"des mots forts, justes et sincères\"",
 "lien": "https://lcp.fr/actualites/antisemitisme-marine-tondelier-appelle-jean-luc-melenchon-a-avoir-des-mots-forts-justes",
 "date": 1797256740000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: retraites, immigration, santé… Que propose David Lisnard?",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
-"date": 1797256380000,
 "source": "LCP"
 }
 ]
