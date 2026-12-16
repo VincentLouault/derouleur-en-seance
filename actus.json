@@ -1,5 +1,5 @@
 {
-"maj": 1797404118412,
+"maj": 1797407723365,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "David Lisnard, Marine Le Pen, Ségolène Royal… Les phrases politiques distinguées comme les plus drôles de 2026",
+"lien": "https://lcp.fr/actualites/david-lisnard-marine-le-pen-segolene-royal-les-phrases-politiques-distinguees-comme-les",
+"date": 1797405780000,
+"source": "LCP"
+},
+{
+"titre": "Présidentielle 2027: ce que Marine Le Pen peut espérer de la Cour de cassation ce mercredi",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-ce-que-marine-le-pen-peut-esperer-de-la-cour-de-cassation-ce",
+"date": 1797404880000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: déficit, retraités, donations... Ce que contient la copie que le gouvernement veut faire adopter via le 49.3",
 "lien": "https://lcp.fr/actualites/budget-2027-deficit-retraites-donations-ce-que-contient-la-copie-que-le-gouvernement",
 "date": 1797359460000,
@@ -134,18 +146,6 @@
 "titre": "Présidentielle 2027: retraites, immigration, santé… Que propose David Lisnard?",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
 "date": 1797256380000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: les quatre motions de censure de gauche repoussées, deux nouveaux 49.3 déclenchés par le gouvernement",
-"lien": "https://lcp.fr/actualites/budget-2027-les-quatre-motions-de-censure-de-gauche-repoussees-deux-nouveaux-493",
-"date": 1797245640000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: entre 49.3 et motions de censure, quel calendrier pour la fin de la séquence budgétaire?",
-"lien": "https://lcp.fr/actualites/budget-2027-entre-493-et-motions-de-censure-quel-calendrier-pour-la-fin-de-la-sequence",
-"date": 1797241140000,
 "source": "LCP"
 }
 ]
