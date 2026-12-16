@@ -1,5 +1,5 @@
 {
-"maj": 1797436750153,
+"maj": 1797439307161,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Ni \"censure\", ni \"sanction\": le président de l'Arcom défend les nouvelles règles fixées aux créateurs de contenus pour la présidentielle",
+"lien": "https://lcp.fr/actualites/ni-censure-ni-sanction-le-president-de-l-arcom-defend-les-nouvelles-regles-fixees-aux",
+"date": 1797438780000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: quatre motions de censure rejetées, deux nouveaux 49.3 attendus ce soir à l'Assemblée",
 "lien": "https://lcp.fr/actualites/budget-2027-quatre-motions-de-censure-rejetees-deux-nouveaux-493-attendus-ce-soir-a-l",
 "date": 1797420720000,
@@ -140,12 +146,6 @@
 "titre": "Présidentielle 2027: François Bayrou espère de \"nouveaux candidats\" au centre en janvier",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-francois-bayrou-espere-de-nouveaux-candidats-au-centre-en-janvier",
 "date": 1797261480000,
-"source": "LCP"
-},
-{
-"titre": "Antisémitisme: Marine Tondelier appelle Jean-Luc Mélenchon à avoir \"des mots forts, justes et sincères\"",
-"lien": "https://lcp.fr/actualites/antisemitisme-marine-tondelier-appelle-jean-luc-melenchon-a-avoir-des-mots-forts-justes",
-"date": 1797256740000,
 "source": "LCP"
 }
 ]
