@@ -1,81 +1,93 @@
 {
-"maj": 1797523230944,
+"maj": 1797539580110,
 "sources": {
 "Public Sénat": [
+{
+"titre": "« Il n’a pas besoin que Glucksmann trébuche » : François Hollande lorgne sur le centre pour revenir dans le jeu",
+"lien": "https://www.publicsenat.fr/actualites/politique/il-na-pas-besoin-que-glucksmann-trebuche-francois-hollande-lorgne-sur-le-centre-pour-revenir-dans-le-jeu",
+"date": 1797527710000,
+"source": "Public Sénat"
+},
+{
+"titre": "« On sera intraitable » : le dispositif policier prévu pour les mobilisations du 19 décembre",
+"lien": "https://www.publicsenat.fr/actualites/societe/on-sera-intraitable-le-dispositif-policier-prevu-pour-les-mobilisations-du-19-decembre",
+"date": 1797526997000,
+"source": "Public Sénat"
+},
+{
+"titre": "Que contient le budget 2027 pour les entreprises ?",
+"lien": "https://www.publicsenat.fr/actualites/economie/que-contient-le-budget-2027-pour-les-entreprises",
+"date": 1797526698000,
+"source": "Public Sénat"
+},
+{
+"titre": "448.000 euros pour Nouvelle Energie, le parti de David Lisnard, Renaud Muselier qui quitte Renaissance… Les surprises du rattachement politique 2027",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/448-000-euros-pour-nouvelle-energie-le-parti-de-david-lisnard-renaud-muselier-qui-quitte-renaissance-les-surprises-du-rattachement-politique-2027",
+"date": 1797525757000,
+"source": "Public Sénat"
+},
+{
+"titre": "Droits TV de la Ligue 1 : « Vous attribuez un marché d’1,5 milliard d’euros sans avoir de garanties de paiement ? », les sénateurs s’interrogent sur l’appel d’offres remporté BeIN Sports",
+"lien": "https://www.publicsenat.fr/actualites/parlementaire/droits-tv-de-la-ligue-1-vous-attribuez-un-marche-d15-milliard-deuros-sans-avoir-de-garanties-de-paiement-les-senateurs-sinterrogent-sur-lappel-d",
+"date": 1797525682000,
+"source": "Public Sénat"
+},
+{
+"titre": "Affaire Lyhanna : un rapport du Sénat épingle « les failles structurelles » de la politique pénale contre les violences sexuelles sur mineurs",
+"lien": "https://www.publicsenat.fr/actualites/societe/affaire-lyhanna-un-rapport-du-senat-epingle-les-failles-structurelles-de-la-politique-penale-contre-les-violences-sexuelles-sur-mineurs",
+"date": 1797525000000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget 2027 : les mesures que les sénateurs s’apprêtent à contester devant le Conseil constitutionnel",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-les-mesures-que-les-senateurs-sappretent-a-contester-devant-le-conseil-constitutionnel",
+"date": 1797524033000,
+"source": "Public Sénat"
+},
+{
+"titre": "Hommage national à Ginette Kolinka : « Regarde ces élèves que tu as fait grandir. Vois ce que tu as accompli à la réparation du monde »",
+"lien": "https://www.publicsenat.fr/actualites/societe/hommage-national-a-ginette-kolinka-regarde-ces-eleves-que-tu-as-fait-grandir-vois-ce-que-tu-as-accompli-a-la-reparation-du-monde",
+"date": 1797515501000,
+"source": "Public Sénat"
+},
+{
+"titre": "Hommage national à Ginette Kolinka : Emmanuel Macron dénonce « l’offense insupportable » de ceux  qui ont voulu réduire « les chambres à gaz des camps d’extermination nazis à un point de détail de l’histoire »",
+"lien": "https://www.publicsenat.fr/actualites/politique/hommage-national-a-ginette-kolinka-emmanuel-macron-denonce-loffense-insupportable-de-ceux-qui-ont-voulu-reduire-les-chambres-a-gaz-des-camps-dextermination-nazis-a-un",
+"date": 1797510423000,
+"source": "Public Sénat"
+},
+{
+"titre": "Présence du RN à l’hommage national à Ginette Kolinka :« De son vivant, elle avait dit son aversion pour le Rassemblement national », rappelle Aurore Bergé",
+"lien": "https://www.publicsenat.fr/actualites/politique/presence-du-rn-a-lhommage-national-a-ginette-kolinka-de-son-vivant-elle-avait-dit-son-aversion-pour-le-rassemblement-national-rappelle-aurore-berge",
+"date": 1797501916000,
+"source": "Public Sénat"
+},
+{
+"titre": "L’État doit « stabiliser les subventions pour que l’on puisse se projeter dans l’avenir », déclare la PDG de La Poste",
+"lien": "https://www.publicsenat.fr/actualites/politique/letat-doit-stabiliser-les-subventions-pour-que-lon-puisse-se-projeter-dans-lavenir-declare-la-pdg-de-la-poste",
+"date": 1797500879000,
+"source": "Public Sénat"
+},
 {
 "titre": "Affaire des assistants parlementaires du FN : la Cour de cassation rejette la question prioritaire de constitutionnalité",
 "lien": "https://www.publicsenat.fr/actualites/politique/affaire-des-assistants-parlementaires-du-fn-la-cour-de-cassation-rejette-la-question-prioritaire-de-constitutionnalite",
 "date": 1797453697000,
 "source": "Public Sénat"
-},
-{
-"titre": "Au Sénat, la majorité de droite et du centre rejette en nouvelle lecture « un budget qui ignore de bout en bout le travail du Parlement »",
-"lien": "https://www.publicsenat.fr/actualites/politique/au-senat-la-majorite-de-droite-et-du-centre-rejette-en-nouvelle-lecture-un-budget-qui-ignore-de-bout-en-bout-le-travail-du-parlement",
-"date": 1797450659000,
-"source": "Public Sénat"
-},
-{
-"titre": "« Nous sommes loin du compte » : le Sénat rejette en nouvelle lecture le projet de budget 2027 de la Sécu",
-"lien": "https://www.publicsenat.fr/actualites/politique/nous-sommes-loin-du-compte-le-senat-rejette-en-nouvelle-lecture-le-projet-de-budget-2027-de-la-secu",
-"date": 1797441903000,
-"source": "Public Sénat"
-},
-{
-"titre": "« Tout ça c’est un peu du cirque » : Mélanie Vogel s’amuse de la colère des sénateurs LR et centristes qui ont quitté l’hémicycle",
-"lien": "https://www.publicsenat.fr/actualites/politique/tout-ca-cest-un-peu-du-cirque-melanie-vogel-samuse-de-la-colere-des-senateurs-lr-et-centristes-qui-ont-quitte-lhemicycle",
-"date": 1797440778000,
-"source": "Public Sénat"
-},
-{
-"titre": "Coup de colère de la droite sénatoriale : « Un pétard mouillé qui a fait pchitt », tacle le président du groupe socialiste Patrick Kanner",
-"lien": "https://www.publicsenat.fr/actualites/politique/coup-de-colere-de-la-droite-senatoriale-un-petard-mouille-qui-a-fait-pchitt-tacle-le-president-du-groupe-socialiste-patrick-kanner",
-"date": 1797440488000,
-"source": "Public Sénat"
-},
-{
-"titre": "Exclu Public Sénat – Sébastien Lecornu dénonce « l’hypocrisie permanente » de la majorité sénatoriale, après leur « petit spectacle de Noël »",
-"lien": "https://www.publicsenat.fr/actualites/politique/exclu-public-senat-sebastien-lecornu-denonce-lhypocrisie-permanente-de-la-majorite-senatoriale-apres-leur-petit-spectacle-de-noel",
-"date": 1797437681000,
-"source": "Public Sénat"
-},
-{
-"titre": "Clash entre les sénateurs de droite et Sébastien Lecornu : « Il sait très bien que rediscuter un budget, c’est se moquer de nous », dénonce Hervé Marseille",
-"lien": "https://www.publicsenat.fr/actualites/politique/clash-entre-les-senateurs-de-droite-et-sebastien-lecornu-il-sait-tres-bien-que-rediscuter-un-budget-cest-se-moquer-de-nous-denonce-herve-marseille",
-"date": 1797437441000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sébastien Lecornu dénonce le « bal des faux-culs » de la majorité sénatoriale : « Il a une certaine expertise sur le sujet », répond le président du groupe LR Mathieu Darnaud",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/sebastien-lecornu-denonce-le-bal-des-faux-culs-de-la-majorite-senatoriale-il-a-une-certaine-expertise-sur-le-sujet-repond-le-president-du-groupe",
-"date": 1797437269000,
-"source": "Public Sénat"
-},
-{
-"titre": "« Acte 2 du bal des faux culs » : Sébastien Lecornu répond aux sénateurs LR et aux centristes qui ont quitté l’hémicycle furieux",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/bal-des-faux-culs-sebastien-lecornu-repond-aux-senateurs-lr-et-aux-centristes-qui-ont-quitte-lhemicycle-furieux",
-"date": 1797435242000,
-"source": "Public Sénat"
-},
-{
-"titre": "Hommage du Sénat à  Ginette Kolinka: « Son témoignage nous oblige à nous souvenir, à demeurer vigilant et à ne jamais en aucune circonstance détourner le regard », déclare Gérard Larcher",
-"lien": "https://www.publicsenat.fr/actualites/politique/hommage-du-senat-a-ginette-kolinka-son-temoignage-nous-oblige-a-nous-souvenir-a-demeurer-vigilant-et-a-ne-jamais-en-aucune-circonstance-detourner-le-regard-declare-ger",
-"date": 1797434022000,
-"source": "Public Sénat"
-},
-{
-"titre": "Budget : coup de colère au Sénat, LR et centristes quittent l’hémicycle pendant les questions d’actualité au gouvernement",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/budget-colere-de-la-majorite-senatoriale-lr-et-centristes-quittent-lhemicycle-pendant-les-questions-dactualite-au-gouvernement",
-"date": 1797432462000,
-"source": "Public Sénat"
-},
-{
-"titre": "Budget 2027: « Le Sénat n’est pas le paillasson du gouvernement ! », s’agace Jean-François Husson",
-"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-nest-pas-le-paillasson-du-gouvernement-sagace-jean-francois-husson",
-"date": 1797430956000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "\"J'ai fait une grosse bêtise\": Dominique de Villepin reconnaît ses erreurs et dévoile ses propositions pour les jeunes",
+"lien": "https://lcp.fr/actualites/j-ai-fait-une-grosse-betise-dominique-de-villepin-reconnait-ses-erreurs-et-devoile-ses",
+"date": 1797533460000,
+"source": "LCP"
+},
+{
+"titre": "La présomption d’usage légal des armes par les forces de l’ordre validée par le Conseil constitutionnel",
+"lien": "https://lcp.fr/actualites/la-presomption-d-usage-legal-des-armes-par-les-forces-de-l-ordre-validee-par-le-conseil",
+"date": 1797526860000,
+"source": "LCP"
+},
 {
 "titre": "Logement: construction et marché locatif, passoires énergétiques, rénovation urbaine... Que prévoit le projet de loi adopté à l'Assemblée?",
 "lien": "https://lcp.fr/actualites/logement-construction-et-marche-locatif-passoires-energetiques-renovation-urbaine-que",
@@ -134,18 +146,6 @@
 "titre": "Budget 2027: quatre motions de censure rejetées, deux nouveaux 49.3 attendus ce soir à l'Assemblée",
 "lien": "https://lcp.fr/actualites/budget-2027-quatre-motions-de-censure-rejetees-deux-nouveaux-493-attendus-ce-soir-a-l",
 "date": 1797420720000,
-"source": "LCP"
-},
-{
-"titre": "David Lisnard, Marine Le Pen, Ségolène Royal… Les phrases politiques distinguées comme les plus drôles de 2026",
-"lien": "https://lcp.fr/actualites/david-lisnard-marine-le-pen-segolene-royal-les-phrases-politiques-distinguees-comme-les",
-"date": 1797405780000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: ce que Marine Le Pen peut espérer de la Cour de cassation ce mercredi",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-ce-que-marine-le-pen-peut-esperer-de-la-cour-de-cassation-ce",
-"date": 1797404880000,
 "source": "LCP"
 }
 ]
