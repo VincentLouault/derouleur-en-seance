@@ -1,7 +1,19 @@
 {
-"maj": 1797488013444,
+"maj": 1797492398986,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Affaire des assistants parlementaires du FN : la Cour de cassation rejette la question prioritaire de constitutionnalité",
+"lien": "https://www.publicsenat.fr/actualites/politique/affaire-des-assistants-parlementaires-du-fn-la-cour-de-cassation-rejette-la-question-prioritaire-de-constitutionnalite",
+"date": 1797453697000,
+"source": "Public Sénat"
+},
+{
+"titre": "Au Sénat, la majorité de droite et du centre rejette en nouvelle lecture « un budget qui ignore de bout en bout le travail du Parlement »",
+"lien": "https://www.publicsenat.fr/actualites/politique/au-senat-la-majorite-de-droite-et-du-centre-rejette-en-nouvelle-lecture-un-budget-qui-ignore-de-bout-en-bout-le-travail-du-parlement",
+"date": 1797450659000,
+"source": "Public Sénat"
+},
 {
 "titre": "« Nous sommes loin du compte » : le Sénat rejette en nouvelle lecture le projet de budget 2027 de la Sécu",
 "lien": "https://www.publicsenat.fr/actualites/politique/nous-sommes-loin-du-compte-le-senat-rejette-en-nouvelle-lecture-le-projet-de-budget-2027-de-la-secu",
@@ -60,18 +72,6 @@
 "titre": "Budget 2027: « Le Sénat n’est pas le paillasson du gouvernement ! », s’agace Jean-François Husson",
 "lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-le-senat-nest-pas-le-paillasson-du-gouvernement-sagace-jean-francois-husson",
 "date": 1797430956000,
-"source": "Public Sénat"
-},
-{
-"titre": "« S’il il y a un pays qui veut la paix, c’est l’Ukraine » : le tacle d’Emmanuel Macron à Donald Trump",
-"lien": "https://www.publicsenat.fr/actualites/international/sil-il-y-a-un-pays-qui-veut-la-paix-cest-lukraine-le-tacle-demmanuel-macron-a-donald-trump",
-"date": 1797429603000,
-"source": "Public Sénat"
-},
-{
-"titre": "« Ce n’est pas une démarche de censure » : l’Arcom précise les règles de pluralisme applicables aux influenceurs en 2027",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/ce-nest-pas-une-demarche-de-censure-larcom-precise-les-regles-de-pluralisme-applicables-aux-influenceurs-en-2027",
-"date": 1797427790000,
 "source": "Public Sénat"
 }
 ],
