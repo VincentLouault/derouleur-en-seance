@@ -1,5 +1,5 @@
 {
-"maj": 1797492398986,
+"maj": 1797495841712,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "\"Il faut qu'il y ait un rassemblement large\": François Hollande fixe ses conditions pour soutenir Raphaël Glucksmann",
+"lien": "https://lcp.fr/actualites/il-faut-qu-il-y-ait-un-rassemblement-large-francois-hollande-fixe-ses-conditions-pour",
+"date": 1797495360000,
+"source": "LCP"
+},
+{
 "titre": "Budget 2027: impôts, retraites, santé... Ce qui va changer pour vous l'année prochaine",
 "lien": "https://lcp.fr/actualites/budget-2027-impots-retraites-sante-ce-qui-va-changer-pour-vous-l-annee-prochaine-446923",
 "date": 1797487500000,
@@ -140,12 +146,6 @@
 "titre": "\"Vous devez arrêter la guerre\": au sommet du G20, les Européens font bloc face à Poutine",
 "lien": "https://lcp.fr/actualites/vous-devez-arreter-la-guerre-au-sommet-du-g20-les-europeens-font-bloc-face-a-poutine",
 "date": 1797335040000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: les indemnités de rupture de contrat de travail versées en 2026 rattrapées par l'impôt au-delà de ​48.060 euros",
-"lien": "https://lcp.fr/actualites/budget-2027-les-indemnites-de-rupture-de-contrat-de-travail-versees-en-2026-rattrapees",
-"date": 1797334020000,
 "source": "LCP"
 }
 ]
