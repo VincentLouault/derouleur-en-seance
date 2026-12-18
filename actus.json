@@ -1,5 +1,5 @@
 {
-"maj": 1797569697429,
+"maj": 1797591881355,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,30 @@
 ],
 "LCP": [
 {
+"titre": "Présidentielle: Bernard Cazeneuve officialise son soutien à la candidature de Raphaël Glucksmann",
+"lien": "https://lcp.fr/actualites/presidentielle-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de-raphael",
+"date": 1797590580000,
+"source": "LCP"
+},
+{
+"titre": "Mobilisation du 19 décembre: le risque d'un \"17 octobre bis\"?",
+"lien": "https://lcp.fr/actualites/mobilisation-du-19-decembre-le-risque-d-un-17-octobre-bis-447101",
+"date": 1797585000000,
+"source": "LCP"
+},
+{
+"titre": "Présidentielle 2027: le dépôt d'une procuration désormais soumis à une date limite",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-le-depot-d-une-procuration-desormais-soumis-a-une-date-limite-447100",
+"date": 1797579780000,
+"source": "LCP"
+},
+{
+"titre": "Budget 2027: adoption définitive en vue, quatre motions de censure pour une journée décisive à l’Assemblée nationale",
+"lien": "https://lcp.fr/actualites/budget-2027-adoption-definitive-en-vue-quatre-motions-de-censure-pour-une-journee",
+"date": 1797573900000,
+"source": "LCP"
+},
+{
 "titre": "\"J'ai fait une grosse bêtise\": Dominique de Villepin reconnaît ses erreurs et dévoile ses propositions pour les jeunes",
 "lien": "https://lcp.fr/actualites/j-ai-fait-une-grosse-betise-dominique-de-villepin-reconnait-ses-erreurs-et-devoile-ses",
 "date": 1797533460000,
@@ -122,30 +146,6 @@
 "titre": "Présidentielle 2027: la Cour de cassation se penchera finalement bien sur le sort judiciaire de Marine Le Pen avant l'élection",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-la-cour-de-cassation-se-penchera-finalement-bien-sur-le-sort",
 "date": 1797454200000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: Sébastien Lecornu déclenche les deux derniers 49.3 de la séquence budgétaire",
-"lien": "https://lcp.fr/actualites/budget-2027-sebastien-lecornu-declenche-les-deux-derniers-493-de-la-sequence-budgetaire",
-"date": 1797448500000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: David Lisnard remet la question de la \"déchéance de nationalité\" sur la table",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-david-lisnard-remet-la-question-de-la-decheance-de-nationalite-sur",
-"date": 1797446820000,
-"source": "LCP"
-},
-{
-"titre": "Ni \"censure\", ni \"sanction\": le président de l'Arcom défend les nouvelles règles fixées aux créateurs de contenus pour la présidentielle",
-"lien": "https://lcp.fr/actualites/ni-censure-ni-sanction-le-president-de-l-arcom-defend-les-nouvelles-regles-fixees-aux",
-"date": 1797438780000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: quatre motions de censure rejetées, deux nouveaux 49.3 attendus ce soir à l'Assemblée",
-"lien": "https://lcp.fr/actualites/budget-2027-quatre-motions-de-censure-rejetees-deux-nouveaux-493-attendus-ce-soir-a-l",
-"date": 1797420720000,
 "source": "LCP"
 }
 ]
