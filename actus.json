@@ -1,7 +1,67 @@
 {
-"maj": 1797612311641,
+"maj": 1797627070336,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Présidentielle 2027 : « Je suis là pour vous aider », Bernard Cazeneuve pousse Raphaël Glucksmann au rassemblement au-delà de la gauche",
+"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-je-suis-la-pour-vous-aider-bernard-cazeneuve-pousse-raphael-glucksmann-au-rassemblement-au-dela-de-la-gauche",
+"date": 1797606152000,
+"source": "Public Sénat"
+},
+{
+"titre": "Gratuité des parkings hospitaliers : comment la proposition de loi a évolué au Sénat",
+"lien": "https://www.publicsenat.fr/actualites/sante/gratuite-des-parkings-hospitaliers-comment-la-proposition-de-loi-a-evolue-au-senat",
+"date": 1797605653000,
+"source": "Public Sénat"
+},
+{
+"titre": "Mobilisation du 19 décembre : comment le gouvernement a-t-il pu faire supprimer des « messages à caractère insurrectionnel » sur les réseaux sociaux ?",
+"lien": "https://www.publicsenat.fr/actualites/politique/mobilisation-du-19-decembre-comment-le-gouvernement-a-t-il-pu-faire-supprimer-des-messages-a-caractere-insurrectionnel-sur-les-reseaux-sociaux",
+"date": 1797605528000,
+"source": "Public Sénat"
+},
+{
+"titre": "Pour la première fois depuis 2017, « la dynamique du RN s’enraye », pointe une étude d’opinion",
+"lien": "https://www.publicsenat.fr/actualites/politique/pour-la-premiere-fois-depuis-2017-la-dynamique-du-rn-senraye-pointe-une-etude-dopinion",
+"date": 1797604808000,
+"source": "Public Sénat"
+},
+{
+"titre": "Assurance-maladie : comment fonctionne le modèle néerlandais qui inspire David Lisnard ?",
+"lien": "https://www.publicsenat.fr/actualites/sante/assurance-maladie-comment-fonctionne-le-modele-neerlandais-qui-inspire-david-lisnard",
+"date": 1797601509000,
+"source": "Public Sénat"
+},
+{
+"titre": "Repas de Noël : Quand les candidats de la présidentielle s’immiscent entre la dinde et la bûche",
+"lien": "https://www.publicsenat.fr/actualites/politique/repas-de-noel-quand-les-candidats-de-la-presidentielle-simmiscent-entre-la-dinde-et-la-buche",
+"date": 1797595857000,
+"source": "Public Sénat"
+},
+{
+"titre": "Budget 2027 : retraités, logement, étudiants, salariés… ce qui change pour les particuliers",
+"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-retraites-logement-etudiants-salaries-ce-qui-change-pour-les-particuliers",
+"date": 1797590048000,
+"source": "Public Sénat"
+},
+{
+"titre": "Le Haut Conseil des finances publiques estime que la cible de 5 % de déficit en 2027 « pourrait être atteinte »",
+"lien": "https://www.publicsenat.fr/actualites/politique/le-haut-conseil-des-finances-publiques-estime-que-la-cible-de-5-de-deficit-en-2027-pourrait-etre-atteinte",
+"date": 1797588425000,
+"source": "Public Sénat"
+},
+{
+"titre": "La dette publique de la France explose à 119,6 % du PIB au troisième trimestre",
+"lien": "https://www.publicsenat.fr/actualites/economie/la-dette-publique-de-la-france-explose-a-1196-du-pib-au-troisieme-trimestre",
+"date": 1797585782000,
+"source": "Public Sénat"
+},
+{
+"titre": "Naît-on violent ou le devient-on ?  Le philosophe Carlos Tinoco, invité de Longue Vue",
+"lien": "https://www.publicsenat.fr/actualites/societe/nait-on-violent-ou-le-devient-on-le-philosophe-carlos-tinoco-invite-de-longue-vue",
+"date": 1797576300000,
+"source": "Public Sénat"
+},
 {
 "titre": "« Il n’a pas besoin que Glucksmann trébuche » : François Hollande lorgne sur le centre pour revenir dans le jeu",
 "lien": "https://www.publicsenat.fr/actualites/politique/il-na-pas-besoin-que-glucksmann-trebuche-francois-hollande-lorgne-sur-le-centre-pour-revenir-dans-le-jeu",
@@ -13,69 +73,27 @@
 "lien": "https://www.publicsenat.fr/actualites/societe/on-sera-intraitable-le-dispositif-policier-prevu-pour-les-mobilisations-du-19-decembre",
 "date": 1797526997000,
 "source": "Public Sénat"
-},
-{
-"titre": "Que contient le budget 2027 pour les entreprises ?",
-"lien": "https://www.publicsenat.fr/actualites/economie/que-contient-le-budget-2027-pour-les-entreprises",
-"date": 1797526698000,
-"source": "Public Sénat"
-},
-{
-"titre": "448.000 euros pour Nouvelle Energie, le parti de David Lisnard, Renaud Muselier qui quitte Renaissance… Les surprises du rattachement politique 2027",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/448-000-euros-pour-nouvelle-energie-le-parti-de-david-lisnard-renaud-muselier-qui-quitte-renaissance-les-surprises-du-rattachement-politique-2027",
-"date": 1797525757000,
-"source": "Public Sénat"
-},
-{
-"titre": "Droits TV de la Ligue 1 : « Vous attribuez un marché d’1,5 milliard d’euros sans avoir de garanties de paiement ? », les sénateurs s’interrogent sur l’appel d’offres remporté BeIN Sports",
-"lien": "https://www.publicsenat.fr/actualites/parlementaire/droits-tv-de-la-ligue-1-vous-attribuez-un-marche-d15-milliard-deuros-sans-avoir-de-garanties-de-paiement-les-senateurs-sinterrogent-sur-lappel-d",
-"date": 1797525682000,
-"source": "Public Sénat"
-},
-{
-"titre": "Affaire Lyhanna : un rapport du Sénat épingle « les failles structurelles » de la politique pénale contre les violences sexuelles sur mineurs",
-"lien": "https://www.publicsenat.fr/actualites/societe/affaire-lyhanna-un-rapport-du-senat-epingle-les-failles-structurelles-de-la-politique-penale-contre-les-violences-sexuelles-sur-mineurs",
-"date": 1797525000000,
-"source": "Public Sénat"
-},
-{
-"titre": "Budget 2027 : les mesures que les sénateurs s’apprêtent à contester devant le Conseil constitutionnel",
-"lien": "https://www.publicsenat.fr/actualites/politique/budget-2027-les-mesures-que-les-senateurs-sappretent-a-contester-devant-le-conseil-constitutionnel",
-"date": 1797524033000,
-"source": "Public Sénat"
-},
-{
-"titre": "Hommage national à Ginette Kolinka : « Regarde ces élèves que tu as fait grandir. Vois ce que tu as accompli à la réparation du monde »",
-"lien": "https://www.publicsenat.fr/actualites/societe/hommage-national-a-ginette-kolinka-regarde-ces-eleves-que-tu-as-fait-grandir-vois-ce-que-tu-as-accompli-a-la-reparation-du-monde",
-"date": 1797515501000,
-"source": "Public Sénat"
-},
-{
-"titre": "Hommage national à Ginette Kolinka : Emmanuel Macron dénonce « l’offense insupportable » de ceux  qui ont voulu réduire « les chambres à gaz des camps d’extermination nazis à un point de détail de l’histoire »",
-"lien": "https://www.publicsenat.fr/actualites/politique/hommage-national-a-ginette-kolinka-emmanuel-macron-denonce-loffense-insupportable-de-ceux-qui-ont-voulu-reduire-les-chambres-a-gaz-des-camps-dextermination-nazis-a-un",
-"date": 1797510423000,
-"source": "Public Sénat"
-},
-{
-"titre": "Présence du RN à l’hommage national à Ginette Kolinka :« De son vivant, elle avait dit son aversion pour le Rassemblement national », rappelle Aurore Bergé",
-"lien": "https://www.publicsenat.fr/actualites/politique/presence-du-rn-a-lhommage-national-a-ginette-kolinka-de-son-vivant-elle-avait-dit-son-aversion-pour-le-rassemblement-national-rappelle-aurore-berge",
-"date": 1797501916000,
-"source": "Public Sénat"
-},
-{
-"titre": "L’État doit « stabiliser les subventions pour que l’on puisse se projeter dans l’avenir », déclare la PDG de La Poste",
-"lien": "https://www.publicsenat.fr/actualites/politique/letat-doit-stabiliser-les-subventions-pour-que-lon-puisse-se-projeter-dans-lavenir-declare-la-pdg-de-la-poste",
-"date": 1797500879000,
-"source": "Public Sénat"
-},
-{
-"titre": "Affaire des assistants parlementaires du FN : la Cour de cassation rejette la question prioritaire de constitutionnalité",
-"lien": "https://www.publicsenat.fr/actualites/politique/affaire-des-assistants-parlementaires-du-fn-la-cour-de-cassation-rejette-la-question-prioritaire-de-constitutionnalite",
-"date": 1797453697000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "Budgets de l'État et de la Sécu: les deux textes définitivement adoptés après le rejet d'ultimes motions de censure à l'Assemblée",
+"lien": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d",
+"date": 1797625200000,
+"source": "LCP"
+},
+{
+"titre": "Le budget de la Sécurité sociale définitivement adopté après le rejet d'ultimes motions de censure à l'Assemblée",
+"lien": "https://lcp.fr/actualites/le-budget-de-la-securite-sociale-definitivement-adopte-apres-le-rejet-d-ultimes-motions",
+"date": 1797623220000,
+"source": "LCP"
+},
+{
+"titre": "Attal, Philippe, Glucksmann, Mélenchon: comment ils veulent faire parler d'eux aux repas de Noël",
+"lien": "https://lcp.fr/actualites/attal-philippe-glucksmann-melenchon-comment-ils-veulent-faire-parler-d-eux-aux-repas-de",
+"date": 1797613260000,
+"source": "LCP"
+},
 {
 "titre": "Présidentielle 2027: Yaël Braun-Pivet veut \"un vrai candidat du centre\" et exclut toute idée d'alliance avec le Rassemblement national",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-yael-braun-pivet-veut-un-vrai-candidat-du-centre-et-exclut-toute",
@@ -128,24 +146,6 @@
 "titre": "Présidentielle 2027: Jean-Luc Mélenchon prend la défense de Marine Le Pen face au calendrier judiciaire",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-jean-luc-melenchon-prend-la-defense-de-marine-le-pen-face-au",
 "date": 1797508260000,
-"source": "LCP"
-},
-{
-"titre": "Interdiction des réseaux sociaux aux moins de 15 ans: ce que contient le texte présenté en Conseil des ministres",
-"lien": "https://lcp.fr/actualites/interdiction-des-reseaux-sociaux-aux-moins-de-15-ans-ce-que-contient-le-texte-presente",
-"date": 1797500820000,
-"source": "LCP"
-},
-{
-"titre": "\"Il faut qu'il y ait un rassemblement large\": François Hollande fixe ses conditions pour soutenir Raphaël Glucksmann",
-"lien": "https://lcp.fr/actualites/il-faut-qu-il-y-ait-un-rassemblement-large-francois-hollande-fixe-ses-conditions-pour",
-"date": 1797495360000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: impôts, retraites, santé... Ce qui va changer pour vous l'année prochaine",
-"lien": "https://lcp.fr/actualites/budget-2027-impots-retraites-sante-ce-qui-va-changer-pour-vous-l-annee-prochaine-446923",
-"date": 1797487500000,
 "source": "LCP"
 }
 ]
