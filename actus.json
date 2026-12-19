@@ -1,5 +1,5 @@
 {
-"maj": 1797658135487,
+"maj": 1797677879935,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Fraudes bancaires, arnaques en lignes: Bruxelles veut mieux protéger les consommateurs",
+"lien": "https://lcp.fr/actualites/fraudes-bancaires-arnaques-en-lignes-bruxelles-veut-mieux-proteger-les-consommateurs",
+"date": 1797663900000,
+"source": "LCP"
+},
+{
 "titre": "Budgets de l'État et de la Sécu: les deux textes définitivement adoptés après le rejet d'ultimes motions de censure à l'Assemblée",
 "lien": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d",
 "date": 1797625200000,
@@ -140,12 +146,6 @@
 "titre": "Logement: construction et marché locatif, passoires énergétiques, rénovation urbaine... Que prévoit le projet de loi adopté à l'Assemblée?",
 "lien": "https://lcp.fr/actualites/logement-construction-et-marche-locatif-passoires-energetiques-renovation-urbaine-que",
 "date": 1797509220000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: Jean-Luc Mélenchon prend la défense de Marine Le Pen face au calendrier judiciaire",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-jean-luc-melenchon-prend-la-defense-de-marine-le-pen-face-au",
-"date": 1797508260000,
 "source": "LCP"
 }
 ]
