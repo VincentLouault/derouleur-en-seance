@@ -1,5 +1,5 @@
 {
-"maj": 1797813536391,
+"maj": 1797834186238,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Faut-il davantage taxer les grandes fortunes et les héritages? Ce qu’en pensent les candidats à la présidentielle",
+"lien": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les",
+"date": 1797833100000,
+"source": "LCP"
+},
+{
 "titre": "Faut-il faire payer davantage les retraités les plus aisés? Ce qu’en pensent les candidats à la présidentielle",
 "lien": "https://lcp.fr/actualites/faut-il-faire-payer-davantage-les-retraites-les-plus-aises-ce-qu-en-pensent-les",
 "date": 1797750300000,
@@ -140,12 +146,6 @@
 "titre": "\"J'ai fait une grosse bêtise\": Dominique de Villepin reconnaît ses erreurs et dévoile ses propositions pour les jeunes",
 "lien": "https://lcp.fr/actualites/j-ai-fait-une-grosse-betise-dominique-de-villepin-reconnait-ses-erreurs-et-devoile-ses",
 "date": 1797533460000,
-"source": "LCP"
-},
-{
-"titre": "La présomption d’usage légal des armes par les forces de l’ordre validée par le Conseil constitutionnel",
-"lien": "https://lcp.fr/actualites/la-presomption-d-usage-legal-des-armes-par-les-forces-de-l-ordre-validee-par-le-conseil",
-"date": 1797526860000,
 "source": "LCP"
 }
 ]
