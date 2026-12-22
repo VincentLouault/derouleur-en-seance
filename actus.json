@@ -1,5 +1,5 @@
 {
-"maj": 1797911454954,
+"maj": 1797938187695,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "Les dates définitives de l'élection présidentielle connues \"dans les prochains jours\", selon le porte-parole du gouvernement",
+"lien": "https://lcp.fr/actualites/les-dates-definitives-de-l-election-presidentielle-connues-dans-les-prochains-jours",
+"date": 1797937620000,
+"source": "LCP"
+},
+{
+"titre": "Faut-il climatiser massivement la France? Ce qu’en pensent les candidats à la présidentielle",
+"lien": "https://lcp.fr/actualites/faut-il-climatiser-massivement-la-france-ce-qu-en-pensent-les-candidats-a-la",
+"date": 1797933360000,
+"source": "LCP"
+},
+{
+"titre": "Après avoir claqué la porte des Écologistes, Amine Kessaci pourrait rallier la candidature de Raphaël Glucksmann",
+"lien": "https://lcp.fr/actualites/apres-avoir-claque-la-porte-des-ecologistes-amine-kessaci-pourrait-rallier-la",
+"date": 1797932520000,
+"source": "LCP"
+},
+{
 "titre": "Résiliation de ses accords de financement par le groupe Canal+: le cinéma français menacé?",
 "lien": "https://lcp.fr/actualites/resiliation-de-ses-accords-de-financement-par-le-groupe-canal-le-cinema-francais-menace",
 "date": 1797873960000,
@@ -128,24 +146,6 @@
 "titre": "Le budget de la Sécurité sociale définitivement adopté après le rejet d'ultimes motions de censure à l'Assemblée",
 "lien": "https://lcp.fr/actualites/le-budget-de-la-securite-sociale-definitivement-adopte-apres-le-rejet-d-ultimes-motions",
 "date": 1797623220000,
-"source": "LCP"
-},
-{
-"titre": "Attal, Philippe, Glucksmann, Mélenchon: comment ils veulent faire parler d'eux aux repas de Noël",
-"lien": "https://lcp.fr/actualites/attal-philippe-glucksmann-melenchon-comment-ils-veulent-faire-parler-d-eux-aux-repas-de",
-"date": 1797613260000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: Yaël Braun-Pivet veut \"un vrai candidat du centre\" et exclut toute idée d'alliance avec le Rassemblement national",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-yael-braun-pivet-veut-un-vrai-candidat-du-centre-et-exclut-toute",
-"date": 1797603300000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: Bernard Cazeneuve officialise son soutien à la candidature de Raphaël Glucksmann",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de",
-"date": 1797590580000,
 "source": "LCP"
 }
 ]
