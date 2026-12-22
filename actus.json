@@ -1,5 +1,5 @@
 {
-"maj": 1797938187695,
+"maj": 1797962623471,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,18 @@
 ],
 "LCP": [
 {
+"titre": "État de droit: Jean-Luc Mélenchon estime que la police \"doit être profondément rééduquée\"",
+"lien": "https://lcp.fr/actualites/etat-de-droit-jean-luc-melenchon-estime-que-la-police-doit-etre-profondement-reeduquee",
+"date": 1797956340000,
+"source": "LCP"
+},
+{
+"titre": "À ses côtés à Marseille, Amine Kessaci annonce son ralliement à la candidature de Raphaël Glucksmann",
+"lien": "https://lcp.fr/actualites/a-ses-cotes-a-marseille-amine-kessaci-annonce-son-ralliement-a-la-candidature-de-raphael",
+"date": 1797949860000,
+"source": "LCP"
+},
+{
 "titre": "Les dates définitives de l'élection présidentielle connues \"dans les prochains jours\", selon le porte-parole du gouvernement",
 "lien": "https://lcp.fr/actualites/les-dates-definitives-de-l-election-presidentielle-connues-dans-les-prochains-jours",
 "date": 1797937620000,
@@ -134,18 +146,6 @@
 "titre": "Fraudes bancaires, arnaques en lignes: Bruxelles veut mieux protéger les consommateurs",
 "lien": "https://lcp.fr/actualites/fraudes-bancaires-arnaques-en-lignes-bruxelles-veut-mieux-proteger-les-consommateurs",
 "date": 1797663900000,
-"source": "LCP"
-},
-{
-"titre": "Budgets de l'État et de la Sécu: les deux textes définitivement adoptés après le rejet d'ultimes motions de censure à l'Assemblée",
-"lien": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-les-deux-textes-definitivement-adoptes-apres-le-rejet-d",
-"date": 1797625200000,
-"source": "LCP"
-},
-{
-"titre": "Le budget de la Sécurité sociale définitivement adopté après le rejet d'ultimes motions de censure à l'Assemblée",
-"lien": "https://lcp.fr/actualites/le-budget-de-la-securite-sociale-definitivement-adopte-apres-le-rejet-d-ultimes-motions",
-"date": 1797623220000,
 "source": "LCP"
 }
 ]
