@@ -1,7 +1,13 @@
 {
-"maj": 1797995789135,
+"maj": 1798021816729,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Présidentielle 2027 : 5 choses à savoir sur l’organisation du scrutin",
+"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-5-choses-a-savoir-sur-lorganisation-du-scrutin",
+"date": 1798005600000,
+"source": "Public Sénat"
+},
 {
 "titre": "France, Une histoire géologique vieille de 2 milliards d’années",
 "lien": "https://www.publicsenat.fr/actualites/politique/france-une-histoire-geologique-vieille-de-2-milliards-dannees",
@@ -67,15 +73,21 @@
 "lien": "https://www.publicsenat.fr/emission/100-senat/100-senat-e99",
 "date": 1797835830000,
 "source": "Public Sénat"
-},
-{
-"titre": "100% Sénat — 100% Sénat",
-"lien": "https://www.publicsenat.fr/emission/100-senat/100-senat-e97-1",
-"date": 1797835829000,
-"source": "Public Sénat"
 }
 ],
 "LCP": [
+{
+"titre": "Espagne: une nouvelle législature du Parlement sur fond d'union des droites en péril?",
+"lien": "https://lcp.fr/actualites/espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-union-des-droites-en-peril",
+"date": 1798017360000,
+"source": "LCP"
+},
+{
+"titre": "La France doit-elle continuer à aider l'Ukraine? Ce qu’en pensent les candidats à la présidentielle",
+"lien": "https://lcp.fr/actualites/la-france-doit-elle-continuer-a-aider-l-ukraine-ce-qu-en-pensent-les-candidats-a-la",
+"date": 1798010400000,
+"source": "LCP"
+},
 {
 "titre": "État de droit: Jean-Luc Mélenchon estime que la police \"doit être profondément rééduquée\"",
 "lien": "https://lcp.fr/actualites/etat-de-droit-jean-luc-melenchon-estime-que-la-police-doit-etre-profondement-reeduquee",
@@ -134,18 +146,6 @@
 "titre": "Faut-il davantage taxer les grandes fortunes et les héritages? Ce qu’en pensent les candidats à la présidentielle",
 "lien": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les",
 "date": 1797833100000,
-"source": "LCP"
-},
-{
-"titre": "Faut-il faire payer davantage les retraités les plus aisés? Ce qu’en pensent les candidats à la présidentielle",
-"lien": "https://lcp.fr/actualites/faut-il-faire-payer-davantage-les-retraites-les-plus-aises-ce-qu-en-pensent-les",
-"date": 1797750300000,
-"source": "LCP"
-},
-{
-"titre": "Fraudes bancaires, arnaques en lignes: Bruxelles veut mieux protéger les consommateurs",
-"lien": "https://lcp.fr/actualites/fraudes-bancaires-arnaques-en-lignes-bruxelles-veut-mieux-proteger-les-consommateurs",
-"date": 1797663900000,
 "source": "LCP"
 }
 ]
