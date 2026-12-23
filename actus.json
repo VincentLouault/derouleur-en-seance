@@ -1,5 +1,5 @@
 {
-"maj": 1798021816729,
+"maj": 1798047275257,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "Pillages et dégradations du 17 octobre: la garantie émeutes entrera en vigueur le 1er janvier",
+"lien": "https://lcp.fr/actualites/pillages-et-degradations-du-17-octobre-la-garantie-emeutes-entrera-en-vigueur-le-1er",
+"date": 1798041120000,
+"source": "LCP"
+},
+{
+"titre": "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée",
+"lien": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee",
+"date": 1798040040000,
+"source": "LCP"
+},
+{
+"titre": "Budget 2027: le gouvernement renforce le gel des crédits des ministères avant l'élection présidentielle",
+"lien": "https://lcp.fr/actualites/budget-2027-le-gouvernement-renforce-le-gel-des-credits-des-ministeres-avant-l-election",
+"date": 1798030260000,
+"source": "LCP"
+},
+{
 "titre": "Espagne: une nouvelle législature du Parlement sur fond d'union des droites en péril?",
 "lien": "https://lcp.fr/actualites/espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-union-des-droites-en-peril",
 "date": 1798017360000,
@@ -128,24 +146,6 @@
 "titre": "Face à Trump, Poutine et Xi Jinping, l’Europe peut-elle encore maîtriser son destin?",
 "lien": "https://lcp.fr/actualites/face-a-trump-poutine-et-xi-jinping-l-europe-peut-elle-encore-maitriser-son-destin-447180",
 "date": 1797873660000,
-"source": "LCP"
-},
-{
-"titre": "Budget: et maintenant, la balle revient au Conseil constitutionnel",
-"lien": "https://lcp.fr/actualites/budget-et-maintenant-la-balle-revient-au-conseil-constitutionnel-447217",
-"date": 1797864000000,
-"source": "LCP"
-},
-{
-"titre": "Projet terroriste contre le siège de La France insoumise: quels dispositifs de protection pour nos responsables politiques?",
-"lien": "https://lcp.fr/actualites/projet-terroriste-contre-le-siege-de-la-france-insoumise-quels-dispositifs-de-protection",
-"date": 1797847740000,
-"source": "LCP"
-},
-{
-"titre": "Faut-il davantage taxer les grandes fortunes et les héritages? Ce qu’en pensent les candidats à la présidentielle",
-"lien": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les",
-"date": 1797833100000,
 "source": "LCP"
 }
 ]
