@@ -1,5 +1,5 @@
 {
-"maj": 1798080421941,
+"maj": 1798104748360,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Faut-il baisser d’urgence le déficit ? Ce qu'en pensent les candidats à la présidentielle",
+"lien": "https://lcp.fr/actualites/faut-il-baisser-d-urgence-le-deficit-ce-qu-en-pensent-les-candidats-a-la-presidentielle",
+"date": 1798096800000,
+"source": "LCP"
+},
+{
 "titre": "Pillages et dégradations du 17 octobre: la garantie émeutes entrera en vigueur le 1er janvier",
 "lien": "https://lcp.fr/actualites/pillages-et-degradations-du-17-octobre-la-garantie-emeutes-entrera-en-vigueur-le-1er",
 "date": 1798041120000,
@@ -140,12 +146,6 @@
 "titre": "Résiliation de ses accords de financement par le groupe Canal+: le cinéma français menacé?",
 "lien": "https://lcp.fr/actualites/resiliation-de-ses-accords-de-financement-par-le-groupe-canal-le-cinema-francais-menace",
 "date": 1797873960000,
-"source": "LCP"
-},
-{
-"titre": "Face à Trump, Poutine et Xi Jinping, l’Europe peut-elle encore maîtriser son destin?",
-"lien": "https://lcp.fr/actualites/face-a-trump-poutine-et-xi-jinping-l-europe-peut-elle-encore-maitriser-son-destin-447180",
-"date": 1797873660000,
 "source": "LCP"
 }
 ]
