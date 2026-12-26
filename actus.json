@@ -1,7 +1,13 @@
 {
-"maj": 1798297977663,
+"maj": 1798313366414,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Le Boléro de Ravel : derrière l’œuvre planétaire, la bataille sans fin du droit d’auteur",
+"lien": "https://www.publicsenat.fr/actualites/politique/le-bolero-de-ravel-derriere-loeuvre-planetaire-la-bataille-sans-fin-du-droit-dauteur",
+"date": 1798268400000,
+"source": "Public Sénat"
+},
 {
 "titre": "Carnac, il y a 7 000 ans, un monde déjà connecté",
 "lien": "https://www.publicsenat.fr/actualites/politique/carnac-il-y-a-7-000-ans-un-monde-deja-connecte",
@@ -66,12 +72,6 @@
 "titre": "Bonjour chez vous ! — Bonjour chez vous !",
 "lien": "https://www.publicsenat.fr/emission/bonjour-chez-vous/bonjour-chez-vous-e64",
 "date": 1797835953000,
-"source": "Public Sénat"
-},
-{
-"titre": "Au bonheur des livres — Au bonheur des livres",
-"lien": "https://www.publicsenat.fr/emission/au-bonheur-des-livres/au-bonheur-des-livres-e15",
-"date": 1797835833000,
 "source": "Public Sénat"
 }
 ],
