@@ -1,5 +1,5 @@
 {
-"maj": 1798444612072,
+"maj": 1798483974789,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,36 @@
 ],
 "LCP": [
 {
+"titre": "\"Moins de lois\", recours \"large\" aux ordonnances: David Lisnard précise sa vision de l'exercice du pouvoir",
+"lien": "https://lcp.fr/actualites/moins-de-lois-recours-large-aux-ordonnances-david-lisnard-precise-sa-vision-de-l",
+"date": 1798473660000,
+"source": "LCP"
+},
+{
+"titre": "Plan eau, vie chère, éducation: Teddy Riner dévoile de premières mesures lors d'un meeting en Guadeloupe",
+"lien": "https://lcp.fr/actualites/plan-eau-vie-chere-education-teddy-riner-devoile-de-premieres-mesures-lors-d-un-meeting",
+"date": 1798468920000,
+"source": "LCP"
+},
+{
+"titre": "Cuba: Emmanuel Macron \"déplore\" une attaque américaine \"menée en violation du droit international\"",
+"lien": "https://lcp.fr/actualites/cuba-emmanuel-macron-deplore-une-attaque-americaine-menee-en-violation-du-droit",
+"date": 1798459560000,
+"source": "LCP"
+},
+{
+"titre": "Frappe \"unilatérale\", \"folie meurtrière\", \"crime\": la classe politique française condamne l'attaque américaine contre Cuba",
+"lien": "https://lcp.fr/actualites/frappe-unilaterale-folie-meurtriere-crime-la-classe-politique-francaise-condamne-l",
+"date": 1798452900000,
+"source": "LCP"
+},
+{
+"titre": "Les Etats-Unis mènent une attaque \"de précision\" contre Cuba: Donald Trump promet de nouvelles frappes en cas de riposte",
+"lien": "https://lcp.fr/actualites/les-etats-unis-menent-une-attaque-de-precision-contre-cuba-donald-trump-promet-de",
+"date": 1798445340000,
+"source": "LCP"
+},
+{
 "titre": "Faut-il baisser d’urgence le déficit ? Ce qu'en pensent les candidats à la présidentielle",
 "lien": "https://lcp.fr/actualites/faut-il-baisser-d-urgence-le-deficit-ce-qu-en-pensent-les-candidats-a-la-presidentielle",
 "date": 1798096800000,
@@ -116,36 +146,6 @@
 "titre": "État de droit: Jean-Luc Mélenchon estime que la police \"doit être profondément rééduquée\"",
 "lien": "https://lcp.fr/actualites/etat-de-droit-jean-luc-melenchon-estime-que-la-police-doit-etre-profondement-reeduquee",
 "date": 1797956340000,
-"source": "LCP"
-},
-{
-"titre": "À ses côtés à Marseille, Amine Kessaci annonce son ralliement à la candidature de Raphaël Glucksmann",
-"lien": "https://lcp.fr/actualites/a-ses-cotes-a-marseille-amine-kessaci-annonce-son-ralliement-a-la-candidature-de-raphael",
-"date": 1797949860000,
-"source": "LCP"
-},
-{
-"titre": "Les dates définitives de l'élection présidentielle connues \"dans les prochains jours\", selon le porte-parole du gouvernement",
-"lien": "https://lcp.fr/actualites/les-dates-definitives-de-l-election-presidentielle-connues-dans-les-prochains-jours",
-"date": 1797937620000,
-"source": "LCP"
-},
-{
-"titre": "Faut-il climatiser massivement la France? Ce qu’en pensent les candidats à la présidentielle",
-"lien": "https://lcp.fr/actualites/faut-il-climatiser-massivement-la-france-ce-qu-en-pensent-les-candidats-a-la",
-"date": 1797933360000,
-"source": "LCP"
-},
-{
-"titre": "Après avoir claqué la porte des Écologistes, Amine Kessaci pourrait rallier la candidature de Raphaël Glucksmann",
-"lien": "https://lcp.fr/actualites/apres-avoir-claque-la-porte-des-ecologistes-amine-kessaci-pourrait-rallier-la",
-"date": 1797932520000,
-"source": "LCP"
-},
-{
-"titre": "Résiliation de ses accords de financement par le groupe Canal+: le cinéma français menacé?",
-"lien": "https://lcp.fr/actualites/resiliation-de-ses-accords-de-financement-par-le-groupe-canal-le-cinema-francais-menace",
-"date": 1797873960000,
 "source": "LCP"
 }
 ]
