@@ -1,5 +1,5 @@
 {
-"maj": 1798510635782,
+"maj": 1798537598605,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "L'ex-députée LR Véronique Louwagie nommée à la tête du conseil de la simplification pour les entreprises",
+"lien": "https://lcp.fr/actualites/l-ex-deputee-lr-veronique-louwagie-nommee-a-la-tete-du-conseil-de-la-simplification-pour",
+"date": 1798533300000,
+"source": "LCP"
+},
+{
 "titre": "\"Moins de lois\", recours \"large\" aux ordonnances: David Lisnard précise sa vision de l'exercice du pouvoir",
 "lien": "https://lcp.fr/actualites/moins-de-lois-recours-large-aux-ordonnances-david-lisnard-precise-sa-vision-de-l",
 "date": 1798473660000,
@@ -140,12 +146,6 @@
 "titre": "La France doit-elle continuer à aider l'Ukraine? Ce qu’en pensent les candidats à la présidentielle",
 "lien": "https://lcp.fr/actualites/la-france-doit-elle-continuer-a-aider-l-ukraine-ce-qu-en-pensent-les-candidats-a-la",
 "date": 1798010400000,
-"source": "LCP"
-},
-{
-"titre": "État de droit: Jean-Luc Mélenchon estime que la police \"doit être profondément rééduquée\"",
-"lien": "https://lcp.fr/actualites/etat-de-droit-jean-luc-melenchon-estime-que-la-police-doit-etre-profondement-reeduquee",
-"date": 1797956340000,
 "source": "LCP"
 }
 ]
