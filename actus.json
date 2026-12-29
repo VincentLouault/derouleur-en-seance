@@ -1,5 +1,5 @@
 {
-"maj": 1798565757656,
+"maj": 1798584670335,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budget 2027: environ 80.000 étudiants ne devraient plus toucher d'aides au logement",
+"lien": "https://lcp.fr/actualites/budget-2027-environ-80000-etudiants-ne-devraient-plus-toucher-d-aides-au-logement-447433",
+"date": 1798566060000,
+"source": "LCP"
+},
+{
 "titre": "L'expiration des cartes papier d'invalidité finalement repoussée à 2032",
 "lien": "https://lcp.fr/actualites/l-expiration-des-cartes-papier-d-invalidite-finalement-repoussee-a-2032-447432",
 "date": 1798563480000,
@@ -140,12 +146,6 @@
 "titre": "Pillages et dégradations du 17 octobre: la garantie émeutes entrera en vigueur le 1er janvier",
 "lien": "https://lcp.fr/actualites/pillages-et-degradations-du-17-octobre-la-garantie-emeutes-entrera-en-vigueur-le-1er",
 "date": 1798041120000,
-"source": "LCP"
-},
-{
-"titre": "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée",
-"lien": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee",
-"date": 1798040040000,
 "source": "LCP"
 }
 ]
