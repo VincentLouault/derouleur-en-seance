@@ -1,5 +1,5 @@
 {
-"maj": 1798537598605,
+"maj": 1798565757656,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "L'expiration des cartes papier d'invalidité finalement repoussée à 2032",
+"lien": "https://lcp.fr/actualites/l-expiration-des-cartes-papier-d-invalidite-finalement-repoussee-a-2032-447432",
+"date": 1798563480000,
+"source": "LCP"
+},
+{
+"titre": "Fiscalité sur les indemnités de licenciement, énergie solaire, \"taxe lapin\"... Le Conseil constitutionnel se prononcera ce mercredi sur le budget",
+"lien": "https://lcp.fr/actualites/fiscalite-sur-les-indemnites-de-licenciement-energie-solaire-taxe-lapin-le-conseil",
+"date": 1798546140000,
+"source": "LCP"
+},
+{
+"titre": "Frappes sur Cuba: Donald Trump répond sèchement à Emmanuel Macron",
+"lien": "https://lcp.fr/actualites/frappes-sur-cuba-donald-trump-repond-sechement-a-emmanuel-macron-447430",
+"date": 1798537620000,
+"source": "LCP"
+},
+{
 "titre": "L'ex-députée LR Véronique Louwagie nommée à la tête du conseil de la simplification pour les entreprises",
 "lien": "https://lcp.fr/actualites/l-ex-deputee-lr-veronique-louwagie-nommee-a-la-tete-du-conseil-de-la-simplification-pour",
 "date": 1798533300000,
@@ -128,24 +146,6 @@
 "titre": "Présidentielle 2027: les dates de l'élection avancées aux 11 et 25 avril, annonce l'Élysée",
 "lien": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee",
 "date": 1798040040000,
-"source": "LCP"
-},
-{
-"titre": "Budget 2027: le gouvernement renforce le gel des crédits des ministères avant l'élection présidentielle",
-"lien": "https://lcp.fr/actualites/budget-2027-le-gouvernement-renforce-le-gel-des-credits-des-ministeres-avant-l-election",
-"date": 1798030260000,
-"source": "LCP"
-},
-{
-"titre": "Espagne: une nouvelle législature du Parlement sur fond d'union des droites en péril?",
-"lien": "https://lcp.fr/actualites/espagne-une-nouvelle-legislature-du-parlement-sur-fond-d-union-des-droites-en-peril",
-"date": 1798017360000,
-"source": "LCP"
-},
-{
-"titre": "La France doit-elle continuer à aider l'Ukraine? Ce qu’en pensent les candidats à la présidentielle",
-"lien": "https://lcp.fr/actualites/la-france-doit-elle-continuer-a-aider-l-ukraine-ce-qu-en-pensent-les-candidats-a-la",
-"date": 1798010400000,
 "source": "LCP"
 }
 ]
