@@ -1,7 +1,13 @@
 {
-"maj": 1798483974789,
+"maj": 1798510635782,
 "sources": {
 "Public Sénat": [
+{
+"titre": "Présidentielle : comment fonctionne la règle des 500 parrainages d’élus pour être candidat ?",
+"lien": "https://www.publicsenat.fr/actualites/politique/presidentielle-comment-fonctionne-la-regle-des-500-parrainages-delus-pour-etre-candidat",
+"date": 1798444800000,
+"source": "Public Sénat"
+},
 {
 "titre": "À vrai dire — A vrai dire – Australie : interdire les réseaux aux ados, la solution ?",
 "lien": "https://www.publicsenat.fr/emission/a-vrai-dire/a-vrai-dire-australie-interdire-les-reseaux-aux-ados-la-solution-e3",
@@ -66,12 +72,6 @@
 "titre": "Sens Public — Sens Public",
 "lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-e95",
 "date": 1798440250000,
-"source": "Public Sénat"
-},
-{
-"titre": "Sens Public — Sens Public",
-"lien": "https://www.publicsenat.fr/emission/sens-public/sens-public-e94",
-"date": 1798440247000,
 "source": "Public Sénat"
 }
 ],
