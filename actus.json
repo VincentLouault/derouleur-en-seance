@@ -1,5 +1,5 @@
 {
-"maj": 1798655375630,
+"maj": 1798675100024,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Budgets de l'Etat et de la Sécu: le Conseil constitutionnel valide l'essentiel des deux textes, la \"taxe lapin\" censurée",
+"lien": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-le-conseil-constitutionnel-valide-l-essentiel-des-deux",
+"date": 1798657260000,
+"source": "LCP"
+},
+{
 "titre": "\"Garantie émeutes\": l'ex-préfet Didier Lallement nommé membre de la commission dédiée",
 "lien": "https://lcp.fr/actualites/garantie-emeutes-l-ex-prefet-didier-lallement-nomme-membre-de-la-commission-dediee",
 "date": 1798652400000,
@@ -140,12 +146,6 @@
 "titre": "Plan eau, vie chère, éducation: Teddy Riner dévoile de premières mesures lors d'un meeting en Guadeloupe",
 "lien": "https://lcp.fr/actualites/plan-eau-vie-chere-education-teddy-riner-devoile-de-premieres-mesures-lors-d-un-meeting",
 "date": 1798468920000,
-"source": "LCP"
-},
-{
-"titre": "Cuba: Emmanuel Macron \"déplore\" une attaque américaine \"menée en violation du droit international\"",
-"lien": "https://lcp.fr/actualites/cuba-emmanuel-macron-deplore-une-attaque-americaine-menee-en-violation-du-droit",
-"date": 1798459560000,
 "source": "LCP"
 }
 ]
