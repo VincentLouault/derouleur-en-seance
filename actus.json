@@ -1,5 +1,5 @@
 {
-"maj": 1798727152036,
+"maj": 1798750796601,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,24 @@
 ],
 "LCP": [
 {
+"titre": "\"Le vote est un acte de résistance\": pour ses derniers vœux, Emmanuel Macron défend son bilan et appelle à l'unité face à 2027",
+"lien": "https://lcp.fr/actualites/le-vote-est-un-acte-de-resistance-pour-ses-derniers-voeux-emmanuel-macron-defend-son",
+"date": 1798745640000,
+"source": "LCP"
+},
+{
+"titre": "Cyberattaques: les enquêteurs sur la piste d’un auteur commun, deux sites publics temporairement fermés",
+"lien": "https://lcp.fr/actualites/cyberattaques-les-enqueteurs-sur-la-piste-d-un-auteur-commun-deux-sites-publics",
+"date": 1798740120000,
+"source": "LCP"
+},
+{
+"titre": "Piratage du site de l'Assemblée nationale: l'institution porte plainte, une enquête ouverte",
+"lien": "https://lcp.fr/actualites/piratage-du-site-de-l-assemblee-nationale-l-institution-porte-plainte-une-enquete",
+"date": 1798732080000,
+"source": "LCP"
+},
+{
 "titre": "La ministre Sabrina Roubache a démissionné du gouvernement",
 "lien": "https://lcp.fr/actualites/la-ministre-sabrina-roubache-a-demissionne-du-gouvernement-447462",
 "date": 1798723440000,
@@ -128,24 +146,6 @@
 "titre": "Fiscalité sur les indemnités de licenciement, énergie solaire, \"taxe lapin\"... Le Conseil constitutionnel se prononcera ce mercredi sur le budget",
 "lien": "https://lcp.fr/actualites/fiscalite-sur-les-indemnites-de-licenciement-energie-solaire-taxe-lapin-le-conseil",
 "date": 1798546140000,
-"source": "LCP"
-},
-{
-"titre": "Frappes sur Cuba: Donald Trump répond sèchement à Emmanuel Macron",
-"lien": "https://lcp.fr/actualites/frappes-sur-cuba-donald-trump-repond-sechement-a-emmanuel-macron-447430",
-"date": 1798537620000,
-"source": "LCP"
-},
-{
-"titre": "L'ex-députée LR Véronique Louwagie nommée à la tête du conseil de la simplification pour les entreprises",
-"lien": "https://lcp.fr/actualites/l-ex-deputee-lr-veronique-louwagie-nommee-a-la-tete-du-conseil-de-la-simplification-pour",
-"date": 1798533300000,
-"source": "LCP"
-},
-{
-"titre": "\"Moins de lois\", recours \"large\" aux ordonnances: David Lisnard précise sa vision de l'exercice du pouvoir",
-"lien": "https://lcp.fr/actualites/moins-de-lois-recours-large-aux-ordonnances-david-lisnard-precise-sa-vision-de-l",
-"date": 1798473660000,
 "source": "LCP"
 }
 ]
