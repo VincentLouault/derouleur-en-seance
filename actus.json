@@ -1,5 +1,5 @@
 {
-"maj": 1798696828046,
+"maj": 1798727152036,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "La ministre Sabrina Roubache a démissionné du gouvernement",
+"lien": "https://lcp.fr/actualites/la-ministre-sabrina-roubache-a-demissionne-du-gouvernement-447462",
+"date": 1798723440000,
+"source": "LCP"
+},
+{
 "titre": "Budgets de l'Etat et de la Sécu: le Conseil constitutionnel valide l'essentiel des deux textes, la \"taxe lapin\" censurée",
 "lien": "https://lcp.fr/actualites/budgets-de-l-etat-et-de-la-secu-le-conseil-constitutionnel-valide-l-essentiel-des-deux",
 "date": 1798657260000,
@@ -140,12 +146,6 @@
 "titre": "\"Moins de lois\", recours \"large\" aux ordonnances: David Lisnard précise sa vision de l'exercice du pouvoir",
 "lien": "https://lcp.fr/actualites/moins-de-lois-recours-large-aux-ordonnances-david-lisnard-precise-sa-vision-de-l",
 "date": 1798473660000,
-"source": "LCP"
-},
-{
-"titre": "Plan eau, vie chère, éducation: Teddy Riner dévoile de premières mesures lors d'un meeting en Guadeloupe",
-"lien": "https://lcp.fr/actualites/plan-eau-vie-chere-education-teddy-riner-devoile-de-premieres-mesures-lors-d-un-meeting",
-"date": 1798468920000,
 "source": "LCP"
 }
 ]
