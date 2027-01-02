@@ -1,5 +1,5 @@
 {
-"maj": 1798859830069,
+"maj": 1798886283753,
 "sources": {
 "Public Sénat": [
 {
@@ -77,6 +77,12 @@
 ],
 "LCP": [
 {
+"titre": "Cyberattaques, agenda législatif, présidentielle: les enjeux de la rentrée politique",
+"lien": "https://lcp.fr/actualites/cyberattaques-agenda-legislatif-presidentielle-les-enjeux-de-la-rentree-politique-447494",
+"date": 1798875240000,
+"source": "LCP"
+},
+{
 "titre": "\"Le vote est un acte de résistance\": pour ses derniers vœux, Emmanuel Macron défend son bilan et appelle à l'unité face à 2027",
 "lien": "https://lcp.fr/actualites/le-vote-est-un-acte-de-resistance-pour-ses-derniers-voeux-emmanuel-macron-defend-son",
 "date": 1798745640000,
@@ -140,12 +146,6 @@
 "titre": "L'expiration des cartes papier d'invalidité finalement repoussée à 2032",
 "lien": "https://lcp.fr/actualites/l-expiration-des-cartes-papier-d-invalidite-finalement-repoussee-a-2032-447432",
 "date": 1798563480000,
-"source": "LCP"
-},
-{
-"titre": "Fiscalité sur les indemnités de licenciement, énergie solaire, \"taxe lapin\"... Le Conseil constitutionnel se prononcera ce mercredi sur le budget",
-"lien": "https://lcp.fr/actualites/fiscalite-sur-les-indemnites-de-licenciement-energie-solaire-taxe-lapin-le-conseil",
-"date": 1798546140000,
 "source": "LCP"
 }
 ]
